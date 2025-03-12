@@ -1,22 +1,20 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { createRouter } from '#/lib/create-app.js';
 import { createRoute, z } from '@hono/zod-openapi';
+import { jsonContent } from 'stoker/openapi/helpers';
+import * as HttpStatusCodes from 'stoker/http-status-codes';
 
 const router = createRouter().openapi(
   createRoute({
+    tags: ['Index'],
     method: 'get',
     path: '/',
     responses: {
-      200: {
-        content: {
-          'application/json': {
-            schema: z.object({
-              message: z.string(),
-            }),
-          },
-        },
-        description: 'Foodie API Index',
-      },
+      [HttpStatusCodes.OK]: jsonContent(
+        z.object({
+          message: z.string(),
+        }),
+        'Foodie API Index'
+      ),
     },
   }),
   (c) =>
