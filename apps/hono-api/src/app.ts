@@ -1,10 +1,15 @@
+import index from '#/routes/index.route';
+import configureOpenApi from './lib/configure-openapi.js';
 import createApp from './lib/create-app.js';
 
 const app = createApp();
 
-app.get('/', (c) => {
-  c.var.logger.info('Hello Hono!');
-  return c.text('Hello Hono!');
+const routes = [index];
+
+configureOpenApi(app);
+
+routes.forEach((route) => {
+  app.route('/', route);
 });
 
 export default app;

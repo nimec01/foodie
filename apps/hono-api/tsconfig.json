@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "NodeNext",
+    "module": "ES2022",
     "strict": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
@@ -10,6 +10,12 @@
     "jsxImportSource": "hono/jsx",
     "paths": {
       "#/*": ["./src/*"]
-    }
+    },
+    "baseUrl": "./",
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler"
+  },
+  "tsc-alias": {
+    "resolveFullPaths": true
   }
 }
