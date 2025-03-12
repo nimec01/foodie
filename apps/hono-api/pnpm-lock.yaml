@@ -29,6 +29,9 @@ importers:
       drizzle-orm:
         specifier: ^0.40.0
         version: 0.40.0(@libsql/client@0.14.0)(gel@2.0.1)
+      drizzle-zod:
+        specifier: ^0.7.0
+        version: 0.7.0(drizzle-orm@0.40.0(@libsql/client@0.14.0)(gel@2.0.1))(zod@3.24.2)
       hono:
         specifier: ^4.7.4
         version: 4.7.4
@@ -1353,6 +1356,12 @@ packages:
         optional: true
       sqlite3:
         optional: true
+
+  drizzle-zod@0.7.0:
+    resolution: {integrity: sha512-xgCRYYVEzRkeXTS33GSMgoowe3vKsMNBjSI+cwG1oLQVEhAWWbqtb/AAMlm7tkmV4fG/uJjEmWzdzlEmTgWOoQ==}
+    peerDependencies:
+      drizzle-orm: '>=0.36.0'
+      zod: '>=3.0.0'
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -3645,6 +3654,11 @@ snapshots:
     optionalDependencies:
       '@libsql/client': 0.14.0
       gel: 2.0.1
+
+  drizzle-zod@0.7.0(drizzle-orm@0.40.0(@libsql/client@0.14.0)(gel@2.0.1))(zod@3.24.2):
+    dependencies:
+      drizzle-orm: 0.40.0(@libsql/client@0.14.0)(gel@2.0.1)
+      zod: 3.24.2
 
   dunder-proto@1.0.1:
     dependencies:

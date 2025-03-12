@@ -1,6 +1,7 @@
 import type { DishType } from '#/lib/types';
 import { sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 
 const dishes = sqliteTable('dish', {
   id: text()
@@ -12,3 +13,7 @@ const dishes = sqliteTable('dish', {
 });
 
 export default dishes;
+
+export const selectDishesSchema = createSelectSchema(dishes);
+
+export const insertDishSchema = createInsertSchema(dishes);
