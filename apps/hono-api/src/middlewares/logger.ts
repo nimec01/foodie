@@ -1,3 +1,4 @@
+import environment from '#/environment.js';
 import { pinoLogger } from 'hono-pino';
 import { pino } from 'pino';
 import pretty from 'pino-pretty';
@@ -6,9 +7,9 @@ export function logger() {
   return pinoLogger({
     pino: pino(
       {
-        level: process.env.LOG_LEVEL || 'info',
+        level: environment.LOG_LEVEL,
       },
-      process.env.NODE_ENV === 'production' ? undefined : pretty()
+      environment.NODE_ENV === 'production' ? undefined : pretty()
     ),
     http: {},
   });

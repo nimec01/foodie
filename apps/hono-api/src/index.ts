@@ -1,10 +1,11 @@
 import { serve } from '@hono/node-server';
 import app from './app.js';
+import environment from './environment.js';
 
 serve(
   {
     fetch: app.fetch,
-    port: 3000,
+    port: environment.PORT,
   },
   (info) => {
     // eslint-disable-next-line no-console
