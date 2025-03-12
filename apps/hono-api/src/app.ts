@@ -1,9 +1,24 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { notFound, onError } from 'stoker/middlewares';
+import { requestId } from 'hono/request-id';
+import type { PinoLogger } from 'hono-pino';
+import { logger } from './middlewares/logger.js';
 
-const app = new OpenAPIHono();
+type AppBindings = {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  Variables: {
+    logger: PinoLogger;
+  };
+};
 
-app.get('/', (c) => c.text('Hello Hono!'));
+const app = new OpenAPIHono<AppBindings>();
+
+app.use(requestId()).use(logger());
+
+app.get('/', (c) => {
+  c.var.logger.info('Hello Hono!');
+  return c.text('Hello Hono!');
+});
 
 app.notFound(notFound);
 
