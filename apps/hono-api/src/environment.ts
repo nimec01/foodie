@@ -11,6 +11,7 @@ const EnvironmentSchema = z.object({
   LOG_LEVEL: z
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
     .default('info'),
+  DATABASE_URL: z.string().url(),
 });
 
 export type Environment = z.infer<typeof EnvironmentSchema>;

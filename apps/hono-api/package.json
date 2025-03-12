@@ -12,9 +12,11 @@
   "dependencies": {
     "@hono/node-server": "^1.13.8",
     "@hono/zod-openapi": "^0.19.2",
+    "@libsql/client": "^0.14.0",
     "@scalar/hono-api-reference": "^0.5.184",
     "dotenv": "^16.4.7",
     "dotenv-expand": "^12.0.1",
+    "drizzle-orm": "^0.40.0",
     "hono": "^4.7.4",
     "hono-pino": "^0.7.2",
     "pino": "^9.6.0",
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@nimec/eslint-config": "^2",
     "@types/node": "^20.11.17",
+    "drizzle-kit": "^0.30.5",
     "eslint": "^9",
     "prettier": "^3.5.3",
     "tsx": "^4.7.1"
