@@ -1,9 +1,5 @@
 import { serve } from '@hono/node-server';
-import { Hono } from 'hono';
-
-const app = new Hono();
-
-app.get('/', (c) => c.text('Hello Hono!'));
+import app from './app.js';
 
 serve(
   {
@@ -11,6 +7,7 @@ serve(
     port: 3000,
   },
   (info) => {
+    // eslint-disable-next-line no-console
     console.log(`Server is running on http://localhost:${info.port}`);
   }
 );
