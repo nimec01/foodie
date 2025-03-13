@@ -4,7 +4,7 @@ import { relations, sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
-import dishVariants from './dish-variant';
+import dishVariants, { selectDishVariantsSchema } from './dish-variant';
 
 const dishes = sqliteTable('dish', {
   id: text()
@@ -21,7 +21,9 @@ export const dishesRelations = relations(dishes, ({ many }) => ({
   variants: many(dishVariants),
 }));
 
-export const selectDishesSchema = createSelectSchema(dishes);
+export const selectDishesSchema = createSelectSchema(dishes).extend({
+  variants: z.array(selectDishVariantsSchema).optional(),
+});
 
 export const insertDishesSchema = createInsertSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),

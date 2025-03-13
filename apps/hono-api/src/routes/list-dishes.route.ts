@@ -23,6 +23,8 @@ const router = createRouter().openapi(
         descriptionIncludes: z.string().optional(),
         descriptionStartsWith: z.string().optional(),
         descriptionEndsWith: z.string().optional(),
+
+        includeVariants: z.coerce.boolean().optional().default(false),
       }),
     },
     responses: {
@@ -41,6 +43,7 @@ const router = createRouter().openapi(
       descriptionIncludes,
       descriptionStartsWith,
       descriptionEndsWith,
+      includeVariants,
     } = c.req.valid('query');
 
     const result = await database.query.dishes.findMany({
@@ -59,6 +62,9 @@ const router = createRouter().openapi(
           ? like(dishes.description, `%${descriptionEndsWith}`)
           : undefined
       ),
+      with: {
+        variants: includeVariants ? true : undefined,
+      },
     });
 
     return c.json(result);

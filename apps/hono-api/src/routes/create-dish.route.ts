@@ -8,6 +8,7 @@ import dishes, {
 } from '#/database/schema/dish';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 import database from '#/database';
+import { dishVariants } from '#/database/schema';
 
 const router = createRouter().openapi(
   createRoute({
@@ -36,7 +37,21 @@ const router = createRouter().openapi(
       .values(dishContent)
       .returning();
 
-    return c.json(inserted, HttpStatusCodes.OK);
+    const [insertedVariant] = await database
+      .insert(dishVariants)
+      .values({
+        dishId: inserted.id,
+        name: 'Default',
+      })
+      .returning();
+
+    return c.json(
+      {
+        ...inserted,
+        variants: [insertedVariant],
+      },
+      HttpStatusCodes.OK
+    );
   }
 );
 
