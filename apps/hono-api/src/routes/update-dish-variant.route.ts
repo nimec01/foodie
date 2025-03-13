@@ -36,7 +36,7 @@ const router = createRouter().openapi(
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish not found'
+        'Dish Variant not found'
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),

@@ -1,5 +1,7 @@
 import addDishVariant from '#/routes/add-dish-variant.route';
 import createDish from '#/routes/create-dish.route';
+import deleteDishVariant from '#/routes/delete-dish-variant.route';
+import deleteDish from '#/routes/delete-dish.route';
 import index from '#/routes/index.route';
 import listDishes from '#/routes/list-dishes.route.js';
 import updateDishVariant from '#/routes/update-dish-variant.route';
@@ -14,8 +16,10 @@ const routes = [
   listDishes,
   createDish,
   updateDish,
+  deleteDish,
   addDishVariant,
   updateDishVariant,
+  deleteDishVariant,
 ];
 
 configureOpenApi(app);
