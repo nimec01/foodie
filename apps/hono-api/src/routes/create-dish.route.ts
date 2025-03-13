@@ -3,7 +3,7 @@ import { createRoute } from '@hono/zod-openapi';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import dishes, {
-  insertDishSchema,
+  insertDishesSchema,
   selectDishesSchema,
 } from '#/database/schema/dish';
 import { createErrorSchema } from 'stoker/openapi/schemas';
@@ -15,7 +15,7 @@ const router = createRouter().openapi(
     method: 'post',
     path: '/create-dish',
     request: {
-      body: jsonContentRequired(insertDishSchema, 'The dish to create'),
+      body: jsonContentRequired(insertDishesSchema, 'The dish to create'),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
@@ -23,7 +23,7 @@ const router = createRouter().openapi(
         'Create a new dish'
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
-        createErrorSchema(insertDishSchema),
+        createErrorSchema(insertDishesSchema),
         'The validation error(s)'
       ),
     },

@@ -18,6 +18,6 @@ export default dishes;
 
 export const selectDishesSchema = createSelectSchema(dishes);
 
-export const insertDishSchema = createInsertSchema(dishes, {
+export const insertDishesSchema = createInsertSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),
 });

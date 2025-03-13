@@ -4,7 +4,7 @@ import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
 import dishes, {
-  insertDishSchema,
+  insertDishesSchema,
   selectDishesSchema,
 } from '#/database/schema/dish';
 import { notFoundSchema } from '#/lib/schemas';
@@ -15,7 +15,7 @@ import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
 
 const bodySchema = z.object({
   id: z.string().uuid(),
-  updateValues: insertDishSchema.partial(),
+  updateValues: insertDishesSchema.partial(),
 });
 
 const router = createRouter().openapi(
