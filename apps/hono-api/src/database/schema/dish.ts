@@ -1,9 +1,10 @@
 import { DISH_TYPES } from '#/lib/consts';
 import type { DishType } from '#/lib/types';
-import { sql } from 'drizzle-orm';
+import { relations, sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
+import dishVariants from './dish-variant';
 
 const dishes = sqliteTable('dish', {
   id: text()
@@ -15,6 +16,10 @@ const dishes = sqliteTable('dish', {
 });
 
 export default dishes;
+
+export const dishesRelations = relations(dishes, ({ many }) => ({
+  variants: many(dishVariants),
+}));
 
 export const selectDishesSchema = createSelectSchema(dishes);
 
