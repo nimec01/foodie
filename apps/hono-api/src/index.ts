@@ -1,6 +1,11 @@
 import { serve } from '@hono/node-server';
 import app from './app.js';
+import { migrateDatabase } from './database/migrate.js';
 import environment from './environment.js';
+
+if (environment.NODE_ENV === 'production') {
+  migrateDatabase();
+}
 
 serve(
   {

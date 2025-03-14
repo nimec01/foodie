@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "ES2022",
+    "module": "ESNext",
     "strict": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
@@ -13,9 +13,11 @@
     },
     "baseUrl": "./",
     "resolveJsonModule": true,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "outDir": "./dist"
   },
   "tsc-alias": {
     "resolveFullPaths": true
-  }
+  },
+  "exclude": ["node_modules"]
 }
