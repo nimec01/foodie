@@ -23,10 +23,14 @@ export const dishesRelations = relations(dishes, ({ many }) => ({
   serveEvents: many(serveEvents),
 }));
 
-export const selectDishesSchema = createSelectSchema(dishes).extend({
+export const selectDishesSchema = createSelectSchema(dishes, {
+  type: () => z.enum(DISH_TYPES).default('lunch'),
+}).extend({
   variants: z.array(selectDishVariantsSchema).optional(),
 });
 
 export const insertDishesSchema = createInsertSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),
 });
+
+export type Dish = z.infer<typeof selectDishesSchema>;

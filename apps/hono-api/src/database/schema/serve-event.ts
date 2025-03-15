@@ -39,3 +39,5 @@ export const insertServeEventsSchema = createInsertSchema(serveEvents, {
     .optional()
     .default(dateObjectToDateString(new Date())),
 });
+
+export type ServeEvent = z.infer<typeof selectServeEventsSchema>;

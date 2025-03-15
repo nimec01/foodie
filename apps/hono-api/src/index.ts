@@ -3,6 +3,7 @@ import app from './app';
 import { migrateDatabase } from './database/migrate';
 import environment from './environment';
 
+export type * from '#/database/schema';
 export { type AppType } from './app';
 
 if (environment.NODE_ENV === 'production') {

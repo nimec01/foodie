@@ -31,3 +31,5 @@ export const selectDishVariantsSchema = createSelectSchema(dishVariants);
 export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
   dishId: () => z.string().uuid(),
 });
+
+export type DishVariant = z.infer<typeof selectDishVariantsSchema>;
