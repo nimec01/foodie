@@ -26,7 +26,7 @@ const routes = [
   serveDishVariant,
   listServeEvents,
   deleteServeEvent,
-];
+] as const;
 
 configureOpenApi(app);
 
@@ -35,3 +35,5 @@ routes.forEach((route) => {
 });
 
 export default app;
+
+export type AppType = (typeof routes)[number];
