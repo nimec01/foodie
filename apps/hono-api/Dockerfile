@@ -31,10 +31,10 @@ COPY --chown=hono:nodejs drizzle/migrations /app/drizzle/migrations
 RUN mkdir -p db/ && chown -R hono:nodejs db/
 
 USER hono
-EXPOSE 3000
+EXPOSE 9999
 
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=9999
 ENV LOG_LEVEL=info
 
 CMD ["node", "/app/dist/src/index.js"]
