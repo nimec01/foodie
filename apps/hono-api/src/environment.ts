@@ -12,6 +12,7 @@ const EnvironmentSchema = z.object({
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
     .default('info'),
   DATABASE_URL: z.string().url(),
+  ALLOWED_ORIGINS: z.string().url().optional(),
 });
 
 export type Environment = z.infer<typeof EnvironmentSchema>;

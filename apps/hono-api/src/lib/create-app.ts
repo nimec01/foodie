@@ -1,5 +1,7 @@
+import environment from '#/environment';
 import { logger } from '#/middlewares/logger';
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { cors } from 'hono/cors';
 import { requestId } from 'hono/request-id';
 import { notFound, onError, serveEmojiFavicon } from 'stoker/middlewares';
 import { defaultHook } from 'stoker/openapi';
@@ -20,6 +22,14 @@ export default function createApp() {
   app.notFound(notFound);
 
   app.onError(onError);
+
+  app.use('*', async (c, next) => {
+    const corsMiddlewareHandler = cors({
+      origin: environment?.ALLOWED_ORIGINS?.split(';') || [],
+    });
+
+    return corsMiddlewareHandler(c, next);
+  });
 
   return app;
 }
