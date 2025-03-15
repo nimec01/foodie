@@ -1,7 +1,9 @@
 import { serve } from '@hono/node-server';
-import app from './app.js';
-import { migrateDatabase } from './database/migrate.js';
-import environment from './environment.js';
+import app from './app';
+import { migrateDatabase } from './database/migrate';
+import environment from './environment';
+
+export { type AppType } from './app';
 
 if (environment.NODE_ENV === 'production') {
   migrateDatabase();

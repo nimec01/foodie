@@ -1,14 +1,14 @@
-import { createRouter } from '#/lib/create-app.js';
-import { createRoute } from '@hono/zod-openapi';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
-import * as HttpStatusCodes from 'stoker/http-status-codes';
+import database from '#/database';
+import { dishVariants } from '#/database/schema';
 import dishes, {
   insertDishesSchema,
   selectDishesSchema,
 } from '#/database/schema/dish';
+import { createRouter } from '#/lib/create-app';
+import { createRoute } from '@hono/zod-openapi';
+import * as HttpStatusCodes from 'stoker/http-status-codes';
+import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
-import database from '#/database';
-import { dishVariants } from '#/database/schema';
 
 const router = createRouter().openapi(
   createRoute({

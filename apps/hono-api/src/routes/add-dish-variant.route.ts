@@ -3,7 +3,7 @@ import dishVariants, {
   insertDishVariantsSchema,
   selectDishVariantsSchema,
 } from '#/database/schema/dish-variant';
-import { createRouter } from '#/lib/create-app.js';
+import { createRouter } from '#/lib/create-app';
 import { createRoute } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';

@@ -14,10 +14,11 @@
     "baseUrl": "./",
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "declaration": true
   },
   "tsc-alias": {
     "resolveFullPaths": true
   },
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "dist/"]
 }

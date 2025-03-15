@@ -1,9 +1,9 @@
+import { logger } from '#/middlewares/logger';
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { notFound, onError, serveEmojiFavicon } from 'stoker/middlewares';
 import { requestId } from 'hono/request-id';
-import { logger } from '#/middlewares/logger.js';
+import { notFound, onError, serveEmojiFavicon } from 'stoker/middlewares';
 import { defaultHook } from 'stoker/openapi';
-import type { AppBindings } from './types.js';
+import type { AppBindings } from './types';
 
 export function createRouter() {
   return new OpenAPIHono<AppBindings>({

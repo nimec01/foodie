@@ -4,13 +4,13 @@ import deleteDishVariant from '#/routes/delete-dish-variant.route';
 import deleteDish from '#/routes/delete-dish.route';
 import deleteServeEvent from '#/routes/delete-serve-event.route';
 import index from '#/routes/index.route';
-import listDishes from '#/routes/list-dishes.route.js';
-import listServeEvents from '#/routes/list-serve-events.route.js';
+import listDishes from '#/routes/list-dishes.route';
+import listServeEvents from '#/routes/list-serve-events.route';
 import serveDishVariant from '#/routes/serve-dish-variant.route';
 import updateDishVariant from '#/routes/update-dish-variant.route';
 import updateDish from '#/routes/update-dish.route';
-import configureOpenApi from './lib/configure-openapi.js';
-import createApp from './lib/create-app.js';
+import configureOpenApi from './lib/configure-openapi';
+import createApp from './lib/create-app';
 
 const app = createApp();
 

@@ -1,4 +1,4 @@
-import environment from '#/environment.js';
+import environment from '#/environment';
 import { pinoLogger } from 'hono-pino';
 import { pino } from 'pino';
 import pretty from 'pino-pretty';
