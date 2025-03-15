@@ -1,5 +1,5 @@
 {
-  "name": "hono-api",
+  "name": "@nimec/hono-api",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

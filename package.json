@@ -1,5 +1,5 @@
 {
-  "name": "foodie-monorepo",
+  "name": "@nimec/foodie-monorepo",
   "version": "0.0.0",
   "scripts": {},
   "devDependencies": {
