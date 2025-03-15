@@ -5,5 +5,11 @@
     "source.organizeImports": "always",
     "source.fixAll.ts": "always",
     "source.sortImports": "always"
-  }
+  },
+
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "file": "./.vscode/daisyui.md"
+    }
+  ]
 }
