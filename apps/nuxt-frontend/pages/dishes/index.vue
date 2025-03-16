@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import type { Dish } from '@nimec/hono-api';
-import type { DishType } from '@nimec/hono-api/dist/src/lib/types';
+import type { Dish, DishType } from '@nimec/hono-api';
 import rpcClient from '~/lib/rpc';
 
 const searchText = ref<string>('');
@@ -28,10 +27,11 @@ const { data: dishes } = useLazyAsyncData(
 );
 
 function handleTypeFilterChange(event: Event) {
-  if (event.target.type === 'reset') {
+  const target = event.target as HTMLInputElement;
+  if (target?.type === 'reset') {
     dishType.value = undefined;
-  } else if (event.target.type === 'radio') {
-    dishType.value = event.target.value;
+  } else if (target.type === 'radio') {
+    dishType.value = target.value as DishType;
   }
 }
 </script>
