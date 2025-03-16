@@ -1,11 +1,12 @@
-import { createRouter } from '#/lib/create-app.js';
-import { createRoute, z } from '@hono/zod-openapi';
-import { jsonContent } from 'stoker/openapi/helpers';
-import * as HttpStatusCodes from 'stoker/http-status-codes';
-import dishes, { selectDishesSchema } from '#/database/schema/dish';
 import database from '#/database';
+import dishes, { selectDishesSchema } from '#/database/schema/dish';
 import { DISH_TYPES } from '#/lib/consts';
+import { createRouter } from '#/lib/create-app.js';
+import type { DishType } from '#/lib/types';
+import { createRoute, z } from '@hono/zod-openapi';
 import { and, inArray, like } from 'drizzle-orm';
+import * as HttpStatusCodes from 'stoker/http-status-codes';
+import { jsonContent } from 'stoker/openapi/helpers';
 
 const router = createRouter().openapi(
   createRoute({
@@ -18,7 +19,9 @@ const router = createRouter().openapi(
         nameStartsWith: z.string().optional(),
         nameEndsWith: z.string().optional(),
 
-        type: z.array(z.enum(DISH_TYPES)).optional(),
+        type: z
+          .union([z.enum(DISH_TYPES), z.array(z.enum(DISH_TYPES))])
+          .optional(),
 
         descriptionIncludes: z.string().optional(),
         descriptionStartsWith: z.string().optional(),
@@ -46,12 +49,19 @@ const router = createRouter().openapi(
       includeVariants,
     } = c.req.valid('query');
 
+    const typeList: DishType[] = [];
+    if (type && Array.isArray(type)) {
+      typeList.push(...type);
+    } else if (type) {
+      typeList.push(type);
+    }
+
     const result = await database.query.dishes.findMany({
       where: and(
         nameIncludes ? like(dishes.name, `%${nameIncludes}%`) : undefined,
         nameStartsWith ? like(dishes.name, `${nameStartsWith}%`) : undefined,
         nameEndsWith ? like(dishes.name, `%${nameEndsWith}`) : undefined,
-        type ? inArray(dishes.type, type) : undefined,
+        type ? inArray(dishes.type, typeList) : undefined,
         descriptionIncludes
           ? like(dishes.description, `%${descriptionIncludes}%`)
           : undefined,
