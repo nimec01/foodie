@@ -25,7 +25,7 @@ export default function createApp() {
 
   app.use('*', async (c, next) => {
     const corsMiddlewareHandler = cors({
-      origin: environment?.ALLOWED_ORIGINS?.split(';') || [],
+      origin: environment?.ALLOWED_ORIGINS || [],
     });
 
     return corsMiddlewareHandler(c, next);

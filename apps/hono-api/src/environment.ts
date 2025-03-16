@@ -12,7 +12,32 @@ const EnvironmentSchema = z.object({
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
     .default('info'),
   DATABASE_URL: z.string().url(),
-  ALLOWED_ORIGINS: z.string().url().optional(),
+  ALLOWED_ORIGINS: z
+    .string()
+    .optional()
+    .transform((value, context) => {
+      const values = value?.split(';');
+
+      if (!values) {
+        return [];
+      }
+
+      const { success, data } = z
+        .array(z.string().url())
+        .optional()
+        .safeParse(values);
+
+      if (success) {
+        return data;
+      }
+      context.addIssue({
+        code: 'invalid_string',
+        message: 'Origin must be a valid URL',
+        validation: 'url',
+      });
+
+      return [];
+    }),
 });
 
 export type Environment = z.infer<typeof EnvironmentSchema>;
