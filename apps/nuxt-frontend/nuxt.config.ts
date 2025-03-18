@@ -4,9 +4,21 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', 'notivue/animations.css'],
   vite: {
     plugins: [tailwindcss()],
   },
-  modules: ['@nuxt/eslint'],
+  modules: ['@nuxt/eslint', '@nuxt/icon', 'notivue/nuxt'],
+  notivue: {
+    position: 'bottom-right',
+    limit: 5,
+    notifications: {
+      global: {
+        duration: 5000,
+      },
+    },
+  },
+  icon: {
+    size: '1rem',
+  },
 });

@@ -2,9 +2,6 @@
 import type { DishType } from '@nimec/hono-api';
 import rpcClient from '~/lib/rpc';
 
-const submitted = ref(false);
-const submitSuccess = ref(false);
-
 async function handleSubmit(event: Event) {
   const formData = new FormData(event.target as HTMLFormElement);
   const name = formData.get('name') as string;
@@ -19,8 +16,13 @@ async function handleSubmit(event: Event) {
     },
   });
 
-  submitted.value = true;
-  submitSuccess.value = response.ok;
+  if (response.ok) {
+    // eslint-disable-next-line @cspell/spellchecker
+    push.success('Gericht wurde erfolgreich erstellt.');
+  } else {
+    // eslint-disable-next-line @cspell/spellchecker
+    push.error('Gericht konnte nicht erstellt werden.');
+  }
 }
 </script>
 
@@ -67,45 +69,5 @@ async function handleSubmit(event: Event) {
         </button>
       </div>
     </form>
-    <div
-      v-if="submitted && submitSuccess"
-      role="alert"
-      class="alert alert-success my-4"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-6 w-6 shrink-0 stroke-current"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-        />
-      </svg>
-      <span>Das Gericht wurde erstellt!</span>
-    </div>
-    <div
-      v-if="submitted && !submitSuccess"
-      role="alert"
-      class="alert alert-error my-4"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-6 w-6 shrink-0 stroke-current"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-        />
-      </svg>
-      <span>Beim Erstellen des Gerichts ist ein Fehler aufgetreten!</span>
-    </div>
   </main>
 </template>

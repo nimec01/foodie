@@ -5,4 +5,8 @@
       <NuxtPage />
     </div>
   </div>
+
+  <Notivue v-slot="notivueItem">
+    <ToastNotification :item="notivueItem" />
+  </Notivue>
 </template>
