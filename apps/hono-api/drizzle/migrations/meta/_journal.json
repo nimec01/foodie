@@ -8,6 +8,13 @@
       "when": 1741975956000,
       "tag": "0000_daily_true_believers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1742316928659,
+      "tag": "0001_purple_polaris",
+      "breakpoints": true
     }
   ]
 }

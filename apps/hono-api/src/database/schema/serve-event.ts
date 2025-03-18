@@ -9,7 +9,9 @@ const serveEvents = sqliteTable('serveEvents', {
     .default(sql`(uuid())`),
   dishVariantId: text()
     .notNull()
-    .references(() => dishVariants.id),
+    .references(() => dishVariants.id, {
+      onDelete: 'cascade',
+    }),
   servedAt: text()
     .notNull()
     .$defaultFn(() => dateObjectToDateString(new Date())),
