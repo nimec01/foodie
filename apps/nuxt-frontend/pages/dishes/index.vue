@@ -107,7 +107,7 @@ function handleTypeFilterChange(event: Event) {
       class="mt-4 grid grid-cols-3 @max-lg:grid-cols-1 gap-4 grow overflow-auto"
     >
       <p
-        v-if="dishes?.length === 0"
+        v-if="(dishes || []).length === 0"
         class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
       >
         Keine Gerichte gefunden
