@@ -3,6 +3,7 @@ import createDish from '#/routes/create-dish.route';
 import deleteDishVariant from '#/routes/delete-dish-variant.route';
 import deleteDish from '#/routes/delete-dish.route';
 import deleteServeEvent from '#/routes/delete-serve-event.route';
+import getDishDetails from '#/routes/get-dish-details.route';
 import index from '#/routes/index.route';
 import listDishes from '#/routes/list-dishes.route';
 import listServeEvents from '#/routes/list-serve-events.route';
@@ -17,6 +18,7 @@ const app = createApp();
 const routes = [
   index,
   listDishes,
+  getDishDetails,
   createDish,
   updateDish,
   deleteDish,
