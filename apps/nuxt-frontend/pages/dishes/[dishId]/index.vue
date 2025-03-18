@@ -6,6 +6,7 @@ import rpcClient from '~/lib/rpc';
 const { params } = useRoute();
 
 const deleteDialog = useTemplateRef('delete_dish_modal');
+const createVariantDialog = useTemplateRef('create_variant_modal');
 
 const { data: dish } = useLazyAsyncData('dishDetails', async () => {
   const response = await rpcClient['get-dish-details'].$get({
@@ -48,6 +49,33 @@ async function handleDishDeletion() {
     push.error('Fehler beim Löschen des Gerichts');
   }
 }
+
+async function handleVariantCreation(event: Event) {
+  const formElement = event.target as HTMLFormElement;
+  const formData = new FormData(formElement);
+
+  const name = formData.get('name')!.toString();
+  const description = formData.get('description')?.toString();
+
+  const response = await rpcClient['add-dish-variant'].$post({
+    json: {
+      dishId: dish.value!.id,
+      name,
+      description,
+    },
+  });
+
+  if (response.ok) {
+    formElement.reset();
+    // eslint-disable-next-line @cspell/spellchecker
+    push.success('Gerichtsvariante erfolgreich erstellt');
+    refreshNuxtData('dishDetails');
+  } else {
+    event.preventDefault();
+    // eslint-disable-next-line @cspell/spellchecker
+    push.error('Fehler beim Erstellen der Gerichtsvariante');
+  }
+}
 </script>
 
 <template>
@@ -58,6 +86,12 @@ async function handleDishDeletion() {
           <h2 class="card-title text-2xl">{{ dish?.name }}</h2>
           <p>{{ dish?.description }}</p>
           <div class="card-actions justify-end">
+            <button
+              class="btn btn-primary"
+              @click="createVariantDialog?.showModal()"
+            >
+              Variante hinzufügen
+            </button>
             <button
               class="btn btn-error btn-square"
               @click="deleteDialog?.showModal()"
@@ -79,7 +113,7 @@ async function handleDishDeletion() {
           <div
             v-for="variant in dish?.variants"
             :key="variant.id"
-            class="card w-fit bg-primary text-primary-content card-sm shadow-sm"
+            class="card min-w-24 w-fit bg-primary text-primary-content card-sm shadow-sm"
           >
             <div class="card-body">
               <h2 class="card-title">{{ variant.name }}</h2>
@@ -140,6 +174,44 @@ async function handleDishDeletion() {
           </form>
         </div>
       </div>
+    </dialog>
+    <dialog ref="create_variant_modal" class="modal">
+      <div class="modal-box">
+        <form method="dialog">
+          <button
+            class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+          >
+            <Icon name="heroicons:x-mark-20-solid" />
+          </button>
+        </form>
+        <form method="dialog" @submit="handleVariantCreation">
+          <h3 class="text-lg font-bold">Gerichtsvariante erstellen</h3>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Name</legend>
+            <input
+              type="text"
+              name="name"
+              class="input w-full validator"
+              required
+            />
+            <div class="validator-hint">
+              Eine Gerichtsvariante benötigt einen Namen.
+            </div>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Beschreibung</legend>
+            <textarea
+              name="description"
+              class="textarea w-full h-24"
+            ></textarea>
+            <div class="fieldset-label">Optional</div>
+          </fieldset>
+          <button class="btn btn-primary mt-2" type="submit">Erstellen</button>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
     </dialog>
   </div>
 </template>
