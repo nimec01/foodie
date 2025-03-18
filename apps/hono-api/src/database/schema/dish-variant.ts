@@ -1,8 +1,7 @@
 import { relations, sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
-import { z } from 'zod';
 import dishes from './dish';
+import serveEvents from './serve-event';
 
 const dishVariants = sqliteTable('dishVariant', {
   id: text()
@@ -19,17 +18,13 @@ const dishVariants = sqliteTable('dishVariant', {
 
 export default dishVariants;
 
-export const dishVariantsRelations = relations(dishVariants, ({ one }) => ({
-  dish: one(dishes, {
-    fields: [dishVariants.dishId],
-    references: [dishes.id],
-  }),
-}));
-
-export const selectDishVariantsSchema = createSelectSchema(dishVariants);
-
-export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
-  dishId: () => z.string().uuid(),
-});
-
-export type DishVariant = z.infer<typeof selectDishVariantsSchema>;
+export const dishVariantsRelations = relations(
+  dishVariants,
+  ({ one, many }) => ({
+    dish: one(dishes, {
+      fields: [dishVariants.dishId],
+      references: [dishes.id],
+    }),
+    serveEvents: many(serveEvents),
+  })
+);

@@ -1,5 +1,5 @@
 import database from '#/database';
-import dishes, { selectDishesSchema } from '#/database/schema/dish';
+import { dishes, selectDishesSchema } from '#/database/schema';
 import { DISH_TYPES } from '#/lib/consts';
 import { createRouter } from '#/lib/create-app.js';
 import type { DishType } from '#/lib/types';

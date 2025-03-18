@@ -1,5 +1,5 @@
 import database from '#/database';
-import dishes, { selectDishesSchema } from '#/database/schema/dish';
+import { dishes, selectDishesSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';

@@ -1,8 +1,9 @@
 import database from '#/database';
-import dishVariants, {
+import {
+  dishVariants,
   insertDishVariantsSchema,
   selectDishVariantsSchema,
-} from '#/database/schema/dish-variant';
+} from '#/database/schema';
 import { createRouter } from '#/lib/create-app';
 import { createRoute } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';

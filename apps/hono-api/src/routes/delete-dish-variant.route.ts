@@ -1,7 +1,5 @@
 import database from '#/database';
-import dishVariants, {
-  selectDishVariantsSchema,
-} from '#/database/schema/dish-variant';
+import { dishVariants, selectDishVariantsSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';

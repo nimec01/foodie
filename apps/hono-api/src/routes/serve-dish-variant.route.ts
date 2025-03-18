@@ -1,8 +1,9 @@
 import database from '#/database';
-import serveEvents, {
+import {
   insertServeEventsSchema,
   selectServeEventsSchema,
-} from '#/database/schema/serve-event';
+  serveEvents,
+} from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { createRoute } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';

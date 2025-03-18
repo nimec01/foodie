@@ -1,8 +1,9 @@
 import database from '#/database';
-import dishVariants, {
+import {
+  dishVariants,
   insertDishVariantsSchema,
   selectDishVariantsSchema,
-} from '#/database/schema/dish-variant';
+} from '#/database/schema';
 import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';

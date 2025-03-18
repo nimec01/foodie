@@ -1,7 +1,5 @@
 import database from '#/database';
-import serveEvents, {
-  selectServeEventsSchema,
-} from '#/database/schema/serve-event';
+import { selectServeEventsSchema, serveEvents } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';
