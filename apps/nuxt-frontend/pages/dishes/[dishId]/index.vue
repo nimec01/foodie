@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import { useConfirm } from '#imports';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { flatMap } from 'lodash';
 import rpcClient from '~/lib/rpc';
 
 const { params } = useRoute();
 
-const deleteDialog = useTemplateRef('delete_dish_modal');
+const confirm = useConfirm();
+
 const createVariantDialog = useTemplateRef('create_variant_modal');
 
 const { data: dish } = useLazyAsyncData('dishDetails', async () => {
@@ -34,19 +36,32 @@ const serveHistory = computed<{ date: Date; variantName: string }[]>(() =>
 );
 
 async function handleDishDeletion() {
-  const response = await rpcClient['delete-dish'].$post({
-    json: {
-      id: dish.value!.id,
-    },
+  const accepted = await confirm({
+    // eslint-disable-next-line @cspell/spellchecker
+    title: 'Bist du dir sicher?',
+    // eslint-disable-next-line @cspell/spellchecker
+    message: `Möchtest du wirklich das Gericht ${dish.value!.name} löschen?`,
+    // eslint-disable-next-line @cspell/spellchecker
+    confirmButtonText: 'Ja, löschen',
+    // eslint-disable-next-line @cspell/spellchecker
+    cancelButtonText: 'Abbrechen',
   });
 
-  if (response.ok) {
-    await navigateTo('/dishes');
-    // eslint-disable-next-line @cspell/spellchecker
-    push.success('Gericht erfolgreich gelöscht');
-  } else {
-    // eslint-disable-next-line @cspell/spellchecker
-    push.error('Fehler beim Löschen des Gerichts');
+  if (accepted) {
+    const response = await rpcClient['delete-dish'].$post({
+      json: {
+        id: dish.value!.id,
+      },
+    });
+
+    if (response.ok) {
+      await navigateTo('/dishes');
+      // eslint-disable-next-line @cspell/spellchecker
+      push.success('Gericht erfolgreich gelöscht');
+    } else {
+      // eslint-disable-next-line @cspell/spellchecker
+      push.error('Fehler beim Löschen des Gerichts');
+    }
   }
 }
 
@@ -94,7 +109,7 @@ async function handleVariantCreation(event: Event) {
             </button>
             <button
               class="btn btn-error btn-square"
-              @click="deleteDialog?.showModal()"
+              @click="handleDishDeletion"
             >
               <Icon name="heroicons:trash-20-solid" />
             </button>
@@ -158,23 +173,6 @@ async function handleVariantCreation(event: Event) {
         </div>
       </section>
     </main>
-    <dialog ref="delete_dish_modal" class="modal">
-      <div class="modal-box">
-        <h3 class="text-lg font-bold">Bist du dir sicher?</h3>
-        <p class="py-4">
-          Möchtest du wirklich das Gericht
-          <span class="font-bold">{{ dish?.name }}</span> löschen?
-        </p>
-        <div class="modal-action">
-          <form method="dialog" class="flex gap-2">
-            <button class="btn btn-error" @click="handleDishDeletion">
-              Ja, löschen!
-            </button>
-            <button class="btn">Nein</button>
-          </form>
-        </div>
-      </div>
-    </dialog>
     <dialog ref="create_variant_modal" class="modal">
       <div class="modal-box">
         <form method="dialog">
