@@ -2,13 +2,13 @@
 import { useConfirm } from '#imports';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { flatMap } from 'lodash';
+import { useModal } from 'vue-final-modal';
+import CreateDishVariantModal from '~/components/create-dish-variant-modal.vue';
 import rpcClient from '~/lib/rpc';
 
 const { params } = useRoute();
 
 const confirm = useConfirm();
-
-const createVariantDialog = useTemplateRef('create_variant_modal');
 
 const { data: dish } = useLazyAsyncData('dishDetails', async () => {
   const response = await rpcClient['get-dish-details'].$get({
@@ -65,13 +65,13 @@ async function handleDishDeletion() {
   }
 }
 
-async function handleVariantCreation(event: Event) {
-  const formElement = event.target as HTMLFormElement;
-  const formData = new FormData(formElement);
-
-  const name = formData.get('name')!.toString();
-  const description = formData.get('description')?.toString();
-
+async function handleVariantCreation({
+  name,
+  description,
+}: {
+  name: string;
+  description?: string;
+}) {
   const response = await rpcClient['add-dish-variant'].$post({
     json: {
       dishId: dish.value!.id,
@@ -81,16 +81,21 @@ async function handleVariantCreation(event: Event) {
   });
 
   if (response.ok) {
-    formElement.reset();
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich erstellt');
     refreshNuxtData('dishDetails');
   } else {
-    event.preventDefault();
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtsvariante');
   }
 }
+
+const { open: openCreateDishDialog } = useModal({
+  component: CreateDishVariantModal,
+  attrs: {
+    onSubmitted: handleVariantCreation,
+  },
+});
 </script>
 
 <template>
@@ -101,10 +106,7 @@ async function handleVariantCreation(event: Event) {
           <h2 class="card-title text-2xl">{{ dish?.name }}</h2>
           <p>{{ dish?.description }}</p>
           <div class="card-actions justify-end">
-            <button
-              class="btn btn-primary"
-              @click="createVariantDialog?.showModal()"
-            >
+            <button class="btn btn-primary" @click="openCreateDishDialog">
               Variante hinzufügen
             </button>
             <button
@@ -173,43 +175,5 @@ async function handleVariantCreation(event: Event) {
         </div>
       </section>
     </main>
-    <dialog ref="create_variant_modal" class="modal">
-      <div class="modal-box">
-        <form method="dialog">
-          <button
-            class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-          >
-            <Icon name="heroicons:x-mark-20-solid" />
-          </button>
-        </form>
-        <form method="dialog" @submit="handleVariantCreation">
-          <h3 class="text-lg font-bold">Gerichtsvariante erstellen</h3>
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend">Name</legend>
-            <input
-              type="text"
-              name="name"
-              class="input w-full validator"
-              required
-            />
-            <div class="validator-hint">
-              Eine Gerichtsvariante benötigt einen Namen.
-            </div>
-          </fieldset>
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend">Beschreibung</legend>
-            <textarea
-              name="description"
-              class="textarea w-full h-24"
-            ></textarea>
-            <div class="fieldset-label">Optional</div>
-          </fieldset>
-          <button class="btn btn-primary mt-2" type="submit">Erstellen</button>
-        </form>
-      </div>
-      <form method="dialog" class="modal-backdrop">
-        <button>close</button>
-      </form>
-    </dialog>
   </div>
 </template>
