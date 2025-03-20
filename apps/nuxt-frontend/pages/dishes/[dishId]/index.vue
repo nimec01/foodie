@@ -24,15 +24,16 @@ const { data: dish } = useLazyAsyncData('dishDetails', async () => {
   throw new Error('Failed to fetch dish details');
 });
 
-const serveHistory = computed<{ date: Date; variantName: string }[]>(() =>
-  flatMap(
-    dish.value?.variants ?? [],
-    (variant: DishVariant & { serveEvents: ServeEvent[] }) =>
-      variant.serveEvents.map((serveEvent) => ({
-        date: new Date(serveEvent.servedAt),
-        variantName: variant.name,
-      }))
-  )
+const serveHistory = computed(
+  () =>
+    flatMap(
+      dish.value?.variants ?? [],
+      (variant: DishVariant & { serveEvents: ServeEvent[] }) =>
+        variant.serveEvents.map((serveEvent) => ({
+          date: new Date(serveEvent.servedAt),
+          variantName: variant.name,
+        }))
+    ) as unknown as { date: Date; variantName: string }[]
 );
 
 async function handleDishDeletion() {
