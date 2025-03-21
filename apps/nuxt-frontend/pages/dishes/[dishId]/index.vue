@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useConfirm } from '#imports';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
-import { flatMap } from 'lodash';
+
 import { useModal } from 'vue-final-modal';
 import CreateDishVariantModal from '~/components/create-dish-variant-modal.vue';
 import rpcClient from '~/lib/rpc';
@@ -18,22 +18,22 @@ const { data: dish } = useLazyAsyncData('dishDetails', async () => {
   });
 
   if (response.ok) {
-    return (await response.json()) satisfies Dish;
+    return (await response.json()) as Omit<Dish, 'variants'> & {
+      variants: (DishVariant & { serveEvents: ServeEvent[] })[];
+    };
   }
 
   throw new Error('Failed to fetch dish details');
 });
 
-const serveHistory = computed(
-  () =>
-    flatMap(
-      dish.value?.variants ?? [],
-      (variant: DishVariant & { serveEvents: ServeEvent[] }) =>
-        variant.serveEvents.map((serveEvent) => ({
-          date: new Date(serveEvent.servedAt),
-          variantName: variant.name,
-        }))
-    ) as unknown as { date: Date; variantName: string }[]
+const serveHistory = computed(() =>
+  (dish.value?.variants ?? []).flatMap(
+    (variant: DishVariant & { serveEvents: ServeEvent[] }) =>
+      variant.serveEvents.map((serveEvent) => ({
+        date: new Date(serveEvent.servedAt),
+        variantName: variant.name,
+      }))
+  )
 );
 
 async function handleDishDeletion() {
