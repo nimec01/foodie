@@ -63,15 +63,15 @@ function handleFormSubmission(event: Event) {
             </fieldset>
             <fieldset class="fieldset">
               <legend class="fieldset-legend">Gerichtsvariante</legend>
-              <select class="select w-full" name="dishVariantId">
-                <option
-                  v-for="variant in variants"
-                  :key="variant.variantId"
-                  :value="variant.variantId"
-                >
-                  {{ variant.dishName }} - {{ variant.variantName }}
-                </option>
-              </select>
+              <Combobox
+                :options="
+                  variants.map((variant) => ({
+                    value: variant.variantId,
+                    label: `${variant.dishName} - ${variant.variantName}`,
+                  }))
+                "
+                name="dishVariantId"
+              />
             </fieldset>
             <div class="mt-2 flex gap-2">
               <button type="submit" class="btn btn-primary">Erstellen</button>
