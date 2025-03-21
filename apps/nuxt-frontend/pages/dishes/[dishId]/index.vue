@@ -41,7 +41,7 @@ async function handleDishDeletion() {
     // eslint-disable-next-line @cspell/spellchecker
     title: 'Bist du dir sicher?',
     // eslint-disable-next-line @cspell/spellchecker
-    message: `Möchtest du wirklich das Gericht ${dish.value!.name} löschen?`,
+    message: `Möchtest du wirklich das Gericht <span class="font-bold">${dish.value!.name}</span> löschen?`,
     // eslint-disable-next-line @cspell/spellchecker
     confirmButtonText: 'Ja, löschen',
     // eslint-disable-next-line @cspell/spellchecker
@@ -88,6 +88,36 @@ async function handleVariantCreation({
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtsvariante');
+  }
+}
+
+async function handleVariantDeletion(dishVariant: DishVariant) {
+  const accepted = await confirm({
+    // eslint-disable-next-line @cspell/spellchecker
+    title: 'Bist du dir sicher?',
+    // eslint-disable-next-line @cspell/spellchecker
+    message: `Möchtest du wirklich die Variante <span class="font-bold">${dishVariant.name}</span> löschen?`,
+    // eslint-disable-next-line @cspell/spellchecker
+    confirmButtonText: 'Ja, löschen',
+    // eslint-disable-next-line @cspell/spellchecker
+    cancelButtonText: 'Abbrechen',
+  });
+
+  if (accepted) {
+    const response = await rpcClient['delete-dish-variant'].$post({
+      json: {
+        id: dishVariant.id,
+      },
+    });
+
+    if (response.ok) {
+      // eslint-disable-next-line @cspell/spellchecker
+      push.success('Variante erfolgreich gelöscht');
+      refreshNuxtData('dishDetails');
+    } else {
+      // eslint-disable-next-line @cspell/spellchecker
+      push.error('Fehler beim Löschen der Variante');
+    }
   }
 }
 
@@ -138,6 +168,14 @@ const { open: openCreateDishDialog } = useModal({
               <p>
                 {{ variant.description }}
               </p>
+              <div class="card-actions">
+                <button
+                  class="btn btn-sm btn-error"
+                  @click="() => handleVariantDeletion(variant)"
+                >
+                  <Icon name="heroicons:trash-20-solid" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
