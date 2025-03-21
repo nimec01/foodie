@@ -46,11 +46,18 @@ async function handleSubmit(event: Event) {
         </fieldset>
         <fieldset class="fieldset">
           <legend class="fieldset-legend text-base">Typ des Gerichts</legend>
-          <select class="select validator w-full" name="type">
-            <option value="breakfast">Frühstücksgericht</option>
-            <option value="lunch" selected>Mittagsgericht</option>
-            <option value="dinner">Abendgericht</option>
-          </select>
+          <Select
+            :options="[
+              // eslint-disable-next-line @cspell/spellchecker
+              { value: 'breakfast', label: 'Frühstücksgericht' },
+              // eslint-disable-next-line @cspell/spellchecker
+              { value: 'lunch', label: 'Mittagsgericht' },
+              // eslint-disable-next-line @cspell/spellchecker
+              { value: 'dinner', label: 'Abendgericht' },
+            ]"
+            name="type"
+            default-value="lunch"
+          />
         </fieldset>
         <fieldset class="fieldset @min-md:col-span-2">
           <legend class="fieldset-legend text-base">Beschreibung</legend>

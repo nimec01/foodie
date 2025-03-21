@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable import-x/no-extraneous-dependencies */
 
 import nimec from '@nimec/eslint-config';
@@ -32,6 +33,11 @@ export default withNuxt(
         parser: typescriptParser,
         project: './tsconfig.json',
       },
+    },
+  },
+  {
+    rules: {
+      'vue/multi-word-component-names': 'off',
     },
   }
 );
