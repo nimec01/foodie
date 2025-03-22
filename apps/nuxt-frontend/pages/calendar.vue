@@ -1,5 +1,9 @@
 <script lang="ts" setup>
-import type { Dish, ServeEvent } from '@nimec/hono-api';
+import type { CalendarOptions } from '@fullcalendar/core';
+import deLocale from '@fullcalendar/core/locales/de';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import FullCalendar from '@fullcalendar/vue3';
+import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import rpcClient from '~/lib/rpc';
@@ -26,7 +30,9 @@ const { data: serveEvents } = useLazyAsyncData('serveEvents', async () => {
   });
 
   if (response.ok) {
-    return (await response.json()) satisfies ServeEvent[];
+    return (await response.json()) as (Omit<ServeEvent, 'dishVariant'> & {
+      dishVariant: DishVariant & { dish: Dish };
+    })[];
   }
 
   return undefined;
@@ -63,16 +69,73 @@ const { open: openAddServeEventModal } = useModal({
     onSubmitted: handleAddDishVariantCreation,
   },
 });
+
+const currentMonth = ref(new Date());
+const calendarReference = useTemplateRef('fullCalendar');
+
+const calendarOptions: CalendarOptions = {
+  locale: deLocale,
+  plugins: [dayGridPlugin],
+  initialView: 'dayGridMonth',
+  firstDay: 1,
+  fixedWeekCount: false,
+  headerToolbar: false,
+  events: serveEvents.value?.map((serveEvent) => ({
+    title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
+    date: serveEvent.servedAt,
+  })),
+};
+
+function handlePreviousMonth() {
+  calendarReference.value?.getApi().prev();
+  currentMonth.value = calendarReference.value!.getApi().getDate();
+}
+
+function handleToday() {
+  calendarReference.value?.getApi().today();
+  currentMonth.value = calendarReference.value!.getApi().getDate();
+}
+
+function handleNextMonth() {
+  calendarReference.value?.getApi().next();
+  currentMonth.value = calendarReference.value!.getApi().getDate();
+}
 </script>
 
 <template>
-  <main>
-    calendar
+  <main class="h-full flex flex-col gap-2">
+    <div class="grid grid-cols-3 gap-4 items-center">
+      <h1 class="text-2xl font-bold">
+        {{
+          currentMonth.toLocaleDateString('de-DE', {
+            month: 'long',
+            year: 'numeric',
+          })
+        }}
+      </h1>
+      <div class="join mx-auto">
+        <button class="btn btn-sm join-item" @click="handlePreviousMonth">
+          <Icon name="heroicons:chevron-left-20-solid" />
+        </button>
+        <button class="btn btn-sm join-item" @click="handleToday">Heute</button>
+        <button class="btn btn-sm join-item" @click="handleNextMonth">
+          <Icon name="heroicons:chevron-right-20-solid" />
+        </button>
+      </div>
+      <button
+        class="btn btn-sm btn-primary w-fit ml-auto"
+        @click="openAddServeEventModal"
+      >
+        Gericht servieren
+      </button>
+    </div>
 
-    <button class="btn btn-primary" @click="openAddServeEventModal">
-      Add Serve Event
-    </button>
-
-    <pre>{{ JSON.stringify(serveEvents, undefined, 2) }}</pre>
+    <div class="grow">
+      <FullCalendar
+        ref="fullCalendar"
+        class="max-h-164"
+        :options="calendarOptions"
+      />
+    </div>
   </main>
 </template>
