@@ -7,6 +7,9 @@ import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import rpcClient from '~/lib/rpc';
+import { dateObjectToDateString } from '~/lib/utility';
+
+const calendarReference = useTemplateRef('fullCalendar');
 
 const { data: dishes } = useLazyAsyncData('dishes', async () => {
   const response = await rpcClient['list-dishes'].$get({
@@ -53,9 +56,20 @@ async function handleAddDishVariantCreation({
   });
 
   if (response.ok) {
+    const servedDish = dishes.value?.find((dish) =>
+      (dish.variants ?? []).some((variant) => variant.id === dishVariantId)
+    );
+    const servedVariant = servedDish?.variants?.find(
+      (variant) => variant.id === dishVariantId
+    );
+
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtshistorie erfolgreich erstellt');
     refreshNuxtData('serveEvents');
+    calendarReference.value?.getApi().addEvent({
+      title: `${servedDish?.name} - ${servedVariant?.name}`,
+      date,
+    });
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtshistorie');
@@ -66,12 +80,12 @@ const { open: openAddServeEventModal } = useModal({
   component: AddServeEventModal,
   attrs: {
     dishes: dishes.value ?? [],
+    defaultDate: dateObjectToDateString(new Date()),
     onSubmitted: handleAddDishVariantCreation,
   },
 });
 
 const currentMonth = ref(new Date());
-const calendarReference = useTemplateRef('fullCalendar');
 
 const calendarOptions: CalendarOptions = {
   locale: deLocale,

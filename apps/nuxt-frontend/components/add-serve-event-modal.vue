@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { Dish } from '@nimec/hono-api';
 import { VueFinalModal } from 'vue-final-modal';
-import { dateObjectToDateString } from '~/lib/utility';
 
 const { dishes } = defineProps<{
   dishes: Dish[];
+  defaultDate?: string;
 }>();
 
 const variants = computed(() =>
@@ -57,7 +57,7 @@ function handleFormSubmission(event: Event) {
                 type="date"
                 name="date"
                 class="input w-full"
-                :value="dateObjectToDateString(new Date())"
+                :value="defaultDate"
                 required
               />
             </fieldset>
