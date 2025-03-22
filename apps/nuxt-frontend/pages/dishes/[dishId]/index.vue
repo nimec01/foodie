@@ -32,6 +32,7 @@ const serveHistory = computed(() =>
       variant.serveEvents.map((serveEvent) => ({
         date: new Date(serveEvent.servedAt),
         variantName: variant.name,
+        id: serveEvent.id,
       }))
   )
 );
@@ -117,6 +118,48 @@ async function handleVariantDeletion(dishVariant: DishVariant) {
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Variante');
+    }
+  }
+}
+
+async function handleServeEventDeletion(serveEvent: {
+  date: Date;
+  variantName: string;
+  id: string;
+}) {
+  const accepted = await confirm({
+    // eslint-disable-next-line @cspell/spellchecker
+    title: 'Bist du dir sicher?',
+    // eslint-disable-next-line @cspell/spellchecker
+    message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${serveEvent.date.toLocaleDateString(
+      'de-DE',
+      {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      }
+      // eslint-disable-next-line @cspell/spellchecker
+    )}</span> löschen?`,
+    // eslint-disable-next-line @cspell/spellchecker
+    confirmButtonText: 'Ja, löschen',
+    // eslint-disable-next-line @cspell/spellchecker
+    cancelButtonText: 'Abbrechen',
+  });
+
+  if (accepted) {
+    const response = await rpcClient['delete-serve-event'].$post({
+      json: {
+        id: serveEvent.id,
+      },
+    });
+
+    if (response.ok) {
+      // eslint-disable-next-line @cspell/spellchecker
+      push.success('Gerichtshistorie erfolgreich gelöscht');
+      refreshNuxtData('dishDetails');
+    } else {
+      // eslint-disable-next-line @cspell/spellchecker
+      push.error('Fehler beim Löschen der Gerichtshistorie');
     }
   }
 }
@@ -209,6 +252,14 @@ const { open: openCreateDishDialog } = useModal({
               <p>
                 {{ serveEvent.variantName }}
               </p>
+              <div class="card-actions">
+                <button
+                  class="btn btn-sm btn-error"
+                  @click="() => handleServeEventDeletion(serveEvent)"
+                >
+                  <Icon name="heroicons:trash-20-solid" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
