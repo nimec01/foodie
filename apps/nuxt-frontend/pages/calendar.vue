@@ -65,7 +65,7 @@ async function handleAddDishVariantCreation({
 
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtshistorie erfolgreich erstellt');
-    refreshNuxtData('serveEvents');
+    await refreshNuxtData(['serveEvents', 'dishDetails']);
     calendarReference.value?.getApi().addEvent({
       title: `${servedDish?.name} - ${servedVariant?.name}`,
       date,
@@ -126,7 +126,7 @@ const calendarOptions: CalendarOptions = {
       if (response.ok) {
         // eslint-disable-next-line @cspell/spellchecker
         push.success('Gerichtshistorie erfolgreich gelöscht');
-        refreshNuxtData('dishDetails');
+        await refreshNuxtData(['dishDetails', 'serveEvents']);
         event.event.remove();
       } else {
         // eslint-disable-next-line @cspell/spellchecker

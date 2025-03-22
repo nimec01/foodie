@@ -61,6 +61,7 @@ async function handleDishDeletion() {
       await navigateTo('/dishes');
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Gericht erfolgreich gelöscht');
+      await refreshNuxtData();
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen des Gerichts');
@@ -86,7 +87,7 @@ async function handleVariantCreation({
   if (response.ok) {
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich erstellt');
-    refreshNuxtData('dishDetails');
+    await refreshNuxtData(['dishDetails', 'dishes']);
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtsvariante');
@@ -115,7 +116,7 @@ async function handleVariantDeletion(dishVariant: DishVariant) {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Variante erfolgreich gelöscht');
-      refreshNuxtData('dishDetails');
+      await refreshNuxtData(['dishDetails', 'serveEvents']);
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Variante');
@@ -149,7 +150,7 @@ async function handleServeEventDeletion(serveEvent: {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Gerichtshistorie erfolgreich gelöscht');
-      refreshNuxtData('dishDetails');
+      await refreshNuxtData(['dishDetails', 'serveEvents']);
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Gerichtshistorie');
