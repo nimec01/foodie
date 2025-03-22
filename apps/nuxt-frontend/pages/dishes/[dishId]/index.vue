@@ -197,7 +197,7 @@ const { open: openCreateDishDialog } = useModal({
           <div
             v-for="variant in dish?.variants"
             :key="variant.id"
-            class="card min-w-24 w-fit bg-primary text-primary-content card-sm shadow-sm"
+            class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
           >
             <div class="card-body">
               <h2 class="card-title">{{ variant.name }}</h2>
@@ -230,7 +230,7 @@ const { open: openCreateDishDialog } = useModal({
               (a, b) => b.date.getTime() - a.date.getTime()
             )"
             :key="serveEvent.date.getTime()"
-            class="card w-fit bg-primary text-primary-content card-sm shadow-sm"
+            class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
           >
             <div class="card-body">
               <h2 class="card-title">
