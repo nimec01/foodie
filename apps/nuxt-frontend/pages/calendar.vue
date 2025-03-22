@@ -7,7 +7,7 @@ import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import rpcClient from '~/lib/rpc';
-import { dateObjectToDateString } from '~/lib/utility';
+import { dateObjectToDateString, formatDate } from '~/lib/utility';
 
 const calendarReference = useTemplateRef('fullCalendar');
 
@@ -109,15 +109,7 @@ const calendarOptions: CalendarOptions = {
       // eslint-disable-next-line @cspell/spellchecker
       title: 'Gerichtshistorie löschen?',
       // eslint-disable-next-line @cspell/spellchecker
-      message: `Möchten Sie die Servierung <span class="font-bold">${event.event.title}</span> am <span class="font-bold">${event.event.start?.toLocaleDateString(
-        'de-DE',
-        {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        }
-        // eslint-disable-next-line @cspell/spellchecker
-      )}</span> wirklich löschen?`,
+      message: `Möchten Sie die Servierung <span class="font-bold">${event.event.title}</span> am <span class="font-bold">${formatDate(event.event.start, 'de-DE')}</span> wirklich löschen?`,
       // eslint-disable-next-line @cspell/spellchecker
       confirmButtonText: 'Ja, löschen.',
       // eslint-disable-next-line @cspell/spellchecker

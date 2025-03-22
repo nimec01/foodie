@@ -5,6 +5,7 @@ import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { useModal } from 'vue-final-modal';
 import CreateDishVariantModal from '~/components/create-dish-variant-modal.vue';
 import rpcClient from '~/lib/rpc';
+import { formatDate } from '~/lib/utility';
 
 const { params } = useRoute();
 
@@ -131,15 +132,7 @@ async function handleServeEventDeletion(serveEvent: {
     // eslint-disable-next-line @cspell/spellchecker
     title: 'Bist du dir sicher?',
     // eslint-disable-next-line @cspell/spellchecker
-    message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${serveEvent.date.toLocaleDateString(
-      'de-DE',
-      {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      }
-      // eslint-disable-next-line @cspell/spellchecker
-    )}</span> löschen?`,
+    message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${formatDate(serveEvent.date, 'de-DE')}</span> löschen?`,
     // eslint-disable-next-line @cspell/spellchecker
     confirmButtonText: 'Ja, löschen',
     // eslint-disable-next-line @cspell/spellchecker
@@ -241,13 +234,7 @@ const { open: openCreateDishDialog } = useModal({
           >
             <div class="card-body">
               <h2 class="card-title">
-                {{
-                  serveEvent.date.toLocaleDateString('de-DE', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                  })
-                }}
+                {{ formatDate(serveEvent.date, 'de-DE') }}
               </h2>
               <p>
                 {{ serveEvent.variantName }}
