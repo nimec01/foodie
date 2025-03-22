@@ -10,7 +10,7 @@ async function handleSubmit(event: Event) {
 
   const response = await rpcClient['create-dish'].$post({
     json: {
-      name,
+      name: name.trim(),
       type,
       description,
     },

@@ -79,7 +79,7 @@ async function handleVariantCreation({
   const response = await rpcClient['add-dish-variant'].$post({
     json: {
       dishId: dish.value!.id,
-      name,
+      name: name.trim(),
       description,
     },
   });
