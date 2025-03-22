@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "lint:fix": "eslint --fix ."
+    "lint:fix": "eslint --fix .",
+    "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.15",
@@ -37,5 +38,6 @@
     "prettier": "^3.5.3",
     "typescript": "^5.8.2",
     "vue-eslint-parser": "^10.1.1"
-  }
+  },
+  "packageManager": "pnpm@10.6.5"
 }
