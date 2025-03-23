@@ -76,13 +76,22 @@ async function handleAddDishVariantCreation({
   }
 }
 
-const { open: openAddServeEventModal } = useModal({
-  component: AddServeEventModal,
-  attrs: {
-    dishes: dishes.value ?? [],
-    defaultDate: dateObjectToDateString(new Date()),
-    onSubmitted: handleAddDishVariantCreation,
-  },
+const { open: openAddServeEventModal, patchOptions: patchAddServeEventModal } =
+  useModal({
+    component: AddServeEventModal,
+    attrs: {
+      dishes: dishes.value ?? [],
+      defaultDate: dateObjectToDateString(new Date()),
+      onSubmitted: handleAddDishVariantCreation,
+    },
+  });
+
+watch(dishes, (updatedDishes) => {
+  patchAddServeEventModal({
+    attrs: {
+      dishes: updatedDishes ?? [],
+    },
+  });
 });
 
 const confirm = useConfirm();
