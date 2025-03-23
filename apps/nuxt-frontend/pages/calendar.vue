@@ -4,10 +4,15 @@ import deLocale from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import FullCalendar from '@fullcalendar/vue3';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
+import { closestTo } from 'date-fns';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import rpcClient from '~/lib/rpc';
-import { dateObjectToDateString, formatDate } from '~/lib/utility';
+import {
+  dateObjectToDateString,
+  formatDate,
+  optionalAddDays,
+} from '~/lib/utility';
 
 const calendarReference = useTemplateRef('fullCalendar');
 
@@ -81,15 +86,37 @@ const { open: openAddServeEventModal, patchOptions: patchAddServeEventModal } =
     component: AddServeEventModal,
     attrs: {
       dishes: dishes.value ?? [],
-      defaultDate: dateObjectToDateString(new Date()),
+      defaultDate: dateObjectToDateString(
+        optionalAddDays(
+          closestTo(
+            new Date(),
+            (serveEvents.value ?? []).map(
+              (serveEvent) => new Date(serveEvent.servedAt)
+            )
+          ),
+          1
+        ) ?? new Date()
+      ),
       onSubmitted: handleAddDishVariantCreation,
     },
   });
 
-watch(dishes, (updatedDishes) => {
+watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
   patchAddServeEventModal({
     attrs: {
       dishes: updatedDishes ?? [],
+      defaultDate: dateObjectToDateString(
+        optionalAddDays(
+          closestTo(
+            new Date(),
+            updatedServeEvents!.map(
+              (serveEvent) => new Date(serveEvent.servedAt)
+            )
+          ),
+          1
+        ) ?? new Date()
+      ),
+      onSubmitted: handleAddDishVariantCreation,
     },
   });
 });
