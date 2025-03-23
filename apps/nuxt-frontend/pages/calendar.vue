@@ -4,7 +4,13 @@ import deLocale from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import FullCalendar from '@fullcalendar/vue3';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
-import { closestTo } from 'date-fns';
+import {
+  addDays,
+  closestTo,
+  endOfMonth,
+  startOfMonth,
+  subDays,
+} from 'date-fns';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import rpcClient from '~/lib/rpc';
@@ -13,6 +19,8 @@ import {
   formatDate,
   optionalAddDays,
 } from '~/lib/utility';
+
+const currentMonth = ref(new Date());
 
 const calendarReference = useTemplateRef('fullCalendar');
 
@@ -30,21 +38,33 @@ const { data: dishes } = useLazyAsyncData('dishes', async () => {
   return undefined;
 });
 
-const { data: serveEvents } = useLazyAsyncData('serveEvents', async () => {
-  const response = await rpcClient['list-serve-events'].$get({
-    query: {
-      includeDishVariant: true,
-    },
-  });
+const { data: serveEvents } = useLazyAsyncData(
+  'serveEvents',
+  async () => {
+    const response = await rpcClient['list-serve-events'].$get({
+      query: {
+        includeDishVariant: true,
+        after: dateObjectToDateString(
+          subDays(startOfMonth(currentMonth.value), 1)
+        ),
+        before: dateObjectToDateString(
+          addDays(endOfMonth(currentMonth.value), 1)
+        ),
+      },
+    });
 
-  if (response.ok) {
-    return (await response.json()) as (Omit<ServeEvent, 'dishVariant'> & {
-      dishVariant: DishVariant & { dish: Dish };
-    })[];
+    if (response.ok) {
+      return (await response.json()) as (Omit<ServeEvent, 'dishVariant'> & {
+        dishVariant: DishVariant & { dish: Dish };
+      })[];
+    }
+
+    return undefined;
+  },
+  {
+    watch: [currentMonth],
   }
-
-  return undefined;
-});
+);
 
 async function handleAddDishVariantCreation({
   date,
@@ -119,11 +139,21 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
       onSubmitted: handleAddDishVariantCreation,
     },
   });
+
+  calendarReference.value?.getApi().removeAllEvents();
+  calendarReference.value?.getApi().setOption(
+    'events',
+    (updatedServeEvents ?? []).map((serveEvent) => ({
+      title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
+      date: serveEvent.servedAt,
+      extendedProps: {
+        serveEvent,
+      },
+    }))
+  );
 });
 
 const confirm = useConfirm();
-
-const currentMonth = ref(new Date());
 
 const calendarOptions: CalendarOptions = {
   locale: deLocale,
