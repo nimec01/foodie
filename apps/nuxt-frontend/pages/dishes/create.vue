@@ -29,6 +29,9 @@ async function handleSubmit(event: Event) {
 
 <template>
   <main class="@container flex flex-col max-h-full">
+    <Head>
+      <Title>Foodie - Gericht erstellen</Title>
+    </Head>
     <h1 class="text-3xl font-bold">Gericht erstellen</h1>
     <form class="mt-4" @submit.prevent="handleSubmit">
       <div class="grid grid-cols-1 @min-md:grid-cols-2 gap-2">

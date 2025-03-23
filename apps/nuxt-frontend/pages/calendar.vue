@@ -220,6 +220,9 @@ function handleNextMonth() {
 
 <template>
   <main class="h-full flex flex-col gap-2">
+    <Head>
+      <Title>Foodie - Kalender</Title>
+    </Head>
     <div class="grid grid-cols-3 gap-4 items-center">
       <h1 class="text-2xl font-bold">
         {{

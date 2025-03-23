@@ -168,6 +168,10 @@ const { open: openCreateDishDialog } = useModal({
 
 <template>
   <div>
+    <Head>
+      <Title v-if="dish">Foodie - {{ dish.name }}</Title>
+      <Title v-else>Foodie</Title>
+    </Head>
     <main class="flex flex-col gap-8">
       <div class="card lg:card-side bg-success text-success-content shadow-sm">
         <div class="card-body">

@@ -25,4 +25,12 @@ export default defineNuxtConfig({
   icon: {
     size: '1rem',
   },
+  app: {
+    head: {
+      title: 'Foodie',
+      htmlAttrs: {
+        lang: 'de',
+      },
+    },
+  },
 });

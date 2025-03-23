@@ -38,6 +38,9 @@ function handleTypeFilterChange(event: Event) {
 
 <template>
   <main class="@container flex flex-col max-h-full">
+    <Head>
+      <Title>Foodie - Gerichte</Title>
+    </Head>
     <h1 class="text-3xl font-bold">Gerichte</h1>
     <div class="mt-4 flex flex-col gap-2">
       <label class="input w-full">
