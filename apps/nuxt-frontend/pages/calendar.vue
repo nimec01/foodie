@@ -2,6 +2,7 @@
 import type { CalendarOptions } from '@fullcalendar/core';
 import deLocale from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
+import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/vue3';
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import {
@@ -157,7 +158,7 @@ const confirm = useConfirm();
 
 const calendarOptions: CalendarOptions = {
   locale: deLocale,
-  plugins: [dayGridPlugin],
+  plugins: [dayGridPlugin, listPlugin],
   initialView: 'dayGridMonth',
   firstDay: 1,
   fixedWeekCount: false,
@@ -216,14 +217,24 @@ function handleNextMonth() {
   calendarReference.value?.getApi().next();
   currentMonth.value = calendarReference.value!.getApi().getDate();
 }
+
+onMounted(() => {
+  if (window.innerWidth < 1024) {
+    calendarReference.value?.getApi().changeView('listMonth');
+  } else {
+    calendarReference.value?.getApi().changeView('dayGridMonth');
+  }
+});
 </script>
 
 <template>
-  <main class="h-full flex flex-col gap-2">
+  <main class="h-full flex flex-col gap-2 @container">
     <Head>
       <Title>Foodie - Kalender</Title>
     </Head>
-    <div class="grid grid-cols-3 gap-4 items-center">
+    <div
+      class="@min-md:grid @max-md:flex flex-col grid-cols-3 gap-2 items-center"
+    >
       <h1 class="text-2xl font-bold">
         {{
           currentMonth.toLocaleDateString('de-DE', {
@@ -232,17 +243,19 @@ function handleNextMonth() {
           })
         }}
       </h1>
-      <div class="join mx-auto">
+      <div class="join mx-auto w-full @min-md:w-fit">
         <button class="btn btn-sm join-item" @click="handlePreviousMonth">
           <Icon name="heroicons:chevron-left-20-solid" />
         </button>
-        <button class="btn btn-sm join-item" @click="handleToday">Heute</button>
+        <button class="btn btn-sm join-item grow" @click="handleToday">
+          Heute
+        </button>
         <button class="btn btn-sm join-item" @click="handleNextMonth">
           <Icon name="heroicons:chevron-right-20-solid" />
         </button>
       </div>
       <button
-        class="btn btn-sm btn-primary w-fit ml-auto"
+        class="btn btn-sm btn-primary w-full @min-md:w-fit @min-md:ml-auto"
         @click="openAddServeEventModal"
       >
         Gericht servieren
@@ -252,7 +265,7 @@ function handleNextMonth() {
     <div class="grow">
       <FullCalendar
         ref="fullCalendar"
-        class="max-h-164"
+        class="@min-md:max-h-164 h-full"
         :options="calendarOptions"
       />
     </div>
