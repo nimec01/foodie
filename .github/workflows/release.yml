@@ -65,7 +65,7 @@ jobs:
   docker-api:
     name: Build Docker Image for API
     needs: convert-to-object
-    if: contains(needs.release.outputs.publishedPackages.*.name, '@nimec/hono-api')
+    if: needs.convert-to-object.outputs.packagesRecord['@nimec/hono-api']
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-api"
@@ -79,7 +79,7 @@ jobs:
   docker-frontend:
     name: Build Docker Image for Frontend
     needs: convert-to-object
-    if: contains(needs.release.outputs.publishedPackages.*.name, '@nimec/nuxt-app')
+    if: needs.convert-to-object.outputs.packagesRecord['@nimec/nuxt-app']
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-frontend"
