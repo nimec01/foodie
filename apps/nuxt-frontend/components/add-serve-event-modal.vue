@@ -8,14 +8,21 @@ const { dishes } = defineProps<{
 }>();
 
 const variants = computed(() =>
-  dishes.flatMap((dish) =>
-    (dish.variants ?? []).map((variant) => ({
-      variantId: variant.id,
-      variantName: variant.name,
-      dishName: dish.name,
-    }))
-  )
+  dishes
+    .toSorted((a, b) =>
+      (a.lastServedAt ?? '').localeCompare(b.lastServedAt ?? '')
+    )
+    .flatMap((dish) =>
+      (dish.variants ?? []).map((variant) => ({
+        variantId: variant.id,
+        variantName: variant.name,
+        dishName: dish.name,
+        dishLastServedAt: dish.lastServedAt,
+      }))
+    )
 );
+
+console.log(variants.value);
 
 const emit = defineEmits<{
   (event: 'submitted', data: { date: string; dishVariantId: string }): void;

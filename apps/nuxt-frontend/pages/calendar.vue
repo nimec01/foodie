@@ -29,6 +29,7 @@ const { data: dishes } = useLazyAsyncData('dishes', async () => {
   const response = await rpcClient['list-dishes'].$get({
     query: {
       includeVariants: true,
+      includeLastServedDate: true,
     },
   });
 
