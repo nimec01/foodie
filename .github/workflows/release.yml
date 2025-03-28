@@ -74,7 +74,7 @@ jobs:
       packages: write
   docker-frontend:
     name: Build Docker Image for Frontend
-    needs: release
+    needs: convert-to-object
     if: contains(needs.release.outputs.publishedPackages.*.name, '@nimec/nuxt-app')
     uses: ./.github/workflows/build-docker.yml
     with:
