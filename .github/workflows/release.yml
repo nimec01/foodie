@@ -55,7 +55,7 @@ jobs:
       - name: Convert
         id: convert
         run: |
-          converted=$(echo '${{ toJSON(needs.release.outputs.publishedPackages) }}' | jq -c 'reduce .[] as $item ({}; .[$item.name] = $item.version)')
+          converted=$(echo '${{ needs.release.outputs.publishedPackages }}' | jq -c 'reduce .[] as $item ({}; .[$item.name] = $item.version)')
           echo "result=$converted" >> $GITHUB_ENV
 
   docker-api:
