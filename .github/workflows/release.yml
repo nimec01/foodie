@@ -68,6 +68,10 @@ jobs:
       version: ${{ needs.convert-to-object.outputs.packagesRecord['@nimec/hono-api'] }}
       context: "./apps/hono-api"
       dockerfile: "./apps/hono-api/Dockerfile"
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
   docker-frontend:
     name: Build Docker Image for Frontend
     needs: release
@@ -78,3 +82,7 @@ jobs:
       version: ${{ needs.convert-to-object.outputs.packagesRecord['@nimec/nuxt-app'] }}
       context: "."
       dockerfile: "./dockerfiles/Dockerfile.nuxt-frontend"
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
