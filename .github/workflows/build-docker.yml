@@ -1,7 +1,5 @@
 name: Build Docker Image
 
-concurrency: ${{ github.workflow }}-${{ github.ref }}
-
 on:
   workflow_call:
     inputs:
