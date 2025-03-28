@@ -80,7 +80,7 @@ jobs:
           sbom: false
 
       - name: Calculate image name hash
-        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | sha256)" >> $GITHUB_ENV
+        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | openssl dgst -sha256 | awk '{print $2}')" >> $GITHUB_ENV
 
       - name: Export digest
         run: |
@@ -102,7 +102,7 @@ jobs:
       - publish-image
     steps:
       - name: Calculate image name hash
-        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | sha256)" >> $GITHUB_ENV
+        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | openssl dgst -sha256 | awk '{print $2}')" >> $GITHUB_ENV
 
       - name: Download digests
         uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4
