@@ -45,14 +45,27 @@ jobs:
           commit: release package(s)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  convert-to-object:
+    name: Convert to Object
+    runs-on: ubuntu-latest
+    needs: release
+    outputs:
+      packagesRecord: ${{ steps.convert.outputs.result }}
+    steps:
+      - name: Convert
+        id: convert
+        run: |
+          converted=$(echo '${{ toJSON(needs.release.outputs.publishedPackages) }}' | jq -c 'reduce .[] as $item ({}; .[$item.name] = $item.version)')
+          echo "result=$converted" >> $GITHUB_ENV
+
   docker-api:
     name: Build Docker Image for API
-    needs: release
+    needs: convert-to-object
     if: contains(needs.release.outputs.publishedPackages.*.name, '@nimec/hono-api')
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-api"
-      version: ${{ join(needs.release.outputs.publishedPackages.map(x => x.name == '@nimec/hono-api' && x.version), '') }}
+      version: ${{ needs.convert-to-object.outputs.packagesRecord['@nimec/hono-api'] }}
       context: "./apps/hono-api"
       dockerfile: "./apps/hono-api/Dockerfile"
   docker-frontend:
@@ -62,6 +75,6 @@ jobs:
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-frontend"
-      version: ${{ join(needs.release.outputs.publishedPackages.map(x => x.name == '@nimec/nuxt-app' && x.version), '') }}
+      version: ${{ needs.convert-to-object.outputs.packagesRecord['@nimec/nuxt-app'] }}
       context: "."
       dockerfile: "./dockerfiles/Dockerfile.nuxt-frontend"
