@@ -52,7 +52,7 @@ jobs:
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-api"
-      version: ${{ needs.release.outputs.publishedPackages | map(x => x.version, x => x.name == '@nimec/hono-api') | join() }}
+      version: ${{ join(needs.release.outputs.publishedPackages.map(x => x.name == '@nimec/hono-api' && x.version), '') }}
       context: "./apps/hono-api"
       dockerfile: "./apps/hono-api/Dockerfile"
   docker-frontend:
@@ -62,6 +62,6 @@ jobs:
     uses: ./.github/workflows/build-docker.yml
     with:
       image-name: "ghcr.io/nimec01/foodie-frontend"
-      version: ${{ needs.release.outputs.publishedPackages | map(x => x.version, x => x.name == '@nimec/nuxt-app') | join() }}
+      version: ${{ join(needs.release.outputs.publishedPackages.map(x => x.name == '@nimec/nuxt-app' && x.version), '') }}
       context: "."
       dockerfile: "./dockerfiles/Dockerfile.nuxt-frontend"
