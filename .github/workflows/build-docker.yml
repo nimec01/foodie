@@ -79,6 +79,9 @@ jobs:
           provenance: false
           sbom: false
 
+      - name: Calculate image name hash
+        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | sha256)" >> $GITHUB_ENV
+
       - name: Export digest
         run: |
           mkdir -p ${{ runner.temp }}/digests
@@ -88,7 +91,7 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: digests-${{ inputs.image-name }}-${{ env.PLATFORM_PAIR }}
+          name: digests-${{ env.IMAGE_NAME_HASH }}-${{ env.PLATFORM_PAIR }}
           path: ${{ runner.temp }}/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -98,11 +101,14 @@ jobs:
     needs:
       - publish-image
     steps:
+      - name: Calculate image name hash
+        run: echo "IMAGE_NAME_HASH=$(echo '${{ inputs.image-name }}' | sha256)" >> $GITHUB_ENV
+
       - name: Download digests
         uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4
         with:
           path: ${{ runner.temp }}/digests
-          pattern: digests-${{ inputs.image-name }}-*
+          pattern: digests-${{ env.IMAGE_NAME_HASH }}-*
           merge-multiple: true
 
       - name: Login to Github Container Registry
