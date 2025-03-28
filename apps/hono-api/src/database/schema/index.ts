@@ -12,29 +12,34 @@ export { default as serveEvents, serveEventsRelations } from './serve-event';
 
 // zod schemas
 
-export const selectDishVariantsSchema = createSelectSchema(dishVariants);
+const selectServeEventsSchemaBase = createSelectSchema(serveEvents, {
+  servedAt: () => z.string().date(),
+});
+
+const selectDishesSchemaBase = createSelectSchema(dishes, {
+  type: () => z.enum(DISH_TYPES).default('lunch'),
+});
+
+const selectDishVariantsSchemaBase = createSelectSchema(dishVariants);
+
+export const selectDishVariantsSchema = selectDishVariantsSchemaBase.extend({
+  serveEvents: z.array(selectServeEventsSchemaBase).optional(),
+});
 
 export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
   dishId: () => z.string().uuid(),
 });
 
-export type DishVariant = z.infer<typeof selectDishVariantsSchema>;
-
-export const selectDishesSchema = createSelectSchema(dishes, {
-  type: () => z.enum(DISH_TYPES).default('lunch'),
-}).extend({
+export const selectDishesSchema = selectDishesSchemaBase.extend({
   variants: z.array(selectDishVariantsSchema).optional(),
+  lastServedAt: z.string().date().optional(),
 });
 
 export const insertDishesSchema = createInsertSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),
 });
 
-export type Dish = z.infer<typeof selectDishesSchema>;
-
-export const selectServeEventsSchema = createSelectSchema(serveEvents, {
-  servedAt: () => z.string().date(),
-}).extend({
+export const selectServeEventsSchema = selectServeEventsSchemaBase.extend({
   dishVariant: selectDishVariantsSchema.optional(),
 });
 
@@ -43,7 +48,9 @@ export const insertServeEventsSchema = createInsertSchema(serveEvents, {
     .string()
     .date()
     .optional()
-    .default(dateObjectToDateString(new Date())),
+    .default(dateObjectToDateString(new Date())!),
 });
 
+export type DishVariant = z.infer<typeof selectDishVariantsSchema>;
+export type Dish = z.infer<typeof selectDishesSchema>;
 export type ServeEvent = z.infer<typeof selectServeEventsSchema>;

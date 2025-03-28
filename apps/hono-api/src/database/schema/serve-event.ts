@@ -14,7 +14,7 @@ const serveEvents = sqliteTable('serveEvents', {
     }),
   servedAt: text()
     .notNull()
-    .$defaultFn(() => dateObjectToDateString(new Date())),
+    .$defaultFn(() => dateObjectToDateString(new Date())!),
 });
 
 export default serveEvents;

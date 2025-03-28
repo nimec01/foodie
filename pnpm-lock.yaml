@@ -29,6 +29,9 @@ importers:
       '@scalar/hono-api-reference':
         specifier: ^0.5.184
         version: 0.5.184(hono@4.7.4)
+      date-fns:
+        specifier: ^4.1.0
+        version: 4.1.0
       dotenv:
         specifier: ^16.4.7
         version: 16.4.7
