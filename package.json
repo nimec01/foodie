@@ -4,6 +4,7 @@
   "scripts": {
     "build": "turbo run build",
     "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
     "docker:build:hono-api": "docker buildx build -t foodie-api:dev apps/hono-api/",
     "docker:build:nuxt-frontend": "docker buildx build -t foodie-frontend:dev -f dockerfiles/Dockerfile.nuxt-frontend ."
   },
