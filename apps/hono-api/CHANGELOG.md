@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.2
+
+### Patch Changes
+
+- cd57b20: fix scalar openapi doc setup
+
 ## 0.0.1
 
 ### Patch Changes

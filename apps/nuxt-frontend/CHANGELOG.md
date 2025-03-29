@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.2
+
+### Patch Changes
+
+- 852afff: fix event creation and use env vars
+- Updated dependencies [cd57b20]
+  - @nimec/hono-api@0.0.2
+
 ## 0.0.1
 
 ### Patch Changes
