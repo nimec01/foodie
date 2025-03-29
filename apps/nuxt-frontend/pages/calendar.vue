@@ -84,20 +84,9 @@ async function handleAddDishVariantCreation({
   });
 
   if (response.ok) {
-    const servedDish = dishes.value?.find((dish) =>
-      (dish.variants ?? []).some((variant) => variant.id === dishVariantId)
-    );
-    const servedVariant = servedDish?.variants?.find(
-      (variant) => variant.id === dishVariantId
-    );
-
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtshistorie erfolgreich erstellt');
     await refreshNuxtData(['serveEvents', 'dishDetails']);
-    calendarReference.value?.getApi().addEvent({
-      title: `${servedDish?.name} - ${servedVariant?.name}`,
-      date,
-    });
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtshistorie');
