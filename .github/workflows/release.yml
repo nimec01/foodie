@@ -70,8 +70,8 @@ jobs:
     with:
       image-name: "ghcr.io/nimec01/foodie-api"
       version: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
-      context: "./apps/hono-api"
-      dockerfile: "./apps/hono-api/Dockerfile"
+      context: "."
+      dockerfile: "./dockerfiles/Dockerfile.hono-api"
     permissions:
       contents: write
       id-token: write
