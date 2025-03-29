@@ -21,9 +21,7 @@ export default function configureOpenApi(app: AppOpenApi) {
         targetKey: 'js',
         clientKey: 'fetch',
       },
-      spec: {
-        url: '/doc',
-      },
+      url: '/doc',
     })
   );
 }
