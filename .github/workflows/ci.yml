@@ -28,8 +28,6 @@ jobs:
 
       - name: Setup PNPM
         uses: pnpm/action-setup@v3
-        with:
-          version: latest
 
       - name: Setup Node
         uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4
