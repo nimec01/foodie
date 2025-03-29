@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { DishType } from '@nimec/hono-api';
-import rpcClient from '~/lib/rpc';
+
+const rpcClient = useRPC();
 
 async function handleSubmit(event: Event) {
   const formData = new FormData(event.target as HTMLFormElement);

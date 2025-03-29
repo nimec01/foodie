@@ -14,12 +14,13 @@ import {
 } from 'date-fns';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
-import rpcClient from '~/lib/rpc';
 import {
   dateObjectToDateString,
   formatDate,
   optionalAddDays,
 } from '~/lib/utility';
+
+const rpcClient = useRPC();
 
 const currentMonth = ref(new Date());
 

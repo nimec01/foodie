@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Dish, DishType } from '@nimec/hono-api';
-import rpcClient from '~/lib/rpc';
+
+const rpcClient = useRPC();
 
 const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);

@@ -4,8 +4,9 @@ import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 
 import { useModal } from 'vue-final-modal';
 import CreateDishVariantModal from '~/components/create-dish-variant-modal.vue';
-import rpcClient from '~/lib/rpc';
 import { formatDate } from '~/lib/utility';
+
+const rpcClient = useRPC();
 
 const { params } = useRoute();
 

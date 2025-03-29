@@ -12,6 +12,11 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  runtimeConfig: {
+    public: {
+      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:9999/',
+    },
+  },
   modules: ['@nuxt/eslint', '@nuxt/icon', 'notivue/nuxt'],
   notivue: {
     position: 'bottom-right',
