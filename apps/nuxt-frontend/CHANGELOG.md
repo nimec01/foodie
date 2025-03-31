@@ -1,5 +1,11 @@
 # @nimec/nuxt-app
 
+## 0.0.6
+
+### Patch Changes
+
+- cc28e3c: fix dockerfile
+
 ## 0.0.5
 
 ### Patch Changes
