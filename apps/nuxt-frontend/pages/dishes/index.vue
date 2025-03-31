@@ -6,7 +6,7 @@ const rpcClient = useRPC();
 const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);
 
-const { data: dishes } = useLazyAsyncData(
+const { data: dishes, status } = useLazyAsyncData(
   'dishes',
   async () => {
     const response = await rpcClient['list-dishes'].$get({
@@ -110,13 +110,34 @@ function handleTypeFilterChange(event: Event) {
     <div
       class="mt-4 grid grid-cols-3 @max-lg:grid-cols-1 gap-4 grow overflow-auto"
     >
-      <p
-        v-if="(dishes || []).length === 0"
-        class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
-      >
-        Keine Gerichte gefunden
-      </p>
-      <dish-card-small v-for="dish in dishes" :key="dish.id" :dish="dish" />
+      <Delayed v-if="status === 'pending'" :delay="500">
+        <p
+          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+        >
+          Gerichte werden geladen
+          <span class="loading loading-dots loading-md"></span>
+        </p>
+      </Delayed>
+      <template v-else>
+        <p
+          v-if="(dishes || []).length === 0"
+          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+        >
+          Keine Gerichte gefunden
+        </p>
+        <dish-card-small v-for="dish in dishes" :key="dish.id" :dish="dish" />
+      </template>
     </div>
   </main>
 </template>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s;
+}
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

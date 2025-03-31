@@ -12,7 +12,7 @@ const { params } = useRoute();
 
 const confirm = useConfirm();
 
-const { data: dish } = useLazyAsyncData('dishDetails', async () => {
+const { data: dish, status } = useLazyAsyncData('dishDetails', async () => {
   const response = await rpcClient['get-dish-details'].$get({
     query: {
       id: params.dishId as string,
@@ -174,89 +174,101 @@ const { open: openCreateDishDialog } = useModal({
       <Title v-else>Foodie</Title>
     </Head>
     <main class="flex flex-col gap-8">
-      <div class="card lg:card-side bg-success text-success-content shadow-sm">
-        <div class="card-body">
-          <h2 class="card-title text-2xl">{{ dish?.name }}</h2>
-          <p>{{ dish?.description }}</p>
-          <div class="card-actions justify-end">
-            <button class="btn btn-primary" @click="openCreateDishDialog">
-              Variante hinzufügen
-            </button>
-            <button
-              class="btn btn-error btn-square"
-              @click="handleDishDeletion"
+      <Delayed v-if="status === 'pending'" :delay="500">
+        <p
+          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+        >
+          Gericht wird geladen
+          <span class="loading loading-dots loading-md"></span>
+        </p>
+      </Delayed>
+      <template v-else>
+        <div
+          class="card lg:card-side bg-success text-success-content shadow-sm"
+        >
+          <div class="card-body">
+            <h2 class="card-title text-2xl">{{ dish?.name }}</h2>
+            <p>{{ dish?.description }}</p>
+            <div class="card-actions justify-end">
+              <button class="btn btn-primary" @click="openCreateDishDialog">
+                Variante hinzufügen
+              </button>
+              <button
+                class="btn btn-error btn-square"
+                @click="handleDishDeletion"
+              >
+                <Icon name="heroicons:trash-20-solid" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <section>
+          <h3 class="text-2xl font-bold">Varianten</h3>
+          <div class="mt-2 flex gap-2">
+            <p
+              v-if="(dish?.variants || []).length === 0"
+              class="text-center italic"
             >
-              <Icon name="heroicons:trash-20-solid" />
-            </button>
-          </div>
-        </div>
-      </div>
-      <section>
-        <h3 class="text-2xl font-bold">Varianten</h3>
-        <div class="mt-2 flex gap-2">
-          <p
-            v-if="(dish?.variants || []).length === 0"
-            class="text-center italic"
-          >
-            Keine Varianten vorhanden
-          </p>
-          <div
-            v-for="variant in dish?.variants"
-            :key="variant.id"
-            class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
-          >
-            <div class="card-body">
-              <h2 class="card-title">{{ variant.name }}</h2>
-              <p>
-                {{ variant.description }}
-              </p>
-              <div class="card-actions">
-                <button
-                  class="btn btn-sm btn-error"
-                  @click="() => handleVariantDeletion(variant)"
-                >
-                  <Icon name="heroicons:trash-20-solid" />
-                </button>
+              Keine Varianten vorhanden
+            </p>
+            <div
+              v-for="variant in dish?.variants"
+              :key="variant.id"
+              class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
+            >
+              <div class="card-body">
+                <h2 class="card-title">{{ variant.name }}</h2>
+                <p>
+                  {{ variant.description }}
+                </p>
+                <div class="card-actions">
+                  <button
+                    class="btn btn-sm btn-error"
+                    @click="() => handleVariantDeletion(variant)"
+                  >
+                    <Icon name="heroicons:trash-20-solid" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section>
-        <h3 class="text-2xl font-bold">Verlauf</h3>
-        <div class="mt-2 flex gap-2">
-          <p
-            v-if="(serveHistory || []).length === 0"
-            class="text-center italic"
-          >
-            Keine Varianten bisher serviert
-          </p>
-          <div
-            v-for="serveEvent in serveHistory.sort(
-              (a, b) => b.date.getTime() - a.date.getTime()
-            )"
-            :key="serveEvent.date.getTime()"
-            class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
-          >
-            <div class="card-body">
-              <h2 class="card-title">
-                {{ formatDate(serveEvent.date, 'de-DE') }}
-              </h2>
-              <p>
-                {{ serveEvent.variantName }}
-              </p>
-              <div class="card-actions">
-                <button
-                  class="btn btn-sm btn-error"
-                  @click="() => handleServeEventDeletion(serveEvent)"
-                >
-                  <Icon name="heroicons:trash-20-solid" />
-                </button>
+        </section>
+        <section>
+          <h3 class="text-2xl font-bold">Verlauf</h3>
+          <div class="mt-2 flex gap-2">
+            <p
+              v-if="(serveHistory || []).length === 0"
+              class="text-center italic"
+            >
+              Keine Varianten bisher serviert
+            </p>
+            <div
+              v-for="serveEvent in serveHistory.sort(
+                (a, b) => b.date.getTime() - a.date.getTime()
+              )"
+              :key="serveEvent.date.getTime()"
+              class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
+            >
+              <div class="card-body">
+                <h2 class="card-title">
+                  {{ formatDate(serveEvent.date, 'de-DE') }}
+                </h2>
+                <p>
+                  {{ serveEvent.variantName }}
+                </p>
+                <div class="card-actions">
+                  <button
+                    class="btn btn-sm btn-error"
+                    @click="() => handleServeEventDeletion(serveEvent)"
+                  >
+                    <Icon name="heroicons:trash-20-solid" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </template>
     </main>
   </div>
 </template>

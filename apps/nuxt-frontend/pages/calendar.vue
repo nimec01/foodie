@@ -41,7 +41,7 @@ const { data: dishes } = useLazyAsyncData('dishes', async () => {
   return undefined;
 });
 
-const { data: serveEvents } = useLazyAsyncData(
+const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
   'serveEvents',
   async () => {
     const response = await rpcClient['list-serve-events'].$get({
@@ -254,7 +254,16 @@ onMounted(() => {
     </div>
 
     <div class="grow">
+      <Delayed v-if="serveEventStatus === 'pending'" :delay="500">
+        <p
+          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+        >
+          Gerichtshistorien werden geladen
+          <span class="loading loading-dots loading-md"></span>
+        </p>
+      </Delayed>
       <FullCalendar
+        v-else
         ref="fullCalendar"
         class="@min-md:max-h-164 h-full"
         :options="calendarOptions"
