@@ -5,40 +5,53 @@ import { z, ZodError } from 'zod';
 
 expand(config());
 
-const EnvironmentSchema = z.object({
-  NODE_ENV: z.string().default('development'),
-  PORT: z.coerce.number().default(9999),
-  LOG_LEVEL: z
-    .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
-    .default('info'),
-  DATABASE_URL: z.string().url(),
-  ALLOWED_ORIGINS: z
-    .string()
-    .optional()
-    .transform((value, context) => {
-      const values = value?.split(';');
+const EnvironmentSchema = z
+  .object({
+    NODE_ENV: z.string().default('development'),
+    PORT: z.coerce.number().default(9999),
+    LOG_LEVEL: z
+      .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
+      .default('info'),
+    DATABASE_URL: z.string().url(),
+    ALLOWED_ORIGINS: z
+      .string()
+      .optional()
+      .transform((value, context) => {
+        const values = value?.split(';');
 
-      if (!values) {
+        if (!values) {
+          return [];
+        }
+
+        const { success, data } = z
+          .array(z.string().url())
+          .optional()
+          .safeParse(values);
+
+        if (success) {
+          return data;
+        }
+        context.addIssue({
+          code: 'invalid_string',
+          message: 'Origin must be a valid URL',
+          validation: 'url',
+        });
+
         return [];
-      }
-
-      const { success, data } = z
-        .array(z.string().url())
-        .optional()
-        .safeParse(values);
-
-      if (success) {
-        return data;
-      }
+      }),
+    SENTRY_DSN: z.string().url().optional(),
+  })
+  .superRefine((input, context) => {
+    if (input.NODE_ENV === 'production' && !input.SENTRY_DSN) {
       context.addIssue({
-        code: 'invalid_string',
-        message: 'Origin must be a valid URL',
-        validation: 'url',
+        code: z.ZodIssueCode.invalid_type,
+        expected: 'string',
+        received: 'undefined',
+        path: ['SENTRY_DSN'],
+        message: 'SENTRY_DSN must be defined in production',
       });
-
-      return [];
-    }),
-});
+    }
+  });
 
 export type Environment = z.infer<typeof EnvironmentSchema>;
 

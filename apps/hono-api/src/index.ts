@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server';
+import { init as sentryInit } from '@sentry/node';
 import app from './app';
 import { migrateDatabase } from './database/migrate';
 import environment from './environment';
@@ -10,6 +11,10 @@ export { type AppType } from './app';
 
 if (environment.NODE_ENV === 'production') {
   migrateDatabase();
+
+  sentryInit({
+    dsn: environment.SENTRY_DSN,
+  });
 }
 
 serve(
