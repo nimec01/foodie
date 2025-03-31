@@ -18,6 +18,7 @@ export default defineNuxtConfig({
       sentryDsn: process.env.SENTRY_DSN || '',
     },
   },
+  sourcemap: { client: 'hidden' },
   modules: [
     '@nuxt/eslint',
     '@nuxt/icon',
@@ -44,4 +45,13 @@ export default defineNuxtConfig({
       },
     },
   },
+  sentry: process.env.SENTRY_AUTH_TOKEN
+    ? {
+        sourceMapsUploadOptions: {
+          org: 'nimec',
+          project: 'foodie-frontend',
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+        },
+      }
+    : undefined,
 });
