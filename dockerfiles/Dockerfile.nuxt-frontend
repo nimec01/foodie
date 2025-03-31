@@ -39,4 +39,4 @@ ENV HOST=0.0.0.0
 
 EXPOSE $PORT
 
-CMD ["node", "/app/server/index.mjs"]
+CMD ["node", "--import /app/server/sentry.server.config.mjs", "/app/server/index.mjs"]

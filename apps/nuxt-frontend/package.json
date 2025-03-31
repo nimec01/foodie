@@ -19,6 +19,7 @@
     "@fullcalendar/vue3": "^6.1.15",
     "@headlessui/vue": "^1.7.23",
     "@nimec/hono-api": "workspace:*",
+    "@sentry/nuxt": "^9.10.1",
     "@tailwindcss/vite": "^4.0.17",
     "date-fns": "^4.1.0",
     "hono": "^4.7.5",

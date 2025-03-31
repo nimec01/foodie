@@ -15,9 +15,15 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:9999/',
+      sentryDsn: process.env.SENTRY_DSN || '',
     },
   },
-  modules: ['@nuxt/eslint', '@nuxt/icon', 'notivue/nuxt'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/icon',
+    'notivue/nuxt',
+    '@sentry/nuxt/module',
+  ],
   notivue: {
     position: 'bottom-right',
     limit: 5,
