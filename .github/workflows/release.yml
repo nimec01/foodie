@@ -126,7 +126,7 @@ jobs:
         with:
           environment: production
           sourcemaps: "./apps/hono-api/dist"
-          version: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
+          release: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
 
   upload-frontend-sourcemaps:
     name: Upload sourcemaps for Nuxt Frontend
@@ -162,4 +162,4 @@ jobs:
           SENTRY_PROJECT: foodie-frontend
         with:
           environment: production
-          version: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
+          release: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
