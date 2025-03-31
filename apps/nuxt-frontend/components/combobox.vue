@@ -15,6 +15,7 @@ const { options, defaultValue } = defineProps<{
   selectButtonLabel?: string;
   name?: string;
   defaultValue?: string;
+  emptyLabel?: string;
 }>();
 
 const selectedOptionValue = ref(defaultValue);
@@ -54,6 +55,9 @@ const filteredOptions = computed(() =>
       <ComboboxOptions
         class="menu border bg-base-100 border-base-content/20 shadow-xl rounded-lg w-full max-h-54 overflow-y-auto flex-nowrap absolute top-[calc(100%+0.5rem)]"
       >
+        <span v-if="filteredOptions.length === 0" class="italic">{{
+          emptyLabel ?? 'No results found'
+        }}</span>
         <ComboboxOption
           v-for="option in filteredOptions"
           :key="option.value"

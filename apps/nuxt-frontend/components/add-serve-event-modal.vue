@@ -22,8 +22,6 @@ const variants = computed(() =>
     )
 );
 
-console.log(variants.value);
-
 const emit = defineEmits<{
   (event: 'submitted', data: { date: string; dishVariantId: string }): void;
 }>();
@@ -78,6 +76,7 @@ function handleFormSubmission(event: Event) {
                   }))
                 "
                 name="dishVariantId"
+                empty-label="Keine Gerichte gefunden"
               />
             </fieldset>
             <div class="mt-2 flex gap-2">
