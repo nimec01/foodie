@@ -1,5 +1,11 @@
 # @nimec/nuxt-app
 
+## 0.0.4
+
+### Patch Changes
+
+- acf5353: loading indicators, empty combobox label, updated landingpage
+
 ## 0.0.3
 
 ### Patch Changes
