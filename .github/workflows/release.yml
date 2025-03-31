@@ -114,6 +114,7 @@ jobs:
       - name: Build API
         run: |
           cd apps/hono-api
+          pnpm install
           pnpm build
 
       - name: Create Sentry release
@@ -148,6 +149,7 @@ jobs:
       - name: Build Frontend
         run: |
           cd apps/nuxt-frontend
+          pnpm install
           pnpm build
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
