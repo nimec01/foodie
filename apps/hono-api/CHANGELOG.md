@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.4
+
+### Patch Changes
+
+- 35fb172: fix incorrect date to string convertion
+
 ## 0.0.3
 
 ### Patch Changes

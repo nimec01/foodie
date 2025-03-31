@@ -1,5 +1,14 @@
 # @nimec/nuxt-app
 
+## 0.0.5
+
+### Patch Changes
+
+- 35fb172: fix incorrect date to string convertion
+- 35fb172: better mobile navigation and fix unsafe variable access
+- Updated dependencies [35fb172]
+  - @nimec/hono-api@0.0.4
+
 ## 0.0.4
 
 ### Patch Changes
