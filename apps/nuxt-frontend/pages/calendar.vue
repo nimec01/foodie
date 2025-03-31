@@ -121,7 +121,7 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
         optionalAddDays(
           closestTo(
             new Date(),
-            updatedServeEvents!.map(
+            (updatedServeEvents ?? []).map(
               (serveEvent) => new Date(serveEvent.servedAt)
             )
           ),
