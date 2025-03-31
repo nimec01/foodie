@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.3
+
+### Patch Changes
+
+- b5c4611: add sentry error tracking
+- Updated dependencies [b5c4611]
+  - @nimec/hono-api@0.0.3
+
 ## 0.0.2
 
 ### Patch Changes
