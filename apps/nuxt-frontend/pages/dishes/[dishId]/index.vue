@@ -180,15 +180,17 @@ const { open: openCreateDishDialog } = useModal({
       <Title v-else>Foodie</Title>
     </Head>
     <main class="flex flex-col gap-8">
-      <Delayed v-if="status === 'pending'" :delay="500">
-        <p
-          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
-        >
-          Gericht wird geladen
-          <span class="loading loading-dots loading-md"></span>
-        </p>
-      </Delayed>
-      <template v-else>
+      <div v-show="status === 'pending'">
+        <Delayed :delay="500">
+          <p
+            class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+          >
+            Gericht wird geladen
+            <span class="loading loading-dots loading-md"></span>
+          </p>
+        </Delayed>
+      </div>
+      <template v-if="status === 'success'">
         <div
           class="card lg:card-side bg-success text-success-content shadow-sm"
         >

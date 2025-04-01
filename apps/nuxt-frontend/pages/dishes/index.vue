@@ -119,15 +119,18 @@ function handleTypeFilterChange(event: Event) {
           <span class="loading loading-dots loading-md"></span>
         </p>
       </Delayed>
-      <template v-else>
-        <p
-          v-if="(dishes || []).length === 0"
-          class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
-        >
-          Keine Gerichte gefunden
-        </p>
-        <dish-card-small v-for="dish in dishes" :key="dish.id" :dish="dish" />
-      </template>
+      <p
+        v-if="status === 'success' && dishes?.length === 0"
+        class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
+      >
+        Keine Gerichte gefunden
+      </p>
+      <dish-card-small
+        v-for="dish in dishes"
+        v-show="status === 'success'"
+        :key="dish.id"
+        :dish="dish"
+      />
     </div>
   </main>
 </template>
