@@ -24,6 +24,7 @@ const { data: dishes, status } = useLazyAsyncData(
   },
   {
     watch: [searchText, dishType],
+    server: false,
   }
 );
 

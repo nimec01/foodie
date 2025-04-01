@@ -12,21 +12,27 @@ const { params } = useRoute();
 
 const confirm = useConfirm();
 
-const { data: dish, status } = useLazyAsyncData('dishDetails', async () => {
-  const response = await rpcClient['get-dish-details'].$get({
-    query: {
-      id: params.dishId as string,
-    },
-  });
+const { data: dish, status } = useLazyAsyncData(
+  'dishDetails',
+  async () => {
+    const response = await rpcClient['get-dish-details'].$get({
+      query: {
+        id: params.dishId as string,
+      },
+    });
 
-  if (response.ok) {
-    return (await response.json()) as Omit<Dish, 'variants'> & {
-      variants: (DishVariant & { serveEvents: ServeEvent[] })[];
-    };
+    if (response.ok) {
+      return (await response.json()) as Omit<Dish, 'variants'> & {
+        variants: (DishVariant & { serveEvents: ServeEvent[] })[];
+      };
+    }
+
+    return undefined;
+  },
+  {
+    server: false,
   }
-
-  throw new Error('Failed to fetch dish details');
-});
+);
 
 const serveHistory = computed(() =>
   (dish.value?.variants ?? []).flatMap(
