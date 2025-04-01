@@ -263,7 +263,7 @@ onMounted(() => {
     </div>
 
     <div class="grow">
-      <Delayed v-if="serveEventStatus === 'pending'" :delay="500">
+      <Delayed v-if="serveEventStatus === 'pending'" :delay="200">
         <p
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >

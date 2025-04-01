@@ -181,7 +181,7 @@ const { open: openCreateDishDialog } = useModal({
     </Head>
     <main class="flex flex-col gap-8">
       <div v-show="status === 'pending'">
-        <Delayed :delay="500">
+        <Delayed :delay="200">
           <p
             class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
           >

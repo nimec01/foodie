@@ -111,7 +111,7 @@ function handleTypeFilterChange(event: Event) {
     <div
       class="mt-4 grid grid-cols-3 @max-lg:grid-cols-1 gap-4 grow overflow-auto"
     >
-      <Delayed v-if="status === 'pending'" :delay="500">
+      <Delayed v-if="status === 'pending'" :delay="200">
         <p
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >
