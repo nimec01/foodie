@@ -1,5 +1,15 @@
 # @nimec/nuxt-app
 
+## 0.0.7
+
+### Patch Changes
+
+- 810658f: fix calendar navigation not working
+- 9b18d13: fix hydration error regarding loading indicators
+- 8983186: dont fetch data on server
+- dc69660: show events for all shown weeks in calendar
+- 49258f9: reduce default loading indicator delay
+
 ## 0.0.6
 
 ### Patch Changes
