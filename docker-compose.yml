@@ -1,0 +1,25 @@
+services:
+  api:
+    image: foodie-api:dev
+    user: 1000:1000
+    container_name: foodie_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "file:db/db.sqlite"
+      ALLOWED_ORIGINS: "http://localhost:8080"
+      SENTRY_DSN: "https://3bb51f71c69638f872170df2e71fd37a@o4507284384251904.ingest.de.sentry.io/4509072402546768"
+    volumes:
+      - ./data/db:/app/db/
+    ports:
+      - 9999:9999
+
+  frontend:
+    image: foodie-frontend:dev
+    user: 1000:1000
+    container_name: foodie_frontend
+    restart: unless-stopped
+    environment:
+      NUXT_PUBLIC_API_URL: "http://localhost:9999"
+      SENTRY_DSN: "https://3bb51f71c69638f872170df2e71fd37a@o4507284384251904.ingest.de.sentry.io/4509072402546768"
+    ports:
+      - 8080:8080
