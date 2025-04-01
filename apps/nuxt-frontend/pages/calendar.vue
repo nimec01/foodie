@@ -263,7 +263,6 @@ onMounted(() => {
         </p>
       </Delayed>
       <FullCalendar
-        v-else
         ref="fullCalendar"
         class="@min-md:max-h-164 h-full"
         :options="calendarOptions"
