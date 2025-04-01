@@ -9,7 +9,9 @@ import {
   addDays,
   closestTo,
   endOfMonth,
+  endOfWeek,
   startOfMonth,
+  startOfWeek,
   subDays,
 } from 'date-fns';
 import { useModal } from 'vue-final-modal';
@@ -48,10 +50,10 @@ const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
       query: {
         includeDishVariant: true,
         after: dateObjectToDateString(
-          subDays(startOfMonth(currentMonth.value), 1)
+          subDays(startOfWeek(startOfMonth(currentMonth.value)), 1)
         ),
         before: dateObjectToDateString(
-          addDays(endOfMonth(currentMonth.value), 1)
+          addDays(endOfWeek(endOfMonth(currentMonth.value)), 1)
         ),
       },
     });
