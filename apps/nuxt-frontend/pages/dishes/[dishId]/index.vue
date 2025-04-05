@@ -230,6 +230,11 @@ const { open: openCreateDishDialog } = useModal({
                   {{ variant.description }}
                 </p>
                 <div class="card-actions">
+                  <NuxtLink
+                    class="btn btn-sm btn-secondary"
+                    :to="'/dishes/' + dish?.id + '/' + variant.id + '/recipe'"
+                    >Rezept ansehen</NuxtLink
+                  >
                   <button
                     class="btn btn-sm btn-error"
                     @click="() => handleVariantDeletion(variant)"
