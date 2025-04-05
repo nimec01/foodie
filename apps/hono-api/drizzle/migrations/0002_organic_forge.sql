@@ -1,0 +1,1 @@
+ALTER TABLE `dishVariant` ADD `recipe` text;

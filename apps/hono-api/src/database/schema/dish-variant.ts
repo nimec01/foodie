@@ -14,6 +14,7 @@ const dishVariants = sqliteTable('dishVariant', {
     }),
   name: text().notNull(),
   description: text(),
+  recipe: text(), // JSON string containing Lexical editor state
 });
 
 export default dishVariants;
