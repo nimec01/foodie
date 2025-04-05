@@ -20,7 +20,7 @@ const emit = defineEmits<{
 
 const { namespace, editorState, name, readonly } = defineProps<{
   namespace?: string;
-  editorState?: InitialConfigType['editorState'];
+  editorState?: string | EditorState;
   name?: string;
   readonly?: boolean;
 }>();
@@ -50,6 +50,7 @@ function onStateChange(updatedEditorState: EditorState) {
 <template>
   <ClientOnly>
     <LexicalComposer :initial-config="config">
+      <LexicalSetState :editor-state="editorState" />
       <input type="hidden" :name="name" :value="currentState" />
       <div
         class="border rounded-field border-gray-200 h-full w-full flex flex-col"
