@@ -18,16 +18,17 @@ const emit = defineEmits<{
   (event: 'change', editorState: EditorState): void;
 }>();
 
-const { namespace, editorState, name } = defineProps<{
+const { namespace, editorState, name, readonly } = defineProps<{
   namespace?: string;
   editorState?: InitialConfigType['editorState'];
   minContentHeight?: string;
   name?: string;
+  readonly?: boolean;
 }>();
 
 const config: InitialConfigType = {
   namespace: namespace ?? name ?? 'LexicalEditor',
-  editable: true,
+  editable: !readonly,
   theme: {
     text: {
       underline: 'underline',
@@ -52,7 +53,7 @@ function onStateChange(updatedEditorState: EditorState) {
     <LexicalComposer :initial-config="config">
       <input type="hidden" :name="name" :value="currentState" />
       <div class="border rounded-field border-gray-200">
-        <LexicalEditorToolbar />
+        <LexicalEditorToolbar v-if="!readonly" />
         <div
           :style="{ 'min-height': minContentHeight ?? '20rem' }"
           class="relative"
@@ -66,6 +67,7 @@ function onStateChange(updatedEditorState: EditorState) {
             </template>
             <template #placeholder>
               <div
+                v-if="!readonly"
                 class="absolute top-2 left-2 select-none pointer-events-none text-base-content/60"
               >
                 <slot name="placeholder" />
