@@ -21,7 +21,6 @@ const emit = defineEmits<{
 const { namespace, editorState, name, readonly } = defineProps<{
   namespace?: string;
   editorState?: InitialConfigType['editorState'];
-  minContentHeight?: string;
   name?: string;
   readonly?: boolean;
 }>();
@@ -52,18 +51,14 @@ function onStateChange(updatedEditorState: EditorState) {
   <ClientOnly>
     <LexicalComposer :initial-config="config">
       <input type="hidden" :name="name" :value="currentState" />
-      <div class="border rounded-field border-gray-200">
+      <div
+        class="border rounded-field border-gray-200 h-full w-full flex flex-col"
+      >
         <LexicalEditorToolbar v-if="!readonly" />
-        <div
-          :style="{ 'min-height': minContentHeight ?? '20rem' }"
-          class="relative"
-        >
+        <div class="relative grow">
           <LexicalRichTextPlugin>
             <template #contentEditable>
-              <LexicalContentEditable
-                :style="{ 'min-height': minContentHeight ?? '20rem' }"
-                class="outline-none p-2"
-              />
+              <LexicalContentEditable class="outline-none p-2 h-full w-full" />
             </template>
             <template #placeholder>
               <div
