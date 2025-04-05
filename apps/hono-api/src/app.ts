@@ -1,5 +1,6 @@
 import addDishVariant from '#/routes/add-dish-variant.route';
 import createDish from '#/routes/create-dish.route';
+import deleteDishVariantRecipe from '#/routes/delete-dish-variant-recipe.route';
 import deleteDishVariant from '#/routes/delete-dish-variant.route';
 import deleteDish from '#/routes/delete-dish.route';
 import deleteServeEvent from '#/routes/delete-serve-event.route';
@@ -8,6 +9,7 @@ import index from '#/routes/index.route';
 import listDishes from '#/routes/list-dishes.route';
 import listServeEvents from '#/routes/list-serve-events.route';
 import serveDishVariant from '#/routes/serve-dish-variant.route';
+import setDishVariantRecipe from '#/routes/set-dish-variant-recipe.route';
 import updateDishVariant from '#/routes/update-dish-variant.route';
 import updateDish from '#/routes/update-dish.route';
 import configureOpenApi from './lib/configure-openapi';
@@ -28,6 +30,8 @@ const routes = [
   serveDishVariant,
   listServeEvents,
   deleteServeEvent,
+  setDishVariantRecipe,
+  deleteDishVariantRecipe,
 ] as const;
 
 configureOpenApi(app);
