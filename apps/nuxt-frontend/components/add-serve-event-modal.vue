@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Dish } from '@nimec/hono-api';
-import { VueFinalModal } from 'vue-final-modal';
+import { VueFinalModal, useVfm } from 'vue-final-modal';
+
+const { close } = useVfm();
 
 const { dishes } = defineProps<{
   dishes: Dish[];
@@ -22,6 +24,8 @@ const variants = computed(() =>
     )
 );
 
+const closeSwitch = ref(true);
+
 const emit = defineEmits<{
   (event: 'submitted', data: { date: string; dishVariantId: string }): void;
 }>();
@@ -34,6 +38,9 @@ function handleFormSubmission(event: Event) {
   const dishVariantId = formData.get('dishVariantId') as string;
 
   emit('submitted', { date, dishVariantId });
+  if (closeSwitch.value) {
+    close('add-serve-event-modal');
+  }
 }
 </script>
 
@@ -41,6 +48,7 @@ function handleFormSubmission(event: Event) {
   <VueFinalModal
     class="flex justify-center items-center"
     content-class="flex flex-col max-w-xl"
+    modal-id="add-serve-event-modal"
     :click-to-close="false"
   >
     <!-- @vue-expect-error The close functions is not properly typed -->
@@ -81,6 +89,14 @@ function handleFormSubmission(event: Event) {
             </fieldset>
             <div class="mt-2 flex gap-2">
               <button type="submit" class="btn btn-primary">Erstellen</button>
+              <label class="label">
+                <input
+                  v-model="closeSwitch"
+                  type="checkbox"
+                  class="checkbox checkbox-sm"
+                />
+                Nach Erstellung schließen
+              </label>
             </div>
           </form>
         </div>
