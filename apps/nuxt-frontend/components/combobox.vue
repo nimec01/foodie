@@ -53,7 +53,7 @@ const filteredOptions = computed(() =>
         </ComboboxButton>
       </div>
       <ComboboxOptions
-        class="menu border bg-base-100 border-base-content/20 shadow-xl rounded-lg w-full max-h-54 overflow-y-auto flex-nowrap absolute top-[calc(100%+0.5rem)]"
+        class="z-10 menu border bg-base-100 border-base-content/20 shadow-xl rounded-lg w-full max-h-54 overflow-y-auto flex-nowrap absolute top-[calc(100%+0.5rem)]"
       >
         <span v-if="filteredOptions.length === 0" class="italic">{{
           emptyLabel ?? 'No results found'
