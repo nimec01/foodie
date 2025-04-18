@@ -1,5 +1,16 @@
 # @nimec/nuxt-app
 
+## 0.0.8
+
+### Patch Changes
+
+- 93a36c3: add recipes
+- 00992b9: add option of make add serve event modal close after submitting
+- bdc626c: fix z-index of select and combobox component
+- 87bd112: update favicon
+- Updated dependencies [93a36c3]
+  - @nimec/hono-api@0.0.5
+
 ## 0.0.7
 
 ### Patch Changes
