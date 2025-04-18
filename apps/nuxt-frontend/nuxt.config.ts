@@ -43,6 +43,10 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'de',
       },
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
   sentry: process.env.SENTRY_AUTH_TOKEN
