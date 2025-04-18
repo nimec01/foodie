@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.5
+
+### Patch Changes
+
+- 93a36c3: add recipes
+
 ## 0.0.4
 
 ### Patch Changes
