@@ -18,14 +18,14 @@
     "@fullcalendar/list": "^6.1.15",
     "@fullcalendar/vue3": "^6.1.15",
     "@headlessui/vue": "^1.7.23",
-    "@lexical/list": "0.27.2",
-    "@lexical/selection": "0.27.2",
+    "@lexical/list": "0.30.0",
+    "@lexical/selection": "0.30.0",
     "@nimec/hono-api": "workspace:*",
     "@sentry/nuxt": "^9.10.1",
     "@tailwindcss/vite": "^4.0.17",
     "date-fns": "^4.1.0",
     "hono": "^4.7.5",
-    "lexical": "0.27.2",
+    "lexical": "0.30.0",
     "lexical-vue": "^0.11.0",
     "notivue": "^2.4.5",
     "nuxt": "^3.16.1",
@@ -46,5 +46,5 @@
     "typescript": "^5.8.2",
     "vue-eslint-parser": "^10.1.1"
   },
-  "packageManager": "pnpm@10.7.0"
+  "packageManager": "pnpm@10.8.1"
 }
