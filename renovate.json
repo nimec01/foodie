@@ -5,5 +5,11 @@
     "group:allNonMajor",
     "helpers:pinGitHubActionDigests",
     "npm:unpublishSafe"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["/^(@lexical/|lexical$)/"],
+      "enabled": false
+    }
   ]
 }
