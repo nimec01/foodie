@@ -1,5 +1,5 @@
 import type { AppOpenApi } from './types';
-import { Scalar } from '@Scalar/hono-api-reference';
+import { Scalar } from '@scalar/hono-api-reference';
 
 import packageJSon from '../../package.json' with { type: 'json' };
 
