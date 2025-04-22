@@ -33,24 +33,30 @@ async function handleSubmit(event: Event) {
     <Head>
       <Title>Foodie - Gericht erstellen</Title>
     </Head>
-    <h1 class="text-3xl font-bold">Gericht erstellen</h1>
+    <h1 class="text-3xl font-bold">
+      Gericht erstellen
+    </h1>
     <form class="mt-4" @submit.prevent="handleSubmit">
       <div class="grid grid-cols-1 @min-md:grid-cols-2 gap-2">
         <fieldset class="fieldset">
-          <legend class="fieldset-legend text-base">Name des Gerichts</legend>
+          <legend class="fieldset-legend text-base">
+            Name des Gerichts
+          </legend>
           <input
             type="text"
             class="input validator w-full"
             placeholder="z. B. Nudelsuppe"
             name="name"
             required
-          />
+          >
           <div class="validator-hint">
             Ein Name muss aus mindestens einem Zeichen bestehen.
           </div>
         </fieldset>
         <fieldset class="fieldset">
-          <legend class="fieldset-legend text-base">Typ des Gerichts</legend>
+          <legend class="fieldset-legend text-base">
+            Typ des Gerichts
+          </legend>
           <Select
             :options="[
               // eslint-disable-next-line @cspell/spellchecker
@@ -65,17 +71,23 @@ async function handleSubmit(event: Event) {
           />
         </fieldset>
         <fieldset class="fieldset @min-md:col-span-2">
-          <legend class="fieldset-legend text-base">Beschreibung</legend>
+          <legend class="fieldset-legend text-base">
+            Beschreibung
+          </legend>
           <textarea
             class="textarea validator h-24 w-full"
             placeholder="z. B. eine Besonderheit in der Rezeptur"
             name="description"
-          ></textarea>
-          <div class="fieldset-label">Optional</div>
+          />
+          <div class="fieldset-label">
+            Optional
+          </div>
         </fieldset>
       </div>
       <div class="mt-4 flex gap-2">
-        <button type="submit" class="btn btn-primary">Erstellen</button>
+        <button type="submit" class="btn btn-primary">
+          Erstellen
+        </button>
         <button type="reset" class="btn btn-soft btn-secondary">
           Felder leeren
         </button>

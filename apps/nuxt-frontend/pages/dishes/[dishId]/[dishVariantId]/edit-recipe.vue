@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
-import { $getRoot, type EditorState } from 'lexical';
+import type { EditorState } from 'lexical';
+import { $getRoot } from 'lexical';
 
 const rpcClient = useRPC();
 
@@ -25,12 +26,12 @@ const { data: dish, status } = useLazyAsyncData(
   },
   {
     server: false,
-  }
+  },
 );
 
 const variantDetails = computed(() => {
   const variant = dish.value?.variants.find(
-    (variant_) => variant_.id === params.dishVariantId
+    variant_ => variant_.id === params.dishVariantId,
   );
 
   if (!variant) {
@@ -57,8 +58,8 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
 const editorState = ref<EditorState | undefined>(undefined);
 
 async function saveRecipe() {
-  const isEditorEmpty =
-    editorState.value?.read(() => {
+  const isEditorEmpty
+    = editorState.value?.read(() => {
       const root = $getRoot();
       if (root.getChildrenSize() === 0) {
         return true;
@@ -114,7 +115,7 @@ async function saveRecipe() {
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >
           Rezept wird geladen
-          <span class="loading loading-dots loading-md"></span>
+          <span class="loading loading-dots loading-md" />
         </p>
       </Delayed>
     </section>
@@ -123,10 +124,10 @@ async function saveRecipe() {
       class="@container flex flex-col h-full gap-4"
     >
       <Head>
-        <Title
-          >Foodie - Rezept für {{ dish?.name }} -
-          {{ variantDetails?.name }}</Title
-        >
+        <Title>
+          Foodie - Rezept für {{ dish?.name }} -
+          {{ variantDetails?.name }}
+        </Title>
       </Head>
       <h1 class="text-3xl font-bold">
         Rezept für {{ dish?.name }} - {{ variantDetails?.name }}
@@ -136,7 +137,9 @@ async function saveRecipe() {
           :editor-state="parsedRecipe"
           @change="(state) => (editorState = state)"
         >
-          <template #placeholder> Hier eingeben ... </template>
+          <template #placeholder>
+            Hier eingeben ...
+          </template>
         </LexicalEditor>
       </section>
       <section>

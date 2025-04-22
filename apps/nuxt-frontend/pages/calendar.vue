@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import type { CalendarOptions } from '@fullcalendar/core';
+import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import deLocale from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/vue3';
-import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import {
   addDays,
   closestTo,
@@ -46,7 +46,7 @@ const { data: dishes } = useLazyAsyncData(
   },
   {
     server: false,
-  }
+  },
 );
 
 const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
@@ -56,10 +56,10 @@ const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
       query: {
         includeDishVariant: true,
         after: dateObjectToDateString(
-          subDays(startOfWeek(startOfMonth(currentMonth.value)), 1)
+          subDays(startOfWeek(startOfMonth(currentMonth.value)), 1),
         ),
         before: dateObjectToDateString(
-          addDays(endOfWeek(endOfMonth(currentMonth.value)), 1)
+          addDays(endOfWeek(endOfMonth(currentMonth.value)), 1),
         ),
       },
     });
@@ -75,7 +75,7 @@ const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
   {
     watch: [currentMonth],
     server: false,
-  }
+  },
 );
 
 async function handleAddDishVariantCreation({
@@ -102,8 +102,8 @@ async function handleAddDishVariantCreation({
   }
 }
 
-const { open: openAddServeEventModal, patchOptions: patchAddServeEventModal } =
-  useModal({
+const { open: openAddServeEventModal, patchOptions: patchAddServeEventModal }
+  = useModal({
     component: AddServeEventModal,
     attrs: {
       dishes: dishes.value ?? [],
@@ -112,11 +112,11 @@ const { open: openAddServeEventModal, patchOptions: patchAddServeEventModal } =
           closestTo(
             new Date(),
             (serveEvents.value ?? []).map(
-              (serveEvent) => new Date(serveEvent.servedAt)
-            )
+              serveEvent => new Date(serveEvent.servedAt),
+            ),
           ),
-          1
-        ) ?? new Date()
+          1,
+        ) ?? new Date(),
       ),
       onSubmitted: handleAddDishVariantCreation,
     },
@@ -131,11 +131,11 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
           closestTo(
             new Date(),
             (updatedServeEvents ?? []).map(
-              (serveEvent) => new Date(serveEvent.servedAt)
-            )
+              serveEvent => new Date(serveEvent.servedAt),
+            ),
           ),
-          1
-        ) ?? new Date()
+          1,
+        ) ?? new Date(),
       ),
       onSubmitted: handleAddDishVariantCreation,
     },
@@ -144,13 +144,13 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
   calendarReference.value?.getApi().removeAllEvents();
   calendarReference.value?.getApi().setOption(
     'events',
-    (updatedServeEvents ?? []).map((serveEvent) => ({
+    (updatedServeEvents ?? []).map(serveEvent => ({
       title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
       date: serveEvent.servedAt,
       extendedProps: {
         serveEvent,
       },
-    }))
+    })),
   );
 });
 
@@ -163,7 +163,7 @@ const calendarOptions: CalendarOptions = {
   firstDay: 1,
   fixedWeekCount: false,
   headerToolbar: false,
-  events: serveEvents.value?.map((serveEvent) => ({
+  events: serveEvents.value?.map(serveEvent => ({
     title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
     date: serveEvent.servedAt,
     extendedProps: {
@@ -268,7 +268,7 @@ onMounted(() => {
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >
           Gerichtshistorien werden geladen
-          <span class="loading loading-dots loading-md"></span>
+          <span class="loading loading-dots loading-md" />
         </p>
       </Delayed>
       <FullCalendar

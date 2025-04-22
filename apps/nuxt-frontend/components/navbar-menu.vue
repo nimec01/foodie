@@ -24,9 +24,9 @@ const open = ref(false);
             </svg>
           </button>
         </div>
-        <NuxtLink class="btn btn-ghost text-xl font-bold" to="/"
-          >Foodie</NuxtLink
-        >
+        <NuxtLink class="btn btn-ghost text-xl font-bold" to="/">
+          Foodie
+        </NuxtLink>
       </div>
       <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1 gap-2">

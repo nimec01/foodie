@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ListItemNode, ListNode } from '@lexical/list';
 import type { EditorState } from 'lexical';
-
 import type { InitialConfigType } from 'lexical-vue';
+
+import { ListItemNode, ListNode } from '@lexical/list';
 import {
   LexicalComposer,
   LexicalContentEditable,
@@ -14,15 +14,15 @@ import {
 
 import { StyledListNode } from './lexical-styled-list';
 
-const emit = defineEmits<{
-  (event: 'change', editorState: EditorState): void;
-}>();
-
 const { namespace, editorState, name, readonly } = defineProps<{
   namespace?: string;
   editorState?: string | EditorState;
   name?: string;
   readonly?: boolean;
+}>();
+
+const emit = defineEmits<{
+  (event: 'change', editorState: EditorState): void;
 }>();
 
 const config: InitialConfigType = {
@@ -36,7 +36,6 @@ const config: InitialConfigType = {
   },
   editorState,
   nodes: [ListItemNode, ListNode, StyledListNode],
-  // eslint-disable-next-line no-console
   onError: console.error,
 };
 
@@ -47,11 +46,12 @@ function onStateChange(updatedEditorState: EditorState) {
   currentState.value = JSON.stringify(updatedEditorState.toJSON());
 }
 </script>
+
 <template>
   <ClientOnly>
     <LexicalComposer :initial-config="config">
       <LexicalSetState :editor-state="editorState" />
-      <input type="hidden" :name="name" :value="currentState" />
+      <input type="hidden" :name="name" :value="currentState">
       <div
         class="border rounded-field border-gray-200 h-full w-full flex flex-col"
       >

@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-const show = ref(false);
-
 const properties = defineProps<{
   delay: number;
 }>();
+
+const show = ref(false);
 
 onMounted(() => {
   setTimeout(() => {

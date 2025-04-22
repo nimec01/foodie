@@ -25,7 +25,7 @@ const { data: dishes, status } = useLazyAsyncData(
   {
     watch: [searchText, dishType],
     server: false,
-  }
+  },
 );
 
 function handleTypeFilterChange(event: Event) {
@@ -43,7 +43,9 @@ function handleTypeFilterChange(event: Event) {
     <Head>
       <Title>Foodie - Gerichte</Title>
     </Head>
-    <h1 class="text-3xl font-bold">Gerichte</h1>
+    <h1 class="text-3xl font-bold">
+      Gerichte
+    </h1>
     <div class="mt-4 flex flex-col gap-2">
       <label class="input w-full">
         <svg
@@ -58,8 +60,8 @@ function handleTypeFilterChange(event: Event) {
             fill="none"
             stroke="currentColor"
           >
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
           </g>
         </svg>
         <input
@@ -67,7 +69,7 @@ function handleTypeFilterChange(event: Event) {
           type="search"
           class="grow"
           placeholder="Gericht suchen"
-        />
+        >
       </label>
       <div class="flex @max-lg:flex-col gap-1">
         <form class="filter">
@@ -76,7 +78,7 @@ function handleTypeFilterChange(event: Event) {
             type="reset"
             value="×"
             @click="handleTypeFilterChange"
-          />
+          >
           <input
             class="btn btn-sm"
             type="radio"
@@ -84,7 +86,7 @@ function handleTypeFilterChange(event: Event) {
             value="breakfast"
             aria-label="Frühstücksgericht"
             @change="handleTypeFilterChange"
-          />
+          >
           <input
             class="btn btn-sm"
             type="radio"
@@ -92,7 +94,7 @@ function handleTypeFilterChange(event: Event) {
             value="lunch"
             aria-label="Mittagsgericht"
             @change="handleTypeFilterChange"
-          />
+          >
           <input
             class="btn btn-sm"
             type="radio"
@@ -100,12 +102,12 @@ function handleTypeFilterChange(event: Event) {
             value="dinner"
             aria-label="Abendgericht"
             @change="handleTypeFilterChange"
-          />
+          >
         </form>
-        <div class="grow"></div>
-        <NuxtLink class="btn btn-sm btn-secondary" to="/dishes/create"
-          >Gericht erstellen</NuxtLink
-        >
+        <div class="grow" />
+        <NuxtLink class="btn btn-sm btn-secondary" to="/dishes/create">
+          Gericht erstellen
+        </NuxtLink>
       </div>
     </div>
     <div
@@ -116,7 +118,7 @@ function handleTypeFilterChange(event: Event) {
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >
           Gerichte werden geladen
-          <span class="loading loading-dots loading-md"></span>
+          <span class="loading loading-dots loading-md" />
         </p>
       </Delayed>
       <p

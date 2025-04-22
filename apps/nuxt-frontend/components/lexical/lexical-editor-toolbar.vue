@@ -29,7 +29,7 @@ function $updateToolbar() {
     fontSize.value = $getSelectionStyleValueForProperty(
       selection,
       'font-size',
-      '16px'
+      '16px',
     );
   }
 }
@@ -40,7 +40,7 @@ onMounted(() => {
       editorState.read(() => {
         $updateToolbar();
       });
-    }
+    },
   );
 
   onUnmounted(() => {
@@ -134,7 +134,7 @@ function setFontSize(type: 'normal' | 'h1' | 'h2' | 'h3') {
       <Icon name="heroicons:h3-20-solid" />
     </LexicalToolbarButton>
 
-    <div class="w-4"></div>
+    <div class="w-4" />
 
     <LexicalToolbarButton
       :command="FORMAT_TEXT_COMMAND"
@@ -165,7 +165,7 @@ function setFontSize(type: 'normal' | 'h1' | 'h2' | 'h3') {
       <Icon name="heroicons:strikethrough-20-solid" />
     </LexicalToolbarButton>
 
-    <div class="w-4"></div>
+    <div class="w-4" />
 
     <LexicalToolbarButton @click="() => addList('bullet')">
       <Icon name="heroicons:list-bullet-20-solid" />

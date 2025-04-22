@@ -22,7 +22,9 @@ const emit = defineEmits<{
     <template #default="{ close }">
       <div class="card min-w-96 bg-base-100 card-md shadow-sm">
         <div class="card-body">
-          <h2 class="card-title">{{ title }}</h2>
+          <h2 class="card-title">
+            {{ title }}
+          </h2>
           <slot />
           <div class="justify-end card-actions">
             <button

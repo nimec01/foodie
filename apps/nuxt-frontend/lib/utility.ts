@@ -12,7 +12,7 @@ export function dateObjectToDateString(date?: Date): string | undefined {
 
 export function formatDate(
   date: Date | undefined | null,
-  locale: string
+  locale: string,
 ): string | undefined {
   return date?.toLocaleDateString(locale, {
     day: '2-digit',
@@ -23,7 +23,7 @@ export function formatDate(
 
 export function optionalAddDays(
   date: Date | undefined,
-  days: number
+  days: number,
 ): Date | undefined {
   if (!date) {
     return undefined;

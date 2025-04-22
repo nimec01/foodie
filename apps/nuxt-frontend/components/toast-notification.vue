@@ -13,7 +13,9 @@ const { item } = defineProps<{
     :data-notification="item.type"
   >
     <div v-if="item.title">
-      <h3 class="font-bold">{{ item.title }}</h3>
+      <h3 class="font-bold">
+        {{ item.title }}
+      </h3>
       <div
         class="text-xs"
         :role="item.ariaRole"
@@ -28,8 +30,7 @@ const { item } = defineProps<{
       :role="item.ariaRole"
       :aria-live="item.ariaLive"
       aria-atomic="true"
-      >{{ item.message }}</span
-    >
+    >{{ item.message }}</span>
     <button class="btn btn-ghost btn-square btn-sm" @click="item.destroy">
       <Icon name="heroicons:x-mark-20-solid" />
     </button>

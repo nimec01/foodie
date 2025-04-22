@@ -1,3 +1,4 @@
+import process from 'node:process';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -20,6 +21,7 @@ export default defineNuxtConfig({
   },
   sourcemap: { client: 'hidden' },
   modules: [
+    '@nuxt/eslint',
     '@nuxt/icon',
     'notivue/nuxt',
     '@sentry/nuxt/module',
@@ -57,4 +59,9 @@ export default defineNuxtConfig({
         },
       }
     : undefined,
+  eslint: {
+    config: {
+      standalone: false,
+    },
+  },
 });

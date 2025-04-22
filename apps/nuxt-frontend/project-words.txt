@@ -1,2 +1,7 @@
+daygrid
+fullcalendar
+headlessui
+iconify
+nimec
 notivue
 nuxt

@@ -24,12 +24,12 @@ const { data: dish, status } = useLazyAsyncData(
   },
   {
     server: false,
-  }
+  },
 );
 
 const variantDetails = computed(() => {
   const variant = dish.value?.variants.find(
-    (variant_) => variant_.id === params.dishVariantId
+    variant_ => variant_.id === params.dishVariantId,
   );
 
   if (!variant) {
@@ -62,7 +62,7 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
           class="col-span-full px-8 py-16 text-center text-2xl font-bold italic"
         >
           Rezept wird geladen
-          <span class="loading loading-dots loading-md"></span>
+          <span class="loading loading-dots loading-md" />
         </p>
       </Delayed>
     </section>
@@ -71,31 +71,34 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
       class="@container flex flex-col h-full gap-4"
     >
       <Head>
-        <Title
-          >Foodie - Rezept für {{ dish?.name }} -
-          {{ variantDetails?.name }}</Title
-        >
+        <Title>
+          Foodie - Rezept für {{ dish?.name }} -
+          {{ variantDetails?.name }}
+        </Title>
       </Head>
       <h1 class="text-3xl font-bold">
         Rezept für {{ dish?.name }} - {{ variantDetails?.name }}
       </h1>
       <section class="grow">
         <LexicalEditor :readonly="true" :editor-state="parsedRecipe">
-          <template #placeholder> Hier eingeben ... </template>
+          <template #placeholder>
+            Hier eingeben ...
+          </template>
         </LexicalEditor>
       </section>
       <section>
         <NuxtLink
           class="btn btn-secondary"
           :to="
-            '/dishes/' +
-            params.dishId +
-            '/' +
-            params.dishVariantId +
-            '/edit-recipe'
+            `/dishes/${
+              params.dishId
+            }/${
+              params.dishVariantId
+            }/edit-recipe`
           "
-          >Rezept bearbeiten</NuxtLink
         >
+          Rezept bearbeiten
+        </NuxtLink>
       </section>
     </main>
   </div>

@@ -22,7 +22,7 @@ const selectedOptionValue = ref(defaultValue);
 
 const selectedOptionLabel = computed(() => {
   const selectedOption = options.find(
-    (option) => option.value === selectedOptionValue.value
+    option => option.value === selectedOptionValue.value,
   );
   return selectedOption?.label;
 });
@@ -30,9 +30,9 @@ const selectedOptionLabel = computed(() => {
 const query = ref('');
 
 const filteredOptions = computed(() =>
-  options.filter((option) =>
-    option.label.toLowerCase().includes(query.value.toLowerCase())
-  )
+  options.filter(option =>
+    option.label.toLowerCase().includes(query.value.toLowerCase()),
+  ),
 );
 </script>
 

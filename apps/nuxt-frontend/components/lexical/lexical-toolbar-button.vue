@@ -2,14 +2,14 @@
 import type { LexicalCommand } from 'lexical';
 import { useLexicalComposer } from 'lexical-vue';
 
-const emit = defineEmits<{
-  (event: 'click'): void;
-}>();
-
 const { command, payload } = defineProps<{
   command?: LexicalCommand<T>;
   payload?: T;
   active?: boolean;
+}>();
+
+const emit = defineEmits<{
+  (event: 'click'): void;
 }>();
 
 const editor = useLexicalComposer();

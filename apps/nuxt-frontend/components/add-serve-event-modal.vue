@@ -1,34 +1,34 @@
 <script setup lang="ts">
 import type { Dish } from '@nimec/hono-api';
-import { VueFinalModal, useVfm } from 'vue-final-modal';
-
-const { close } = useVfm();
+import { useVfm, VueFinalModal } from 'vue-final-modal';
 
 const { dishes } = defineProps<{
   dishes: Dish[];
   defaultDate?: string;
 }>();
 
+const emit = defineEmits<{
+  (event: 'submitted', data: { date: string; dishVariantId: string }): void;
+}>();
+
+const { close: closeModal } = useVfm();
+
 const variants = computed(() =>
   dishes
     .toSorted((a, b) =>
-      (a.lastServedAt ?? '').localeCompare(b.lastServedAt ?? '')
+      (a.lastServedAt ?? '').localeCompare(b.lastServedAt ?? ''),
     )
-    .flatMap((dish) =>
-      (dish.variants ?? []).map((variant) => ({
+    .flatMap(dish =>
+      (dish.variants ?? []).map(variant => ({
         variantId: variant.id,
         variantName: variant.name,
         dishName: dish.name,
         dishLastServedAt: dish.lastServedAt,
-      }))
-    )
+      })),
+    ),
 );
 
 const closeSwitch = ref(true);
-
-const emit = defineEmits<{
-  (event: 'submitted', data: { date: string; dishVariantId: string }): void;
-}>();
 
 function handleFormSubmission(event: Event) {
   const formElement = event.target as HTMLFormElement;
@@ -39,7 +39,7 @@ function handleFormSubmission(event: Event) {
 
   emit('submitted', { date, dishVariantId });
   if (closeSwitch.value) {
-    close('add-serve-event-modal');
+    closeModal('add-serve-event-modal');
   }
 }
 </script>
@@ -62,20 +62,26 @@ function handleFormSubmission(event: Event) {
             <Icon name="heroicons:x-mark-20-solid" />
           </button>
           <form @submit.prevent="handleFormSubmission">
-            <h3 class="text-lg font-bold">Gerichtshistorie hinzufügen</h3>
+            <h3 class="text-lg font-bold">
+              Gerichtshistorie hinzufügen
+            </h3>
 
             <fieldset class="fieldset">
-              <legend class="fieldset-legend">Datum</legend>
+              <legend class="fieldset-legend">
+                Datum
+              </legend>
               <input
                 type="date"
                 name="date"
                 class="input w-full"
                 :value="defaultDate"
                 required
-              />
+              >
             </fieldset>
             <fieldset class="fieldset">
-              <legend class="fieldset-legend">Gerichtsvariante</legend>
+              <legend class="fieldset-legend">
+                Gerichtsvariante
+              </legend>
               <Combobox
                 :options="
                   variants.map((variant) => ({
@@ -88,13 +94,15 @@ function handleFormSubmission(event: Event) {
               />
             </fieldset>
             <div class="mt-2 flex gap-2">
-              <button type="submit" class="btn btn-primary">Erstellen</button>
+              <button type="submit" class="btn btn-primary">
+                Erstellen
+              </button>
               <label class="label">
                 <input
                   v-model="closeSwitch"
                   type="checkbox"
                   class="checkbox checkbox-sm"
-                />
+                >
                 Nach Erstellung schließen
               </label>
             </div>

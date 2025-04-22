@@ -1,6 +1,6 @@
-/* eslint-disable no-underscore-dangle */
-import { ListNode, type SerializedListNode } from '@lexical/list';
+import type { SerializedListNode } from '@lexical/list';
 import type { EditorConfig } from 'lexical';
+import { ListNode } from '@lexical/list';
 
 export class StyledListNode extends ListNode {
   override createDOM(config: EditorConfig) {

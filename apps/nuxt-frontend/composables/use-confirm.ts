@@ -1,14 +1,14 @@
 import { useModal } from 'vue-final-modal';
 import ModalConfirm from '~/components/confirm-modal.vue';
 
-type ConfirmModalOptions = {
+interface ConfirmModalOptions {
   title: string;
   message: string;
   confirmButtonText?: string;
   cancelButtonText?: string;
-};
+}
 
-export const useConfirm = () => {
+export function useConfirm() {
   const modalOptions = ref<ConfirmModalOptions>();
   const resolveFunction = ref<(value: unknown) => void>();
 
@@ -56,4 +56,4 @@ export const useConfirm = () => {
     });
 
   return openModal;
-};
+}

@@ -20,7 +20,7 @@ const selectedOptionValue = ref(defaultValue ?? options[0].value);
 
 const selectedOptionLabel = computed(() => {
   const selectedOption = options.find(
-    (option) => option.value === selectedOptionValue.value
+    option => option.value === selectedOptionValue.value,
   );
   return selectedOption?.label;
 });

@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { init as sentryInit } from '@sentry/nuxt';
 
 if (process.env.NODE_ENV === 'production') {

@@ -32,29 +32,39 @@ function handleFormSubmission(event: Event) {
             <Icon name="heroicons:x-mark-20-solid" />
           </button>
           <form @submit.prevent="handleFormSubmission">
-            <h3 class="text-lg font-bold">Gerichtsvariante erstellen</h3>
+            <h3 class="text-lg font-bold">
+              Gerichtsvariante erstellen
+            </h3>
             <fieldset class="fieldset">
-              <legend class="fieldset-legend">Name</legend>
+              <legend class="fieldset-legend">
+                Name
+              </legend>
               <input
                 type="text"
                 name="name"
                 class="input w-full validator"
                 required
-              />
+              >
               <div class="validator-hint">
                 Eine Gerichtsvariante benötigt einen Namen.
               </div>
             </fieldset>
             <fieldset class="fieldset">
-              <legend class="fieldset-legend">Beschreibung</legend>
+              <legend class="fieldset-legend">
+                Beschreibung
+              </legend>
               <textarea
                 name="description"
                 class="textarea w-full h-24"
-              ></textarea>
-              <div class="fieldset-label">Optional</div>
+              />
+              <div class="fieldset-label">
+                Optional
+              </div>
             </fieldset>
             <div class="mt-2 flex gap-2">
-              <button type="submit" class="btn btn-primary">Erstellen</button>
+              <button type="submit" class="btn btn-primary">
+                Erstellen
+              </button>
               <button type="reset" class="btn btn-soft btn-secondary">
                 Felder leeren
               </button>
