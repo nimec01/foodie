@@ -1,5 +1,5 @@
 import type { AppOpenApi } from './types';
-import { apiReference } from '@scalar/hono-api-reference';
+import { Scalar } from '@Scalar/hono-api-reference';
 
 import packageJSon from '../../package.json' with { type: 'json' };
 
@@ -14,7 +14,7 @@ export default function configureOpenApi(app: AppOpenApi) {
 
   app.get(
     '/reference',
-    apiReference({
+    Scalar({
       theme: 'kepler',
       layout: 'classic',
       defaultHttpClient: {
