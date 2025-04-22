@@ -1,8 +1,8 @@
+import type { DishType } from '#/lib/types';
 import database from '#/database';
 import { dishes, selectDishesSchema } from '#/database/schema';
 import { DISH_TYPES } from '#/lib/consts';
 import { createRouter } from '#/lib/create-app.js';
-import type { DishType } from '#/lib/types';
 import { dateObjectToDateString } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
 import { closestTo } from 'date-fns';
@@ -36,7 +36,7 @@ const router = createRouter().openapi(
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         z.array(selectDishesSchema),
-        'List of dishes'
+        'List of dishes',
       ),
     },
   }),
@@ -74,7 +74,7 @@ const router = createRouter().openapi(
           : undefined,
         descriptionEndsWith
           ? like(dishes.description, `%${descriptionEndsWith}`)
-          : undefined
+          : undefined,
       ),
       with: {
         variants: {
@@ -85,26 +85,26 @@ const router = createRouter().openapi(
       },
     });
 
-    const resultWithLastServedDate = result.map((dish) => ({
+    const resultWithLastServedDate = result.map(dish => ({
       ...dish,
       lastServedAt: dateObjectToDateString(
         closestTo(
           new Date(),
-          dish.variants.flatMap((v) =>
-            v.serveEvents.map((serveEvent) => serveEvent.servedAt)
-          )
-        )
+          dish.variants.flatMap(v =>
+            v.serveEvents.map(serveEvent => serveEvent.servedAt),
+          ),
+        ),
       ),
     }));
 
     return c.json(
-      resultWithLastServedDate.map((d) => ({
+      resultWithLastServedDate.map(d => ({
         ...d,
         variants: includeVariants ? d.variants : undefined,
         lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,
-      }))
+      })),
     );
-  }
+  },
 );
 
 export default router;

@@ -18,17 +18,17 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         insertDishVariantsSchema,
-        'The dish variant to create'
+        'The dish variant to create',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'Create a new dish variant'
+        'Create a new dish variant',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(insertDishVariantsSchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -41,7 +41,7 @@ const router = createRouter().openapi(
       .returning();
 
     return c.json(inserted, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

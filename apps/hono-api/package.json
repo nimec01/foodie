@@ -1,21 +1,20 @@
 {
   "name": "@nimec/hono-api",
-  "version": "0.0.5",
   "type": "module",
-  "module": "dist/src/index.js",
-  "types": "dist/src/index.d.ts",
+  "version": "0.0.5",
+  "packageManager": "pnpm@10.8.1",
   "exports": {
     ".": {
-      "import": "./dist/src/index.js",
-      "types": "./dist/src/index.d.ts"
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
     }
   },
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "format:check": "prettier --check .",
-    "format:fix": "prettier --write .",
-    "lint": "eslint **/*.ts",
-    "lint:fix": "eslint --fix **/*.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
     "build": "tsc && tsc-alias",
     "check-types": "tsc --noEmit"
   },
@@ -38,11 +37,12 @@
     "zod": "^3.24.3"
   },
   "devDependencies": {
+    "@antfu/eslint-config": "^4.12.0",
     "@types/node": "^22.14.1",
     "drizzle-kit": "^0.31.0",
+    "eslint": "^9.24.0",
     "tsc-alias": "^1.8.15",
     "tsx": "^4.7.1",
     "typescript": "^5.8.3"
-  },
-  "packageManager": "pnpm@10.8.1"
+  }
 }

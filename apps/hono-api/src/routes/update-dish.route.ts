@@ -27,18 +27,18 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         bodySchema,
-        'The information of the dish and values to update'
+        'The information of the dish and values to update',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(selectDishesSchema, 'The updated dish'),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish not found'
+        'Dish not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -60,7 +60,7 @@ const router = createRouter().openapi(
             name: 'ZodError',
           },
         },
-        HttpStatusCodes.UNPROCESSABLE_ENTITY
+        HttpStatusCodes.UNPROCESSABLE_ENTITY,
       );
     }
 
@@ -75,12 +75,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(dish, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

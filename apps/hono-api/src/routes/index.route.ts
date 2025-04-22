@@ -13,14 +13,14 @@ const router = createRouter().openapi(
         z.object({
           message: z.string(),
         }),
-        'Foodie API Index'
+        'Foodie API Index',
       ),
     },
   }),
-  (c) =>
+  c =>
     c.json({
       message: 'This is Foodie API 🍟',
-    })
+    }),
 );
 
 export default router;

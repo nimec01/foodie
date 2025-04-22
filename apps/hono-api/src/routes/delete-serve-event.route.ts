@@ -21,21 +21,21 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         bodySchema,
-        'The id of the server event to delete'
+        'The id of the server event to delete',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectServeEventsSchema,
-        'The deleted serve event'
+        'The deleted serve event',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Serve event not found'
+        'Serve event not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -52,12 +52,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(serveEvent, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

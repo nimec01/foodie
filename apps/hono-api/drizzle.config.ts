@@ -1,4 +1,3 @@
-/* eslint-disable import-x/no-extraneous-dependencies */
 import environment from '#/environment';
 import { defineConfig } from 'drizzle-kit';
 

@@ -1,5 +1,6 @@
 export function dateObjectToDateString(date?: Date): string | undefined {
-  if (!date) return undefined;
+  if (!date)
+    return undefined;
   const year = date.getFullYear();
   const month = date.getMonth() + 1;
   const day = date.getDate();

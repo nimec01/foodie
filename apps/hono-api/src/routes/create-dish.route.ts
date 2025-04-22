@@ -1,7 +1,7 @@
 import database from '#/database';
 import {
-  dishVariants,
   dishes,
+  dishVariants,
   insertDishesSchema,
   selectDishesSchema,
 } from '#/database/schema';
@@ -22,11 +22,11 @@ const router = createRouter().openapi(
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishesSchema,
-        'Create a new dish'
+        'Create a new dish',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(insertDishesSchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -51,9 +51,9 @@ const router = createRouter().openapi(
         ...inserted,
         variants: [insertedVariant],
       },
-      HttpStatusCodes.OK
+      HttpStatusCodes.OK,
     );
-  }
+  },
 );
 
 export default router;

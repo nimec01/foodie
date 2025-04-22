@@ -18,17 +18,17 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         insertServeEventsSchema,
-        'The serve event to create'
+        'The serve event to create',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectServeEventsSchema,
-        'Create a new serve event'
+        'Create a new serve event',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(insertServeEventsSchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -41,7 +41,7 @@ const router = createRouter().openapi(
       .returning();
 
     return c.json(inserted, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

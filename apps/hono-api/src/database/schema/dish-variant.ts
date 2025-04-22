@@ -27,5 +27,5 @@ export const dishVariantsRelations = relations(
       references: [dishes.id],
     }),
     serveEvents: many(serveEvents),
-  })
+  }),
 );

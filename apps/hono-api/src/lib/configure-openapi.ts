@@ -1,5 +1,5 @@
-import { apiReference } from '@scalar/hono-api-reference';
 import type { AppOpenApi } from './types';
+import { apiReference } from '@scalar/hono-api-reference';
 
 import packageJSon from '../../package.json' with { type: 'json' };
 
@@ -22,6 +22,6 @@ export default function configureOpenApi(app: AppOpenApi) {
         clientKey: 'fetch',
       },
       url: '/doc',
-    })
+    }),
   );
 }

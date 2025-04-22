@@ -1,7 +1,8 @@
-/* eslint-disable @typescript-eslint/naming-convention */
+import type { ZodError } from 'zod';
+import process from 'node:process';
 import { config } from 'dotenv';
 import { expand } from 'dotenv-expand';
-import { z, ZodError } from 'zod';
+import { z } from 'zod';
 
 expand(config());
 
@@ -55,18 +56,15 @@ const EnvironmentSchema = z
 
 export type Environment = z.infer<typeof EnvironmentSchema>;
 
-// eslint-disable-next-line import-x/no-mutable-exports
+// eslint-disable-next-line import/no-mutable-exports
 let environment: Environment;
 
 try {
   environment = EnvironmentSchema.parse(process.env);
 } catch (error: unknown) {
-  // eslint-disable-next-line no-console
   console.error('❌ Invalid environment configuration: ');
   const zodError = error as ZodError;
-  // eslint-disable-next-line no-console
   console.error(zodError.flatten().fieldErrors);
-  // eslint-disable-next-line unicorn/no-process-exit
   process.exit(1);
 }
 

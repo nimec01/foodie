@@ -25,11 +25,11 @@ const router = createRouter().openapi(
       [HttpStatusCodes.OK]: jsonContent(selectDishesSchema, 'The deleted dish'),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish not found'
+        'Dish not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -46,12 +46,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(dish, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

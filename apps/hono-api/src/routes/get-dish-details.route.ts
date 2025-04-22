@@ -21,11 +21,11 @@ const router = createRouter().openapi(
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishesSchema,
-        'The requested dish'
+        'The requested dish',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'The requested dish was not found'
+        'The requested dish was not found',
       ),
     },
   }),
@@ -48,12 +48,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(result, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 export const DISH_TYPES = ['breakfast', 'lunch', 'dinner'] as const;
 
 export const ZOD_ERROR_MESSAGES = {

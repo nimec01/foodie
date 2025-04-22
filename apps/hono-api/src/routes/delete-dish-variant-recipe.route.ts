@@ -21,21 +21,21 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         bodySchema,
-        'The dish variant ID to delete recipe from'
+        'The dish variant ID to delete recipe from',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'The updated dish variant with recipe removed'
+        'The updated dish variant with recipe removed',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish Variant not found'
+        'Dish Variant not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -44,7 +44,6 @@ const router = createRouter().openapi(
 
     const [dishVariant] = await database
       .update(dishVariants)
-      // eslint-disable-next-line unicorn/no-null
       .set({ recipe: null })
       .where(eq(dishVariants.id, body.id))
       .returning();
@@ -54,12 +53,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(dishVariant, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

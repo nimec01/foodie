@@ -22,13 +22,13 @@ const router = createRouter().openapi(
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         z.array(selectServeEventsSchema),
-        'List of serve events'
+        'List of serve events',
       ),
     },
   }),
   async (c) => {
-    const { dishVariantId, includeDishVariant, before, after } =
-      c.req.valid('query');
+    const { dishVariantId, includeDishVariant, before, after }
+      = c.req.valid('query');
 
     const result = await database.query.serveEvents.findMany({
       where: and(
@@ -36,7 +36,7 @@ const router = createRouter().openapi(
           ? eq(serveEvents.dishVariantId, dishVariantId)
           : undefined,
         before ? lt(serveEvents.servedAt, before) : undefined,
-        after ? gt(serveEvents.servedAt, after) : undefined
+        after ? gt(serveEvents.servedAt, after) : undefined,
       ),
       with: {
         dishVariant: includeDishVariant
@@ -50,7 +50,7 @@ const router = createRouter().openapi(
     });
 
     return c.json(result);
-  }
+  },
 );
 
 export default router;

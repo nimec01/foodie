@@ -22,21 +22,21 @@ const router = createRouter().openapi(
     request: {
       body: jsonContentRequired(
         bodySchema,
-        'The dish variant ID and recipe JSON string'
+        'The dish variant ID and recipe JSON string',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'The updated dish variant with recipe'
+        'The updated dish variant with recipe',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish Variant not found'
+        'Dish Variant not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
-        'The validation error(s)'
+        'The validation error(s)',
       ),
     },
   }),
@@ -54,12 +54,12 @@ const router = createRouter().openapi(
         {
           message: HttpStatusPhrases.NOT_FOUND,
         },
-        HttpStatusCodes.NOT_FOUND
+        HttpStatusCodes.NOT_FOUND,
       );
     }
 
     return c.json(dishVariant, HttpStatusCodes.OK);
-  }
+  },
 );
 
 export default router;

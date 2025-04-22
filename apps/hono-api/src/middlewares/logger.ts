@@ -9,7 +9,7 @@ export function logger() {
       {
         level: environment.LOG_LEVEL,
       },
-      environment.NODE_ENV === 'production' ? undefined : pretty()
+      environment.NODE_ENV === 'production' ? undefined : pretty(),
     ),
     http: {},
   });
