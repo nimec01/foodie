@@ -20,7 +20,6 @@ export default defineNuxtConfig({
   },
   sourcemap: { client: 'hidden' },
   modules: [
-    '@nuxt/eslint',
     '@nuxt/icon',
     'notivue/nuxt',
     '@sentry/nuxt/module',
