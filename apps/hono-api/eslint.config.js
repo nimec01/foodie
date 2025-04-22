@@ -1,4 +1,5 @@
 import antfu from '@antfu/eslint-config';
+import cspell from '@cspell/eslint-plugin';
 
 export default antfu({
   stylistic: {
@@ -11,4 +12,13 @@ export default antfu({
   rules: {
     'style/brace-style': ['error', '1tbs'],
   },
-});
+})
+// add cspell
+  .prepend({
+    plugins: {
+      '@cspell': cspell,
+    },
+    rules: {
+      '@cspell/spellchecker': 'error',
+    },
+  });
