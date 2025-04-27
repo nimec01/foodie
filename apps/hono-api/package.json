@@ -2,7 +2,7 @@
   "name": "@nimec/hono-api",
   "type": "module",
   "version": "0.0.5",
-  "packageManager": "pnpm@10.8.1",
+  "packageManager": "pnpm@10.9.0",
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
