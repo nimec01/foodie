@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.2",
-    "turbo": "^2.5.0"
+    "turbo": "^2.5.2"
   },
   "packageManager": "pnpm@10.9.0"
 }
