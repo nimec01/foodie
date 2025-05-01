@@ -8,7 +8,7 @@
   ],
   "packageRules": [
     {
-      "matchPackageNames": ["/^(@lexical/|lexical$)/"],
+      "matchPackageNames": ["/^(@lexical/|lexical$)/", "pnpm"],
       "enabled": false
     }
   ]
