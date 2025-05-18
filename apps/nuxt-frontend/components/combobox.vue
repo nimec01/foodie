@@ -7,7 +7,7 @@ import {
   ComboboxOptions,
 } from '@headlessui/vue';
 
-const { options, defaultValue } = defineProps<{
+const { options, defaultValue, selectedValue } = defineProps<{
   options: {
     value: string;
     label: string;
@@ -16,9 +16,15 @@ const { options, defaultValue } = defineProps<{
   name?: string;
   defaultValue?: string;
   emptyLabel?: string;
+  selectedValue?: string;
 }>();
 
-const selectedOptionValue = ref(defaultValue);
+const emit = defineEmits<{
+  (e: 'update:selectedValue', value: string | undefined): void;
+  (e: 'change', value: string | undefined): void;
+}>();
+
+const selectedOptionValue = ref(selectedValue ?? defaultValue);
 
 const selectedOptionLabel = computed(() => {
   const selectedOption = options.find(
@@ -34,6 +40,17 @@ const filteredOptions = computed(() =>
     option.label.toLowerCase().includes(query.value.toLowerCase()),
   ),
 );
+
+watch(selectedOptionValue, (newValue) => {
+  emit('update:selectedValue', newValue);
+  emit('change', newValue);
+});
+
+watch(() => selectedValue, (newValue) => {
+  if (newValue) {
+    selectedOptionValue.value = newValue;
+  }
+}, { immediate: true });
 </script>
 
 <template>
