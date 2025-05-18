@@ -1,5 +1,11 @@
 # @nimec/nuxt-app
 
+## 0.0.10
+
+### Patch Changes
+
+- f4457ee: dont use process from node:process
+
 ## 0.0.9
 
 ### Patch Changes
