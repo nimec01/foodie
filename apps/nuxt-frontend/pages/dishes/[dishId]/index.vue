@@ -204,6 +204,9 @@ const { open: openCreateDishDialog } = useModal({
             </h2>
             <p>{{ dish?.description }}</p>
             <div class="card-actions justify-end">
+              <NuxtLink class="btn btn-primary" :to="`/dishes/${dish?.id}/edit`">
+                Bearbeiten
+              </NuxtLink>
               <button class="btn btn-primary" @click="openCreateDishDialog">
                 Variante hinzufügen
               </button>
