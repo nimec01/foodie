@@ -6,7 +6,7 @@ import {
   ListboxOptions,
 } from '@headlessui/vue';
 
-const { options, defaultValue } = defineProps<{
+const { options, defaultValue, selectedValue } = defineProps<{
   options: {
     value: string;
     label: string;
@@ -14,9 +14,15 @@ const { options, defaultValue } = defineProps<{
   selectButtonLabel?: string;
   name?: string;
   defaultValue?: string;
+  selectedValue?: string;
 }>();
 
-const selectedOptionValue = ref(defaultValue ?? options[0].value);
+const emit = defineEmits<{
+  (e: 'update:selectedValue', value: string): void;
+  (e: 'change', value: string): void;
+}>();
+
+const selectedOptionValue = ref(selectedValue ?? defaultValue ?? options[0].value);
 
 const selectedOptionLabel = computed(() => {
   const selectedOption = options.find(
@@ -24,6 +30,17 @@ const selectedOptionLabel = computed(() => {
   );
   return selectedOption?.label;
 });
+
+watch(selectedOptionValue, (newValue) => {
+  emit('update:selectedValue', newValue);
+  emit('change', newValue);
+});
+
+watch(() => selectedValue, (newValue) => {
+  if (newValue) {
+    selectedOptionValue.value = newValue;
+  }
+}, { immediate: true });
 </script>
 
 <template>
