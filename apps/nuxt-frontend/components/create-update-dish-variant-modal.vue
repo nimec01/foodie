@@ -1,18 +1,48 @@
 <script setup lang="ts">
+import type { DishVariant } from '@nimec/hono-api';
 import { VueFinalModal } from 'vue-final-modal';
 
-const emit = defineEmits<{
-  (event: 'submitted', data: { name: string; description?: string }): void;
+const { variant } = defineProps<{
+  type: 'create' | 'update';
+  variant?: DishVariant;
 }>();
 
-function handleFormSubmission(event: Event) {
-  const formElement = event.target as HTMLFormElement;
-  const formData = new FormData(formElement);
+const emit = defineEmits<{
+  (event: 'submitted', data: FormData): void;
+}>();
 
-  const name = formData.get('name')!.toString();
-  const description = formData.get('description')?.toString();
-  emit('submitted', { name, description });
+interface FormData {
+  name: string;
+  description: string | undefined;
 }
+
+const initialFormData = ref<FormData>({
+  name: '',
+  description: undefined,
+});
+
+const formData = ref<FormData>({ ...initialFormData.value });
+
+function handleFormSubmission() {
+  emit('submitted', formData.value);
+}
+
+function handleFormReset() {
+  formData.value = { ...initialFormData.value };
+}
+
+watch(() => variant, (newVariant) => {
+  if (newVariant) {
+    initialFormData.value = {
+      name: newVariant.name,
+      description: newVariant.description as string | undefined,
+    };
+    formData.value = {
+      name: newVariant.name,
+      description: newVariant.description as string | undefined,
+    };
+  }
+}, { immediate: true });
 </script>
 
 <template>
@@ -40,6 +70,7 @@ function handleFormSubmission(event: Event) {
                 Name
               </legend>
               <input
+                v-model="formData.name"
                 type="text"
                 name="name"
                 class="input w-full validator"
@@ -54,6 +85,7 @@ function handleFormSubmission(event: Event) {
                 Beschreibung
               </legend>
               <textarea
+                v-model="formData.description"
                 name="description"
                 class="textarea w-full h-24"
               />
@@ -63,10 +95,11 @@ function handleFormSubmission(event: Event) {
             </fieldset>
             <div class="mt-2 flex gap-2">
               <button type="submit" class="btn btn-primary">
-                Erstellen
+                <!-- eslint-disable-next-line @cspell/spellchecker -->
+                {{ type === 'create' ? 'Erstellen' : 'Speichern' }}
               </button>
-              <button type="reset" class="btn btn-soft btn-secondary">
-                Felder leeren
+              <button type="button" class="btn btn-soft btn-secondary" @click="handleFormReset">
+                Felder zurücksetzen
               </button>
             </div>
           </form>

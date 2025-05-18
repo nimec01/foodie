@@ -3,7 +3,7 @@ import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import { useConfirm } from '#imports';
 
 import { useModal } from 'vue-final-modal';
-import CreateDishVariantModal from '~/components/create-dish-variant-modal.vue';
+import CreateUpdateDishVariantModal from '~/components/create-update-dish-variant-modal.vue';
 import { formatDate } from '~/lib/utility';
 
 const rpcClient = useRPC();
@@ -101,6 +101,33 @@ async function handleVariantCreation({
   }
 }
 
+async function handleVariantUpdate(variantId: string, {
+  name,
+  description,
+}: {
+  name: string;
+  description?: string;
+}) {
+  const response = await rpcClient['update-dish-variant'].$post({
+    json: {
+      id: variantId,
+      updateValues: {
+        name: name.trim(),
+        description,
+      },
+    },
+  });
+
+  if (response.ok) {
+    // eslint-disable-next-line @cspell/spellchecker
+    push.success('Gerichtsvariante erfolgreich geändert');
+    await refreshNuxtData(['dishDetails', 'dishes']);
+  } else {
+    // eslint-disable-next-line @cspell/spellchecker
+    push.error('Fehler beim Ändern der Gerichtsvariante');
+  }
+}
+
 async function handleVariantDeletion(dishVariant: DishVariant) {
   const accepted = await confirm({
     // eslint-disable-next-line @cspell/spellchecker
@@ -165,12 +192,36 @@ async function handleServeEventDeletion(serveEvent: {
   }
 }
 
-const { open: openCreateDishDialog } = useModal({
-  component: CreateDishVariantModal,
+const { open: openDishVariantMenu, patchOptions: patchDishVariantMenu } = useModal({
+  component: CreateUpdateDishVariantModal,
   attrs: {
+    type: 'create',
     onSubmitted: handleVariantCreation,
   },
 });
+
+function openCreateDishVariantDialog() {
+  patchDishVariantMenu({
+    attrs: {
+      type: 'create',
+      onSubmitted: handleVariantCreation,
+    },
+  });
+  openDishVariantMenu();
+}
+
+function openUpdateDishVariantDialog(variant: DishVariant) {
+  patchDishVariantMenu({
+    attrs: {
+      type: 'update',
+      variant,
+      onSubmitted: (data) => {
+        handleVariantUpdate(variant.id, data);
+      },
+    },
+  });
+  openDishVariantMenu();
+}
 </script>
 
 <template>
@@ -207,7 +258,7 @@ const { open: openCreateDishDialog } = useModal({
               <NuxtLink class="btn btn-primary" :to="`/dishes/${dish?.id}/edit`">
                 Bearbeiten
               </NuxtLink>
-              <button class="btn btn-primary" @click="openCreateDishDialog">
+              <button class="btn btn-primary" @click="openCreateDishVariantDialog">
                 Variante hinzufügen
               </button>
               <button
@@ -243,6 +294,12 @@ const { open: openCreateDishDialog } = useModal({
                   {{ variant.description }}
                 </p>
                 <div class="card-actions">
+                  <button
+                    class="btn btn-sm btn-secondary"
+                    @click="() => openUpdateDishVariantDialog(variant)"
+                  >
+                    Bearbeiten
+                  </button>
                   <NuxtLink
                     class="btn btn-sm btn-secondary"
                     :to="`/dishes/${dish?.id}/${variant.id}/recipe`"
