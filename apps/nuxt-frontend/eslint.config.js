@@ -13,6 +13,7 @@ const antfuConfig = antfu({
 
   rules: {
     'style/brace-style': ['error', '1tbs'],
+    'node/prefer-global/process': 'off',
   },
 })
 // add cspell

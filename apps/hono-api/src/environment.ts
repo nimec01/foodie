@@ -1,5 +1,4 @@
 import type { ZodError } from 'zod';
-import process from 'node:process';
 import { config } from 'dotenv';
 import { expand } from 'dotenv-expand';
 import { z } from 'zod';
