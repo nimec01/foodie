@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.9
+
+### Patch Changes
+
+- 3fdbd89: add option to update dish variant
+- 154ef92: fix lexical version mismatch
+- 3e4af5e: Add option to update dish
+
 ## 0.0.8
 
 ### Patch Changes
