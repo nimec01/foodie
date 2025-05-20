@@ -63,7 +63,8 @@ watch(() => variant, (newVariant) => {
           </button>
           <form @submit.prevent="handleFormSubmission">
             <h3 class="text-lg font-bold">
-              Gerichtsvariante erstellen
+              <!-- eslint-disable-next-line @cspell/spellchecker -->
+              Gerichtsvariante {{ type === 'create' ? 'erstellen' : 'bearbeiten' }}
             </h3>
             <fieldset class="fieldset">
               <legend class="fieldset-legend">
