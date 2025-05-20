@@ -1,0 +1,13 @@
+<script lang="ts" setup>
+defineProps<{
+  to: string;
+  classes?: string;
+}>();
+</script>
+
+<template>
+  <NuxtLink :to="to" class="flex items-center my-2 gap-1 font-semibold text-sm" :class="[classes]">
+    <Icon name="heroicons:arrow-left-20-solid" />
+    <slot />
+  </NuxtLink>
+</template>

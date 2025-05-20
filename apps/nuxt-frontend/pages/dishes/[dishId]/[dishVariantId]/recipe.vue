@@ -55,7 +55,10 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
 </script>
 
 <template>
-  <div class="h-full">
+  <div class="h-full flex flex-col ">
+    <PreviousPageLink :to="`/dishes/${params.dishId}`" classes="text-gray-500">
+      Zurück
+    </PreviousPageLink>
     <section v-show="status === 'pending'">
       <Delayed :delay="200">
         <p
@@ -68,7 +71,7 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
     </section>
     <main
       v-show="status === 'success'"
-      class="@container flex flex-col h-full gap-4"
+      class="@container grow flex flex-col gap-4"
     >
       <Head>
         <Title>

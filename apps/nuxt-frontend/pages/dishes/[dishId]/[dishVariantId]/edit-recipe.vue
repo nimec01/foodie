@@ -108,7 +108,10 @@ async function saveRecipe() {
 </script>
 
 <template>
-  <div class="h-full">
+  <div class="h-full flex flex-col">
+    <PreviousPageLink :to="`/dishes/${params.dishId}/${params.dishVariantId}/recipe`" classes="text-gray-500">
+      Zurück zum Rezept
+    </PreviousPageLink>
     <section v-show="status === 'pending'">
       <Delayed :delay="200">
         <p
@@ -121,7 +124,7 @@ async function saveRecipe() {
     </section>
     <main
       v-show="status === 'success'"
-      class="@container flex flex-col h-full gap-4"
+      class="@container flex flex-col grow gap-4"
     >
       <Head>
         <Title>

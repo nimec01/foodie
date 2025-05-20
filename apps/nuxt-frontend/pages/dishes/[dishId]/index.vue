@@ -234,6 +234,9 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
         Foodie
       </Title>
     </Head>
+    <PreviousPageLink to="/dishes">
+      Zurück zu den Gerichten
+    </PreviousPageLink>
     <main class="flex flex-col gap-8">
       <div v-show="status === 'pending'">
         <Delayed :delay="200">

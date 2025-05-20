@@ -28,13 +28,18 @@ async function handleSubmit({ name, type, description }: {
 </script>
 
 <template>
-  <main class="@container flex flex-col max-h-full">
-    <Head>
-      <Title>Foodie - Gericht erstellen</Title>
-    </Head>
-    <h1 class="text-3xl font-bold">
-      Gericht erstellen
-    </h1>
-    <FormsCreateUpdateDish type="create" @submit="handleSubmit" />
-  </main>
+  <div>
+    <PreviousPageLink to="/dishes" classes="text-gray-500">
+      Zu den Gerichten
+    </PreviousPageLink>
+    <main class="@container flex flex-col max-h-full">
+      <Head>
+        <Title>Foodie - Gericht erstellen</Title>
+      </Head>
+      <h1 class="text-3xl font-bold">
+        Gericht erstellen
+      </h1>
+      <FormsCreateUpdateDish type="create" @submit="handleSubmit" />
+    </main>
+  </div>
 </template>
