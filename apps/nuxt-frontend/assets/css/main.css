@@ -3,41 +3,5 @@
   themes: emerald --default;
 }
 
-/* Notivue */
-@media (max-width: 768px) {
-  :root {
-    --nv-root-x-align: center;
-  }
-}
-
-.alert[data-notification='success'] {
-  @apply bg-primary;
-
-  .btn {
-    @apply btn-primary;
-  }
-}
-
-.alert[data-notification='error'] {
-  @apply bg-error;
-
-  .btn {
-    @apply btn-error;
-  }
-}
-
-.alert[data-notification='warning'] {
-  @apply bg-warning;
-
-  .btn {
-    @apply btn-warning;
-  }
-}
-
-.alert[data-notification='info'] {
-  @apply bg-info;
-
-  .btn {
-    @apply btn-info;
-  }
-}
+@import "./theme.css";
+@import "./notivue-overrides.css";

@@ -22,6 +22,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/icon',
+    '@nuxt/fonts',
     'notivue/nuxt',
     '@sentry/nuxt/module',
   ],
@@ -62,5 +63,15 @@ export default defineNuxtConfig({
     config: {
       standalone: false,
     },
+  },
+  fonts: {
+    defaults: {
+      weights: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+      styles: ['normal', 'italic'],
+    },
+    assets: {
+      prefix: '/_fonts/',
+    },
+    provider: 'google',
   },
 });

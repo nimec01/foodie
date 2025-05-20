@@ -1,0 +1,7 @@
+@theme {
+  --font-display: "Inter", "Helvetica Neue", "Segoe UI", system-ui;
+}
+
+:root {
+  @apply font-display;
+}
