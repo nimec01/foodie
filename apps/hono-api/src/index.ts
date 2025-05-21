@@ -1,7 +1,7 @@
 import { serve } from '@hono/node-server';
 import { init as sentryInit } from '@sentry/node';
 import app from './app';
-import { migrateDatabase } from './database/migrate';
+import { backupDatabase, migrateDatabase } from './database/migrate';
 import environment from './environment';
 
 export type * from '#/database/schema';
@@ -10,6 +10,8 @@ export type * from '#/lib/types';
 export { type AppType } from './app';
 
 if (environment.NODE_ENV === 'production') {
+  // TODO: Only do backup if new version?
+  backupDatabase();
   migrateDatabase();
 
   sentryInit({
