@@ -32,6 +32,8 @@ FROM base AS runner
 
 WORKDIR /app
 
+RUN apk add sqlite
+
 COPY --from=installer /app/apps/hono-api/dist/ ./
 COPY --from=installer /app/apps/hono-api/drizzle/migrations drizzle/migrations
 
