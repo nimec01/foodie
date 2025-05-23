@@ -29,7 +29,6 @@ const currentMonth = ref(new Date());
 const calendarReference = useTemplateRef('fullCalendar');
 
 const { data: dishes } = useLazyAsyncData(
-  'dishes',
   async () => {
     const response = await rpcClient['list-dishes'].$get({
       query: {
@@ -50,7 +49,6 @@ const { data: dishes } = useLazyAsyncData(
 );
 
 const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
-  'serveEvents',
   async () => {
     const response = await rpcClient['list-serve-events'].$get({
       query: {

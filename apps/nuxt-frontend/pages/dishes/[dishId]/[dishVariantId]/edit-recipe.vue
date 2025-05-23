@@ -8,7 +8,6 @@ const rpcClient = useRPC();
 const { params } = useRoute();
 
 const { data: dish, status } = useLazyAsyncData(
-  'dishDetails',
   async () => {
     const response = await rpcClient['get-dish-details'].$get({
       query: {

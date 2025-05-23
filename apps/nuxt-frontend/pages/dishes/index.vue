@@ -7,7 +7,6 @@ const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);
 
 const { data: dishes, status } = useLazyAsyncData(
-  'dishes',
   async () => {
     const response = await rpcClient['list-dishes'].$get({
       query: {
