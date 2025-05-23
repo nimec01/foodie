@@ -297,24 +297,39 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
                   {{ variant.description }}
                 </p>
                 <div class="card-actions">
-                  <button
-                    class="btn btn-sm btn-secondary"
-                    @click="() => openUpdateDishVariantDialog(variant)"
-                  >
-                    Bearbeiten
-                  </button>
                   <NuxtLink
                     class="btn btn-sm btn-secondary"
                     :to="`/dishes/${dish?.id}/${variant.id}/recipe`"
                   >
                     Rezept ansehen
                   </NuxtLink>
-                  <button
-                    class="btn btn-sm btn-error"
-                    @click="() => handleVariantDeletion(variant)"
-                  >
-                    <Icon name="heroicons:trash-20-solid" />
-                  </button>
+
+                  <CollapsedMenu :id="variant.id">
+                    <template #menu-content="{ popoverId }">
+                      <li>
+                        <button
+                          class="btn btn-sm btn-secondary"
+                          :popovertarget="popoverId"
+                          popovertargetaction="hide"
+                          @click="() => openUpdateDishVariantDialog(variant)"
+                        >
+                          <Icon name="heroicons:pencil-square-20-solid" />
+                          Bearbeiten
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          class="btn btn-sm btn-error"
+                          :popovertarget="popoverId"
+                          popovertargetaction="hide"
+                          @click="() => handleVariantDeletion(variant)"
+                        >
+                          <Icon name="heroicons:trash-20-solid" />
+                          Delete
+                        </button>
+                      </li>
+                    </template>
+                  </CollapsedMenu>
                 </div>
               </div>
             </div>
