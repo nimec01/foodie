@@ -10,14 +10,14 @@ export * from '#/lib/consts';
 export type * from '#/lib/types';
 export { type AppType } from './app';
 
-if (environment.NODE_ENV === 'production') {
+async function prepareProduction() {
   makeDataFolderIfNotExists();
   const newerVersion = writeVersionFile();
   if (newerVersion) {
     // eslint-disable-next-line no-console
     console.log('Newer version detected. Running backup and migration...');
-    backupDatabase();
-    migrateDatabase();
+    await backupDatabase();
+    await migrateDatabase();
   }
 
   sentryInit({
@@ -25,13 +25,21 @@ if (environment.NODE_ENV === 'production') {
   });
 }
 
-serve(
-  {
-    fetch: app.fetch,
-    port: environment.PORT,
-  },
-  (info) => {
+async function run() {
+  if (environment.NODE_ENV === 'production') {
+    await prepareProduction();
+  }
+
+  serve(
+    {
+      fetch: app.fetch,
+      port: environment.PORT,
+    },
+    (info) => {
     // eslint-disable-next-line no-console
-    console.log(`Server is running on http://localhost:${info.port}`);
-  },
-);
+      console.log(`Server is running on http://localhost:${info.port}`);
+    },
+  );
+}
+
+run();
