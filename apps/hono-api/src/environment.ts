@@ -12,6 +12,7 @@ const EnvironmentSchema = z
     LOG_LEVEL: z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
       .default('info'),
+    DATA_DIRECTORY: z.string().default('./data'),
     DATABASE_URL: z.string().url(),
     ALLOWED_ORIGINS: z
       .string()
