@@ -34,7 +34,6 @@ export async function migrateDatabase() {
 
 export async function backupDatabase() {
   console.log('Backing up database...');
-  console.log('DB_FILE:', environment.DATABASE_URL);
   if (!environment.DATABASE_URL?.startsWith('file:')) {
     console.log('Database URL is not a file URL, skipping backup.');
     return;
