@@ -1,6 +1,6 @@
 import type { AppBindings } from './types';
 import environment from '#/environment';
-import { logger } from '#/middlewares/logger';
+import { loggingMiddleware } from '#/middlewares/logger';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { captureException } from '@sentry/node';
 import { cors } from 'hono/cors';
@@ -18,7 +18,7 @@ export function createRouter() {
 export default function createApp() {
   const app = createRouter();
 
-  app.use(requestId()).use(logger()).use(serveEmojiFavicon('🍟'));
+  app.use(requestId()).use(loggingMiddleware()).use(serveEmojiFavicon('🍟'));
 
   app.notFound(notFound);
 

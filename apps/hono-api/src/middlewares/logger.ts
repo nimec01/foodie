@@ -1,16 +1,9 @@
-import environment from '#/environment';
+import { logger } from '#/lib/logger';
 import { pinoLogger } from 'hono-pino';
-import { pino } from 'pino';
-import pretty from 'pino-pretty';
 
-export function logger() {
+export function loggingMiddleware() {
   return pinoLogger({
-    pino: pino(
-      {
-        level: environment.LOG_LEVEL,
-      },
-      environment.NODE_ENV === 'production' ? undefined : pretty(),
-    ),
+    pino: logger,
     http: {},
   });
 }

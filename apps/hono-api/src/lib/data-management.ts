@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import environment from '#/environment';
 import packageJSON from '../../package.json' with { type: 'json' };
+import { logger } from './logger';
 
 const metaDirectoryPath = join(environment.DATA_DIRECTORY, 'meta');
 
@@ -9,12 +10,11 @@ export function makeDataFolderIfNotExists() {
   const folderExists = existsSync(environment.DATA_DIRECTORY);
 
   if (!folderExists) {
-    // eslint-disable-next-line no-console
-    console.log('Data folder does not exist. Creating it...');
+    logger.debug('Data folder does not exist. Creating it...');
     try {
       mkdirSync(environment.DATA_DIRECTORY, { recursive: true });
     } catch (error) {
-      console.error('Error creating data folder:', error);
+      logger.error('Error creating data folder:', error);
     }
   }
 }
@@ -26,12 +26,13 @@ export function writeVersionFile(): boolean {
   const versionInFile = fileExists ? readFileSync(versionFilePath, 'utf-8') : undefined;
 
   if (!fileExists || versionInFile !== packageJSON.version) {
+    logger.debug('Version file does not exist or version has changed. Creating/updating it...');
     try {
       mkdirSync(metaDirectoryPath, { recursive: true });
       writeFileSync(versionFilePath, packageJSON.version);
       return true;
     } catch (error) {
-      console.error('Error writing version file:', error);
+      logger.error('Error writing version file:', error);
     }
   }
 
