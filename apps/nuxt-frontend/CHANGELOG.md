@@ -1,5 +1,21 @@
 # @nimec/nuxt-app
 
+## 0.0.11
+
+### Patch Changes
+
+- 60b5109: fix wrong heading for dish variante update modal
+- 43e617e: use inter font and split css files
+- 561d6de: add collapsed menu (button) component
+- ddadf07: collapse buttons into menu at dish details page
+- 129422f: add previous page nav buttons
+- Updated dependencies [41b0efa]
+- Updated dependencies [19c300f]
+- Updated dependencies [b5e7c15]
+- Updated dependencies [2101355]
+- Updated dependencies [8f142e6]
+  - @nimec/hono-api@0.0.6
+
 ## 0.0.10
 
 ### Patch Changes
