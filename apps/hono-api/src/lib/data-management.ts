@@ -14,7 +14,7 @@ export function makeDataFolderIfNotExists() {
     try {
       mkdirSync(environment.DATA_DIRECTORY, { recursive: true });
     } catch (error) {
-      logger.error('Error creating data folder:', error);
+      logger.error(`Error creating data folder: ${error}`);
     }
   }
 }
@@ -32,7 +32,7 @@ export function writeVersionFile(): boolean {
       writeFileSync(versionFilePath, packageJSON.version);
       return true;
     } catch (error) {
-      logger.error('Error writing version file:', error);
+      logger.error(`Error writing version file: ${error}`);
     }
   }
 

@@ -28,7 +28,7 @@ export async function migrateDatabase() {
     });
     logger.info('Database migrated successfully');
   } catch (error) {
-    logger.error('Error migrating database:', error);
+    logger.error(`Error migrating database: ${error}`);
   }
 }
 
@@ -50,8 +50,8 @@ export async function backupDatabase() {
   try {
     const backupFilePath = join(backupDir, backupFileName);
     await exec(`sqlite3 -cmd ".timeout 30000" "${environment.DATABASE_URL}?mode=ro" ".backup '${backupFilePath}'"`);
-    logger.info('Backup was successful. Backup file created at:', backupFilePath);
+    logger.info(`Backup was successful. Backup file created at: ${backupFilePath}`);
   } catch (error) {
-    logger.error('Error backing up database:', error);
+    logger.error(`Error backing up database: ${error}`);
   }
 }
