@@ -236,7 +236,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
     <PreviousPageLink to="/dishes">
       Zurück zu den Gerichten
     </PreviousPageLink>
-    <main class="flex flex-col gap-8">
+    <main class="@container flex flex-col gap-8">
       <div v-show="status === 'pending'">
         <Delayed :delay="200">
           <p
@@ -276,7 +276,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
           <h3 class="text-2xl font-bold">
             Varianten
           </h3>
-          <div class="mt-2 flex gap-2">
+          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2">
             <p
               v-if="(dish?.variants || []).length === 0"
               class="text-center italic"
@@ -286,13 +286,13 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
             <div
               v-for="variant in dish?.variants"
               :key="variant.id"
-              class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
+              class="card w-full bg-primary text-primary-content card-sm shadow-sm"
             >
               <div class="card-body">
                 <h2 class="card-title">
-                  {{ variant.name }}
+                  <span class="whitespace-nowrap text-ellipsis overflow-hidden">{{ variant.name }}</span>
                 </h2>
-                <p>
+                <p class="line-clamp-3">
                   {{ variant.description }}
                 </p>
                 <div class="card-actions">
@@ -338,7 +338,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
           <h3 class="text-2xl font-bold">
             Verlauf
           </h3>
-          <div class="mt-2 flex gap-2">
+          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2">
             <p
               v-if="(serveHistory || []).length === 0"
               class="text-center italic"
@@ -350,13 +350,13 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
                 (a, b) => b.date.getTime() - a.date.getTime(),
               )"
               :key="serveEvent.date.getTime()"
-              class="card min-w-32 w-fit bg-primary text-primary-content card-sm shadow-sm"
+              class="card w-full bg-primary text-primary-content card-sm shadow-sm"
             >
               <div class="card-body">
                 <h2 class="card-title">
-                  {{ formatDate(serveEvent.date, 'de-DE') }}
+                  <span class="whitespace-nowrap text-ellipsis overflow-hidden">{{ formatDate(serveEvent.date, 'de-DE') }}</span>
                 </h2>
-                <p>
+                <p class="line-clamp-3">
                   {{ serveEvent.variantName }}
                 </p>
                 <div class="card-actions">
