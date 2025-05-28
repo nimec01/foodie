@@ -1,5 +1,15 @@
 # @nimec/hono-api
 
+## 0.0.6
+
+### Patch Changes
+
+- 41b0efa: add sqlite to docker image
+- 19c300f: use pino logger instead of console.log
+- b5e7c15: add data and meta directory creation
+- 2101355: backup database before migration
+- 8f142e6: fix database backup not being awaited
+
 ## 0.0.5
 
 ### Patch Changes
