@@ -54,10 +54,10 @@ const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
       query: {
         includeDishVariant: true,
         after: dateObjectToDateString(
-          subDays(startOfWeek(startOfMonth(currentMonth.value)), 1),
+          subDays(startOfWeek(startOfMonth(currentMonth.value), { weekStartsOn: 1 }), 1),
         ),
         before: dateObjectToDateString(
-          addDays(endOfWeek(endOfMonth(currentMonth.value)), 1),
+          addDays(endOfWeek(endOfMonth(currentMonth.value), { weekStartsOn: 1 }), 1),
         ),
       },
     });
