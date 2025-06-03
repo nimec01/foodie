@@ -12,7 +12,7 @@ const { params } = useRoute();
 
 const confirm = useConfirm();
 
-const { data: dish, status } = useLazyAsyncData(
+const { data: dish, status, refresh: refreshDishDetails } = useLazyAsyncData(
   async () => {
     const response = await rpcClient['get-dish-details'].$get({
       query: {
@@ -67,7 +67,6 @@ async function handleDishDeletion() {
       await navigateTo('/dishes');
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Gericht erfolgreich gelöscht');
-      await refreshNuxtData();
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen des Gerichts');
@@ -93,7 +92,7 @@ async function handleVariantCreation({
   if (response.ok) {
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich erstellt');
-    await refreshNuxtData(['dishDetails', 'dishes']);
+    await refreshDishDetails();
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtsvariante');
@@ -120,7 +119,7 @@ async function handleVariantUpdate(variantId: string, {
   if (response.ok) {
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich geändert');
-    await refreshNuxtData(['dishDetails', 'dishes']);
+    await refreshDishDetails();
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Ändern der Gerichtsvariante');
@@ -149,7 +148,7 @@ async function handleVariantDeletion(dishVariant: DishVariant) {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Variante erfolgreich gelöscht');
-      await refreshNuxtData(['dishDetails', 'serveEvents']);
+      await refreshDishDetails();
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Variante');
@@ -183,7 +182,7 @@ async function handleServeEventDeletion(serveEvent: {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Gerichtshistorie erfolgreich gelöscht');
-      await refreshNuxtData(['dishDetails', 'serveEvents']);
+      await refreshDishDetails();
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Gerichtshistorie');

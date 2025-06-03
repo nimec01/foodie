@@ -48,7 +48,7 @@ const { data: dishes } = useLazyAsyncData(
   },
 );
 
-const { data: serveEvents, status: serveEventStatus } = useLazyAsyncData(
+const { data: serveEvents, status: serveEventStatus, refresh: refreshEvents } = useLazyAsyncData(
   async () => {
     const response = await rpcClient['list-serve-events'].$get({
       query: {
@@ -93,7 +93,7 @@ async function handleAddDishVariantCreation({
   if (response.ok) {
     // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtshistorie erfolgreich erstellt');
-    await refreshNuxtData(['serveEvents', 'dishDetails']);
+    await refreshEvents();
   } else {
     // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtshistorie');
@@ -191,7 +191,7 @@ const calendarOptions: CalendarOptions = {
       if (response.ok) {
         // eslint-disable-next-line @cspell/spellchecker
         push.success('Gerichtshistorie erfolgreich gelöscht');
-        await refreshNuxtData(['dishDetails', 'serveEvents']);
+        await refreshEvents();
         event.event.remove();
       } else {
         // eslint-disable-next-line @cspell/spellchecker

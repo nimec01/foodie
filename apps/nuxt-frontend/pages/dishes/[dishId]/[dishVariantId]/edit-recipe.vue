@@ -82,7 +82,6 @@ async function saveRecipe() {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Rezept wurde erfolgreich gespeichert.');
-      await refreshNuxtData(['dishDetails']);
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Rezept konnte nicht gespeichert werden.');
@@ -97,7 +96,6 @@ async function saveRecipe() {
     if (response.ok) {
       // eslint-disable-next-line @cspell/spellchecker
       push.success('Rezept wurde erfolgreich gelöscht.');
-      await refreshNuxtData(['dishDetails']);
     } else {
       // eslint-disable-next-line @cspell/spellchecker
       push.error('Rezept konnte nicht gelöscht werden.');
