@@ -248,7 +248,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
       </div>
       <template v-if="status === 'success'">
         <div
-          class="card lg:card-side bg-success text-success-content shadow-sm"
+          class="card lg:card-side bg-primary text-primary-content shadow-sm"
         >
           <div class="card-body">
             <h2 class="card-title text-2xl">
@@ -256,10 +256,12 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
             </h2>
             <p>{{ dish?.description }}</p>
             <div class="card-actions justify-end">
-              <NuxtLink class="btn btn-primary" :to="`/dishes/${dish?.id}/edit`">
+              <NuxtLink class="btn btn-neutral" :to="`/dishes/${dish?.id}/edit`">
+                <Icon name="heroicons:pencil-square-20-solid" />
                 Bearbeiten
               </NuxtLink>
-              <button class="btn btn-primary" @click="openCreateDishVariantDialog">
+              <button class="btn btn-neutral" @click="openCreateDishVariantDialog">
+                <Icon name="heroicons:plus-circle-20-solid" />
                 Variante hinzufügen
               </button>
               <button
@@ -275,7 +277,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
           <h3 class="text-2xl font-bold">
             Varianten
           </h3>
-          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2">
+          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2 overflow-y-auto max-h-80">
             <p
               v-if="(dish?.variants || []).length === 0"
               class="text-center italic"
@@ -285,7 +287,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
             <div
               v-for="variant in dish?.variants"
               :key="variant.id"
-              class="card w-full bg-primary text-primary-content card-sm shadow-sm"
+              class="card w-full bg-primary/80 text-primary-content card-sm shadow-sm"
             >
               <div class="card-body">
                 <h2 class="card-title">
@@ -299,6 +301,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
                     class="btn btn-sm btn-secondary"
                     :to="`/dishes/${dish?.id}/${variant.id}/recipe`"
                   >
+                    <Icon name="heroicons:eye-20-solid" />
                     Rezept ansehen
                   </NuxtLink>
 
@@ -337,7 +340,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
           <h3 class="text-2xl font-bold">
             Verlauf
           </h3>
-          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2">
+          <div class="flex gap-2 overflow-x-auto py-2">
             <p
               v-if="(serveHistory || []).length === 0"
               class="text-center italic"
@@ -347,26 +350,22 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
             <div
               v-for="serveEvent in serveHistory.sort(
                 (a, b) => b.date.getTime() - a.date.getTime(),
-              )"
-              :key="serveEvent.date.getTime()"
-              class="card w-full bg-primary text-primary-content card-sm shadow-sm"
+              )" :key="serveEvent.date.getTime()" class="p-4 bg-base-100 rounded-xl shadow-sm flex gap-2 min-w-64 w-64"
             >
-              <div class="card-body">
-                <h2 class="card-title">
-                  <span class="whitespace-nowrap text-ellipsis overflow-hidden">{{ formatDate(serveEvent.date, 'de-DE') }}</span>
-                </h2>
-                <p class="line-clamp-3">
+              <div class="w-9 h-9">
+                <Icon name="heroicons:calendar-days-20-solid" size="2.25rem" />
+              </div>
+              <div class="grow overflow-hidden">
+                <p class="text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis">
+                  {{ formatDate(serveEvent.date, 'de-DE') }}
+                </p>
+                <p class="text-xs whitespace-nowrap overflow-hidden text-ellipsis">
                   {{ serveEvent.variantName }}
                 </p>
-                <div class="card-actions">
-                  <button
-                    class="btn btn-sm btn-error"
-                    @click="() => handleServeEventDeletion(serveEvent)"
-                  >
-                    <Icon name="heroicons:trash-20-solid" />
-                  </button>
-                </div>
               </div>
+              <button class="btn btn-soft btn-square btn-error w-9 h-9" @click="() => handleServeEventDeletion(serveEvent)">
+                <Icon name="heroicons:trash-20-solid" />
+              </button>
             </div>
           </div>
         </section>

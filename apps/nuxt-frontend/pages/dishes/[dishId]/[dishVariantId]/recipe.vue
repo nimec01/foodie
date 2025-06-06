@@ -99,6 +99,7 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
             }/edit-recipe`
           "
         >
+          <Icon name="heroicons:pencil-square-20-solid" />
           Rezept bearbeiten
         </NuxtLink>
       </section>

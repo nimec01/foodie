@@ -53,7 +53,7 @@ function handleFormSubmission(event: Event) {
   >
     <!-- @vue-expect-error The close functions is not properly typed -->
     <template #default="{ close }">
-      <div class="card min-w-96 bg-base-100 card-md shadow-sm">
+      <div class="card min-w-96 bg-base-200 card-md shadow-sm">
         <div class="card-body relative">
           <button
             class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
@@ -97,7 +97,7 @@ function handleFormSubmission(event: Event) {
               <button type="submit" class="btn btn-primary">
                 Erstellen
               </button>
-              <label class="label">
+              <label class="label text-base-content">
                 <input
                   v-model="closeSwitch"
                   type="checkbox"

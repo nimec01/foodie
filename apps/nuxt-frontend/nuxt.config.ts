@@ -22,6 +22,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/icon',
+    '@nuxt/image',
     '@nuxt/fonts',
     'notivue/nuxt',
     '@sentry/nuxt/module',

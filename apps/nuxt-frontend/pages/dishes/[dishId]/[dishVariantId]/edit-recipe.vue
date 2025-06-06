@@ -143,7 +143,8 @@ async function saveRecipe() {
         </LexicalEditor>
       </section>
       <section>
-        <button class="btn btn-primary" @click="saveRecipe">
+        <button class="btn btn-secondary" @click="saveRecipe">
+          <Icon name="heroicons:document-text-20-solid" />
           Rezept speichern
         </button>
       </section>

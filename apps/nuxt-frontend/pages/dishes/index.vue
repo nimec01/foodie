@@ -47,22 +47,7 @@ function handleTypeFilterChange(event: Event) {
     </h1>
     <div class="mt-4 flex flex-col gap-2">
       <label class="input w-full">
-        <svg
-          class="h-[1em] opacity-50"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-        >
-          <g
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            stroke-width="2.5"
-            fill="none"
-            stroke="currentColor"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </g>
-        </svg>
+        <Icon name="heroicons:magnifying-glass-20-solid" />
         <input
           v-model="searchText"
           type="search"
@@ -73,13 +58,13 @@ function handleTypeFilterChange(event: Event) {
       <div class="flex @max-lg:flex-col gap-1">
         <form class="filter">
           <input
-            class="btn btn-sm btn-square"
+            class="btn btn-neutral btn-sm btn-square btn-soft"
             type="reset"
             value="×"
             @click="handleTypeFilterChange"
           >
           <input
-            class="btn btn-sm"
+            class="btn btn-neutral btn-sm"
             type="radio"
             name="dishType"
             value="breakfast"
@@ -87,7 +72,7 @@ function handleTypeFilterChange(event: Event) {
             @change="handleTypeFilterChange"
           >
           <input
-            class="btn btn-sm"
+            class="btn btn-neutral btn-sm"
             type="radio"
             name="dishType"
             value="lunch"
@@ -95,7 +80,7 @@ function handleTypeFilterChange(event: Event) {
             @change="handleTypeFilterChange"
           >
           <input
-            class="btn btn-sm"
+            class="btn btn-neutral btn-sm"
             type="radio"
             name="dishType"
             value="dinner"
@@ -104,7 +89,8 @@ function handleTypeFilterChange(event: Event) {
           >
         </form>
         <div class="grow" />
-        <NuxtLink class="btn btn-sm btn-secondary" to="/dishes/create">
+        <NuxtLink class="btn btn-sm btn-accent" to="/dishes/create">
+          <Icon name="heroicons:plus-circle-20-solid" />
           Gericht erstellen
         </NuxtLink>
       </div>

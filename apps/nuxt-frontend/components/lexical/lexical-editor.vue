@@ -53,7 +53,7 @@ function onStateChange(updatedEditorState: EditorState) {
       <LexicalSetState :editor-state="editorState" />
       <input type="hidden" :name="name" :value="currentState">
       <div
-        class="border rounded-field border-gray-200 h-full w-full flex flex-col"
+        class="border rounded-field border-gray-200 h-full w-full flex flex-col bg-base-100 text-base-content"
       >
         <LexicalEditorToolbar v-if="!readonly" />
         <div class="relative grow">

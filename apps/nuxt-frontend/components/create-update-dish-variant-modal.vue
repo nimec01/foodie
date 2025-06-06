@@ -53,7 +53,7 @@ watch(() => variant, (newVariant) => {
   >
     <!-- @vue-expect-error The close functions is not properly typed -->
     <template #default="{ close }">
-      <div class="card min-w-96 bg-base-100 card-md shadow-sm">
+      <div class="card min-w-96 bg-base-200 card-md shadow-sm">
         <div class="card-body relative">
           <button
             class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"

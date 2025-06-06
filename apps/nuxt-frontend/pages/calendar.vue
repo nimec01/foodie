@@ -169,6 +169,9 @@ const calendarOptions: CalendarOptions = {
     },
   })),
   eventClassNames: 'cursor-pointer',
+  eventBackgroundColor: 'var(--color-secondary)',
+  eventBorderColor: 'var(--color-secondary)',
+  eventTextColor: 'var(--color-secondary-content)',
   eventClick: async (event) => {
     const accepted = await confirm({
       // eslint-disable-next-line @cspell/spellchecker
@@ -253,9 +256,10 @@ onMounted(() => {
         </button>
       </div>
       <button
-        class="btn btn-sm btn-primary w-full @min-md:w-fit @min-md:ml-auto"
+        class="btn btn-sm btn-accent w-full @min-md:w-fit @min-md:ml-auto"
         @click="openAddServeEventModal"
       >
+        <Icon name="heroicons:calendar-20-solid" />
         Gericht servieren
       </button>
     </div>
@@ -271,7 +275,7 @@ onMounted(() => {
       </Delayed>
       <FullCalendar
         ref="fullCalendar"
-        class="@min-md:max-h-164 h-full"
+        class="@min-md:max-h-164 h-full bg-base-100"
         :options="calendarOptions"
       />
     </div>

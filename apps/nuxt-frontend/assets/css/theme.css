@@ -1,3 +1,96 @@
+
+
+@plugin "daisyui/theme" {
+  name: "foodie";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  
+  --color-base-100: oklch(100% 0.008 139.44);
+  --color-base-200: oklch(97% 0.008 139.44);
+  --color-base-300: oklch(94% 0.008 139.44);
+  --color-base-content: oklch(19.98% 0.018 137.94);
+
+  --color-primary: oklch(74.09% 0.183 138.39);
+  --color-primary-content: oklch(19.98% 0.018 137.94);
+
+  --color-secondary: oklch(50% 0.211 269.28);
+  --color-secondary-content: oklch(100% 0 0);
+
+  --color-accent: oklch(59.49% 0.244 303.37);
+  --color-accent-content: oklch(100% 0 0);
+
+  --color-neutral: oklch(27% 0.072 287.43);
+  --color-neutral-content: oklch(100% 0 0);
+
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(19.98% 0.018 137.94);
+
+  --color-success: #44CF6C;
+  --color-success-content: oklch(19.98% 0.018 137.94);
+
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(19.98% 0.018 137.94);
+  
+  --color-error: oklch(58% 0.204 26.44);
+  --color-error-content: oklch(19.98% 0.018 137.94);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "foodie-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  
+  --color-base-100: oklch(20% 0.000 89.88);
+  --color-base-200: oklch(25% 0.000 89.88);
+  --color-base-300: oklch(30% 0.000 89.88);
+  --color-base-content: oklch(100% 0 0);
+
+  --color-primary: oklch(74.09% 0.183 138.39);
+  --color-primary-content: oklch(19.98% 0.018 137.94);
+
+  --color-secondary: oklch(50% 0.211 269.28);
+  --color-secondary-content: oklch(100% 0 0);
+
+  --color-accent: oklch(59.49% 0.244 303.37);
+  --color-accent-content: oklch(100% 0 0);
+
+  --color-neutral: oklch(27% 0.072 287.43);
+  --color-neutral-content: oklch(100% 0 0);
+
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(19.98% 0.018 137.94);
+
+  --color-success: #44CF6C;
+  --color-success-content: oklch(19.98% 0.018 137.94);
+
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(19.98% 0.018 137.94);
+  
+  --color-error: oklch(58% 0.204 26.44);
+  --color-error-content: oklch(19.98% 0.018 137.94);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+
 @theme {
   --font-display: "Inter", "Helvetica Neue", "Segoe UI", system-ui;
 }
