@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.7
+
+### Patch Changes
+
+- d6b4d89: fix logging messages
+
 ## 0.0.6
 
 ### Patch Changes

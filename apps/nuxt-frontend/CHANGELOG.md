@@ -1,5 +1,16 @@
 # @nimec/nuxt-app
 
+## 0.0.12
+
+### Patch Changes
+
+- c8c4526: fix data revalidation after key removal
+- e64d4d1: fix weeks not starting on monday
+- 46cbb1c: trim overlong titles and descriptions
+- 18b8915: visual overhaul
+- Updated dependencies [d6b4d89]
+  - @nimec/hono-api@0.0.7
+
 ## 0.0.11
 
 ### Patch Changes
