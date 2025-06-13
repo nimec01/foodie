@@ -33,6 +33,7 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     'notivue/nuxt',
     '@sentry/nuxt/module',
+    '@vueuse/nuxt',
   ],
   notivue: {
     position: 'bottom-right',

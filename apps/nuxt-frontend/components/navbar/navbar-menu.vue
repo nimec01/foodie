@@ -24,12 +24,7 @@ const open = ref(false);
         </ul>
       </div>
       <div class="navbar-end">
-        <label class="swap swap-rotate px-2">
-          <input type="checkbox" class="theme-controller" value="foodie-dark">
-
-          <Icon name="heroicons:sun-20-solid" size="1.5rem" class="swap-off" />
-          <Icon name="heroicons:moon-20-solid" size="1.5rem" class="swap-on" />
-        </label>
+        <UtilThemeSwitch />
       </div>
     </div>
     <div v-if="open" class="absolute w-full bg-primary z-500">
