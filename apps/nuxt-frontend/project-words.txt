@@ -6,3 +6,4 @@ nimec
 notivue
 nuxt
 tabler
+vueuse
