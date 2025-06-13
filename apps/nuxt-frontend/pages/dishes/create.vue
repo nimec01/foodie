@@ -28,7 +28,7 @@ async function handleSubmit({ name, type, description }: {
 
 <template>
   <div>
-    <PreviousPageLink to="/dishes" classes="text-gray-500">
+    <PreviousPageLink to="/dishes">
       Zu den Gerichten
     </PreviousPageLink>
     <main class="@container flex flex-col max-h-full">

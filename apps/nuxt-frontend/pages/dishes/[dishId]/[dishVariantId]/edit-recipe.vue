@@ -106,7 +106,7 @@ async function saveRecipe() {
 
 <template>
   <div class="h-full flex flex-col">
-    <PreviousPageLink :to="`/dishes/${params.dishId}/${params.dishVariantId}/recipe`" classes="text-gray-500">
+    <PreviousPageLink :to="`/dishes/${params.dishId}/${params.dishVariantId}/recipe`">
       Zurück zum Rezept
     </PreviousPageLink>
     <section v-show="status === 'pending'">
