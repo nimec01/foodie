@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 
+import packageJSON from './package.json' with { type: 'json' };
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
@@ -16,6 +18,11 @@ export default defineNuxtConfig({
     public: {
       apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:9999/',
       sentryDsn: process.env.SENTRY_DSN || '',
+    },
+  },
+  appConfig: {
+    nuxt: {
+      version: packageJSON.version ?? '0.0.0',
     },
   },
   sourcemap: { client: 'hidden' },

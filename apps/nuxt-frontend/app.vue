@@ -8,6 +8,7 @@ import { ModalsContainer } from 'vue-final-modal';
     <div class="p-6 grow container mx-auto overflow-auto">
       <NuxtPage />
     </div>
+    <Footer />
   </div>
 
   <Notivue v-slot="notivueItem">
