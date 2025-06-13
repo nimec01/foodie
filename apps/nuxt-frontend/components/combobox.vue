@@ -79,8 +79,9 @@ watch(() => selectedValue, (newValue) => {
           v-for="option in filteredOptions"
           :key="option.value"
           :value="option.value"
+          class="line-clamp-1"
         >
-          <span>{{ option.label }}</span>
+          <span class="whitespace-nowrap text-ellipsis overflow-hidden line-clamp-1">{{ option.label }}</span>
         </ComboboxOption>
       </ComboboxOptions>
     </div>
