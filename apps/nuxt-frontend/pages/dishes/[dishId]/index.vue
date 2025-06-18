@@ -298,11 +298,20 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
                 </p>
                 <div class="card-actions">
                   <NuxtLink
+                    v-if="!!variant.recipe"
                     class="btn btn-sm btn-secondary"
                     :to="`/dishes/${dish?.id}/${variant.id}/recipe`"
                   >
                     <Icon name="heroicons:eye-20-solid" />
                     Rezept ansehen
+                  </NuxtLink>
+                  <NuxtLink
+                    v-else
+                    class="btn btn-sm btn-secondary"
+                    :to="`/dishes/${dish?.id}/${variant.id}/edit-recipe`"
+                  >
+                    <Icon name="heroicons:pencil-square-20-solid" />
+                    Rezept erstellen
                   </NuxtLink>
 
                   <CollapsedMenu :id="variant.id">
