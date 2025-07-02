@@ -1,2 +1,3 @@
+dotenvx
 libsql
 nimec

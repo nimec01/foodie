@@ -1,9 +1,8 @@
 import type { ZodError } from 'zod';
-import { config } from 'dotenv';
-import { expand } from 'dotenv-expand';
+import { config } from '@dotenvx/dotenvx';
 import { z } from 'zod';
 
-expand(config());
+config();
 
 const EnvironmentSchema = z
   .object({
