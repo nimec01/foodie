@@ -25,7 +25,7 @@ importers:
         version: 1.17.0(hono@4.8.5)
       '@hono/zod-openapi':
         specifier: ^0.19.7
-        version: 0.19.8(hono@4.8.5)(zod@3.25.67)
+        version: 0.19.8(hono@4.8.5)(zod@4.0.5)
       '@libsql/client':
         specifier: ^0.15.10
         version: 0.15.10
@@ -43,7 +43,7 @@ importers:
         version: 0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1)
       drizzle-zod:
         specifier: ^0.7.1
-        version: 0.7.1(drizzle-orm@0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1))(zod@3.25.67)
+        version: 0.7.1(drizzle-orm@0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1))(zod@4.0.5)
       hono:
         specifier: ^4.8.5
         version: 4.8.5
@@ -58,10 +58,10 @@ importers:
         version: 13.0.0
       stoker:
         specifier: ^1.4.3
-        version: 1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@3.25.67))(@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@3.25.67))(hono@4.8.5)(openapi3-ts@4.4.0)
+        version: 1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.5))(@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@4.0.5))(hono@4.8.5)(openapi3-ts@4.4.0)
       zod:
-        specifier: ^3.24.4
-        version: 3.25.67
+        specifier: ^4.0.0
+        version: 4.0.5
     devDependencies:
       '@antfu/eslint-config':
         specifier: ^4.17.0
@@ -7221,6 +7221,9 @@ packages:
   zod@3.25.67:
     resolution: {integrity: sha512-idA2YXwpCdqUSKRCACDE6ItZD9TZzy3OZMtpfLoh6oPR47lipysRrJfjzMqFxQ3uJuUPyUeWe1r9vLH33xO/Qw==}
 
+  zod@4.0.5:
+    resolution: {integrity: sha512-/5UuuRPStvHXu7RS+gmvRf4NXrNxpSllGwDnCBcJZtQsKrviYXm54yDGV2KYNLT5kq0lHGcl7lqWJLgSaG+tgA==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -7294,10 +7297,10 @@ snapshots:
       '@types/json-schema': 7.0.15
       js-yaml: 4.1.0
 
-  '@asteasolutions/zod-to-openapi@7.3.2(zod@3.25.67)':
+  '@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.5)':
     dependencies:
       openapi3-ts: 4.4.0
-      zod: 3.25.67
+      zod: 4.0.5
 
   '@babel/code-frame@7.27.1':
     dependencies:
@@ -8306,17 +8309,17 @@ snapshots:
     dependencies:
       hono: 4.8.5
 
-  '@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@3.25.67)':
+  '@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@4.0.5)':
     dependencies:
-      '@asteasolutions/zod-to-openapi': 7.3.2(zod@3.25.67)
-      '@hono/zod-validator': 0.7.0(hono@4.8.5)(zod@3.25.67)
+      '@asteasolutions/zod-to-openapi': 7.3.2(zod@4.0.5)
+      '@hono/zod-validator': 0.7.0(hono@4.8.5)(zod@4.0.5)
       hono: 4.8.5
-      zod: 3.25.67
+      zod: 4.0.5
 
-  '@hono/zod-validator@0.7.0(hono@4.8.5)(zod@3.25.67)':
+  '@hono/zod-validator@0.7.0(hono@4.8.5)(zod@4.0.5)':
     dependencies:
       hono: 4.8.5
-      zod: 3.25.67
+      zod: 4.0.5
 
   '@humanfs/core@0.19.1': {}
 
@@ -11321,10 +11324,10 @@ snapshots:
       '@types/pg': 8.6.1
       gel: 2.0.1
 
-  drizzle-zod@0.7.1(drizzle-orm@0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1))(zod@3.25.67):
+  drizzle-zod@0.7.1(drizzle-orm@0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1))(zod@4.0.5):
     dependencies:
       drizzle-orm: 0.44.3(@libsql/client@0.15.10)(@opentelemetry/api@1.9.0)(@types/pg@8.6.1)(gel@2.0.1)
-      zod: 3.25.67
+      zod: 4.0.5
 
   dunder-proto@1.0.1:
     dependencies:
@@ -14465,12 +14468,12 @@ snapshots:
 
   std-env@3.9.0: {}
 
-  stoker@1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@3.25.67))(@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@3.25.67))(hono@4.8.5)(openapi3-ts@4.4.0):
+  stoker@1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.5))(@hono/zod-openapi@0.19.8(hono@4.8.5)(zod@4.0.5))(hono@4.8.5)(openapi3-ts@4.4.0):
     dependencies:
       hono: 4.8.5
     optionalDependencies:
-      '@asteasolutions/zod-to-openapi': 7.3.2(zod@3.25.67)
-      '@hono/zod-openapi': 0.19.8(hono@4.8.5)(zod@3.25.67)
+      '@asteasolutions/zod-to-openapi': 7.3.2(zod@4.0.5)
+      '@hono/zod-openapi': 0.19.8(hono@4.8.5)(zod@4.0.5)
       openapi3-ts: 4.4.0
 
   streamx@2.22.1:
@@ -15258,5 +15261,7 @@ snapshots:
   zod@3.24.1: {}
 
   zod@3.25.67: {}
+
+  zod@4.0.5: {}
 
   zwitch@2.0.4: {}
