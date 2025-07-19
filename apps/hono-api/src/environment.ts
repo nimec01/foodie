@@ -2,7 +2,9 @@ import type { ZodError } from 'zod';
 import { config } from '@dotenvx/dotenvx';
 import { z } from 'zod';
 
-config();
+config({
+  quiet: true,
+});
 
 const EnvironmentSchema = z
   .object({
@@ -12,7 +14,10 @@ const EnvironmentSchema = z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
       .default('info'),
     DATA_DIRECTORY: z.string().default('./data'),
-    DATABASE_URL: z.string().url(),
+    DATABASE_URL: z.union([
+      z.string().refine(value => value.startsWith('file:')),
+      z.url(),
+    ]),
     ALLOWED_ORIGINS: z
       .string()
       .optional()
@@ -24,31 +29,29 @@ const EnvironmentSchema = z
         }
 
         const { success, data } = z
-          .array(z.string().url())
+          .array(z.url())
           .optional()
           .safeParse(values);
 
         if (success) {
           return data;
         }
-        context.addIssue({
-          code: 'invalid_string',
+        context.issues.push({
+          code: 'custom',
           message: 'Origin must be a valid URL',
-          validation: 'url',
+          input: value,
         });
 
         return [];
       }),
-    SENTRY_DSN: z.string().url().optional(),
+    SENTRY_DSN: z.url().optional(),
   })
-  .superRefine((input, context) => {
-    if (input.NODE_ENV === 'production' && !input.SENTRY_DSN) {
-      context.addIssue({
-        code: z.ZodIssueCode.invalid_type,
-        expected: 'string',
-        received: 'undefined',
-        path: ['SENTRY_DSN'],
+  .check((context) => {
+    if (context.value.NODE_ENV === 'production' && !context.value.SENTRY_DSN) {
+      context.issues.push({
+        code: 'custom',
         message: 'SENTRY_DSN must be defined in production',
+        input: context.value,
       });
     }
   });
@@ -63,7 +66,7 @@ try {
 } catch (error: unknown) {
   console.error('❌ Invalid environment configuration: ');
   const zodError = error as ZodError;
-  console.error(zodError.flatten().fieldErrors);
+  console.error(z.prettifyError(zodError));
   process.exit(1);
 }
 
