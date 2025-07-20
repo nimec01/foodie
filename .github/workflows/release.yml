@@ -102,20 +102,14 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: lts/*
+          fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4
-
-      - name: Build API
-        run: |
-          cd apps/hono-api
-          pnpm install
-          pnpm build
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: hono-api-build-${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
+          path: ./apps/hono-api/dist
 
       - name: Create Sentry release
         uses: getsentry/action-release@526942b68292201ac6bbb99b9a0747d4abee354c # v3
@@ -137,22 +131,14 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: lts/*
+          fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4
-
-      - name: Build Frontend
-        run: |
-          cd apps/nuxt-frontend
-          pnpm install
-          pnpm build
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: nuxt-app-build-${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
+          path: ./apps/nuxt-frontend/.output
 
       - name: Create Sentry release
         uses: getsentry/action-release@526942b68292201ac6bbb99b9a0747d4abee354c # v3
@@ -162,4 +148,5 @@ jobs:
           SENTRY_PROJECT: foodie-frontend
         with:
           environment: production
+          sourcemaps: "./apps/nuxt-frontend/.output"
           release: ${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
