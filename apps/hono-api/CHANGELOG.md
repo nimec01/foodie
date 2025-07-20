@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.11
+
+### Patch Changes
+
+- 6b3a7c4: bump version
+
 ## 0.0.10
 
 ### Patch Changes
