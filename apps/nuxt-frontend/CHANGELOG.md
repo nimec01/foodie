@@ -1,5 +1,19 @@
 # @nimec/nuxt-app
 
+## 0.0.13
+
+### Patch Changes
+
+- ec2d16f: use content text colors for push notifications
+- 9267f29: save selected theme
+- 86f7eea: dont make text overflow in combo and select box
+- bcc4301: indicate whether recipe actually exists
+- a3b6ee8: consolidate navigation link text color
+- 517dbec: upgrade dependencies
+- cb3889d: add footer
+- Updated dependencies [517dbec]
+  - @nimec/hono-api@0.0.8
+
 ## 0.0.12
 
 ### Patch Changes
