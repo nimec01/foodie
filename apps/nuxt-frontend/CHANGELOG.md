@@ -1,5 +1,12 @@
 # @nimec/nuxt-app
 
+## 0.0.14
+
+### Patch Changes
+
+- Updated dependencies [eba8eb1]
+  - @nimec/hono-api@0.0.9
+
 ## 0.0.13
 
 ### Patch Changes
