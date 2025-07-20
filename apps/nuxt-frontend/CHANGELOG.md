@@ -1,5 +1,11 @@
 # @nimec/nuxt-app
 
+## 0.0.18
+
+### Patch Changes
+
+- 419f465: update sentry config
+
 ## 0.0.17
 
 ### Patch Changes
