@@ -2,9 +2,10 @@ import { init as sentryInit } from '@sentry/nuxt';
 
 if (process.env.NODE_ENV === 'production') {
   console.log('Instrumenting Sentry for server-side Nuxt...');
+  const runtimeConfig = useRuntimeConfig();
   sentryInit({
-    enabled: !!process.env.SENTRY_DSN,
-    dsn: process.env.SENTRY_DSN,
+    enabled: !!runtimeConfig.public.sentryDsn,
+    dsn: runtimeConfig.public.sentryDsn,
 
     tracesSampleRate: 1,
     debug: true,
