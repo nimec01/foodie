@@ -1,5 +1,11 @@
 # @nimec/nuxt-app
 
+## 0.0.17
+
+### Patch Changes
+
+- d6fe31d: add more sentry logging
+
 ## 0.0.16
 
 ### Patch Changes
