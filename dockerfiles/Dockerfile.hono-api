@@ -43,6 +43,6 @@ ENV LOG_LEVEL=info
 
 EXPOSE $PORT
 
-RUN npm install @hono/node-server
+RUN npm install --legacy-peer-deps @hono/node-server
 
 CMD ["node", "/app/src/index.js"]
