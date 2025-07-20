@@ -110,6 +110,8 @@ jobs:
         with:
           name: hono-api-build-${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
           path: ./apps/hono-api/dist
+          github-token: ${{ secrets.GH_PAT }}
+          run-id: ${{ github.event.workflow_run.id }}
 
       - name: Create Sentry release
         uses: getsentry/action-release@526942b68292201ac6bbb99b9a0747d4abee354c # v3
@@ -139,6 +141,8 @@ jobs:
         with:
           name: nuxt-app-build-${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
           path: ./apps/nuxt-frontend/.output
+          github-token: ${{ secrets.GH_PAT }}
+          run-id: ${{ github.event.workflow_run.id }}
 
       - name: Create Sentry release
         uses: getsentry/action-release@526942b68292201ac6bbb99b9a0747d4abee354c # v3
