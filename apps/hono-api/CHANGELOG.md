@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.10
+
+### Patch Changes
+
+- 8d5567c: add debug for sentry testing
+
 ## 0.0.9
 
 ### Patch Changes

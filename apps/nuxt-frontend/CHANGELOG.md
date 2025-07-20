@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.15
+
+### Patch Changes
+
+- ca3f369: add sentry debug page
+- Updated dependencies [8d5567c]
+  - @nimec/hono-api@0.0.10
+
 ## 0.0.14
 
 ### Patch Changes
