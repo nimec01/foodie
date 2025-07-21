@@ -24,6 +24,8 @@ async function prepareProduction() {
 
   sentryInit({
     dsn: environment.SENTRY_DSN,
+    environment: 'production',
+    release: packageJSON.version,
   });
 }
 
