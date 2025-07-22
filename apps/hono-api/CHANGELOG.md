@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.12
+
+### Patch Changes
+
+- ae83138: add more metadata to sentry logging
+
 ## 0.0.11
 
 ### Patch Changes
