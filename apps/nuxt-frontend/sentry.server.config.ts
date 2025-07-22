@@ -11,6 +11,5 @@ if (process.env.NODE_ENV === 'production') {
     release: appConfig.nuxt.version,
 
     tracesSampleRate: 1,
-    debug: true,
   });
 }
