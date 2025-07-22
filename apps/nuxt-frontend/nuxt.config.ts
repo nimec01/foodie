@@ -65,6 +65,9 @@ export default defineNuxtConfig({
           org: 'nimec',
           project: 'foodie-frontend',
           authToken: process.env.SENTRY_AUTH_TOKEN,
+          release: {
+            name: packageJSON.version,
+          },
         },
       }
     : undefined,
