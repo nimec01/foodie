@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.20
+
+### Patch Changes
+
+- 6aa9447: revert sourcemap upload changes
+- Updated dependencies [6aa9447]
+  - @nimec/hono-api@0.0.13
+
 ## 0.0.19
 
 ### Patch Changes
