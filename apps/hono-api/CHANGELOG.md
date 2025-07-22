@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.13
+
+### Patch Changes
+
+- 6aa9447: revert sourcemap upload changes
+
 ## 0.0.12
 
 ### Patch Changes
