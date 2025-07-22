@@ -59,6 +59,15 @@ export default defineNuxtConfig({
       ],
     },
   },
+  sentry: process.env.SENTRY_AUTH_TOKEN
+    ? {
+        sourceMapsUploadOptions: {
+          org: 'nimec',
+          project: 'foodie-frontend',
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+        },
+      }
+    : undefined,
   eslint: {
     config: {
       standalone: false,
