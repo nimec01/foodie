@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.19
+
+### Patch Changes
+
+- b485b5c: add metadata to sentry logging
+- Updated dependencies [ae83138]
+  - @nimec/hono-api@0.0.12
+
 ## 0.0.18
 
 ### Patch Changes
