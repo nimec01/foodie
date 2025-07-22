@@ -20,6 +20,6 @@ services:
     restart: unless-stopped
     environment:
       NUXT_PUBLIC_API_URL: "http://localhost:9999"
-      NUXT_PUBLIC_SENTRY_DSN: "https://3bb51f71c69638f872170df2e71fd37a@o4507284384251904.ingest.de.sentry.io/4509072402546768"
+      NUXT_PUBLIC_SENTRY_DSN: "https://ab93d83563cb4eb4485d21a215dbbd29@o4507284384251904.ingest.de.sentry.io/4509072492527696"
     ports:
       - 8080:8080
