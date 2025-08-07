@@ -57,8 +57,8 @@ importers:
         specifier: ^13.1.1
         version: 13.1.1
       stoker:
-        specifier: ^1.4.3
-        version: 1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.14))(@hono/zod-openapi@1.0.2(hono@4.8.10)(zod@4.0.14))(hono@4.8.10)(openapi3-ts@4.5.0)
+        specifier: ^2.0.0
+        version: 2.0.1(@asteasolutions/zod-to-openapi@8.0.0(zod@4.0.14))(@hono/zod-openapi@1.0.2(hono@4.8.10)(zod@4.0.14))(hono@4.8.10)(openapi3-ts@4.5.0)
       zod:
         specifier: ^4.0.14
         version: 4.0.14
@@ -258,11 +258,6 @@ packages:
   '@apidevtools/json-schema-ref-parser@14.1.1':
     resolution: {integrity: sha512-uGF1YGOzzD50L7HLNWclXmsEhQflw8/zZHIz0/AzkJrKL5r9PceUipZxR/cp/8veTk4TVfdDJLyIwXLjaP5ePg==}
     engines: {node: '>= 20'}
-
-  '@asteasolutions/zod-to-openapi@7.3.2':
-    resolution: {integrity: sha512-Wvl+jHwSgYrRc3tQLMG7Qxq6wn0WjDk8E9ZA0lAyW73FqK18XPHVIKpk0lA6L0S+zmzzNKTndeV2v/Or0LyfHQ==}
-    peerDependencies:
-      zod: ^3.20.2
 
   '@asteasolutions/zod-to-openapi@8.0.0':
     resolution: {integrity: sha512-C56hBPiraeSWUNLz8mB5Z0/0LdfaFD5d6WB/+hdUg0MiC7egTgvWRGh3M3jZ3CRl03l/NJWnmv5D3OUAz+JGeg==}
@@ -6633,13 +6628,13 @@ packages:
   std-env@3.9.0:
     resolution: {integrity: sha512-UGvjygr6F6tpH7o2qyqR6QYpwraIjKSdtzyBdyytFOHmPZY917kwdwLG0RbOjWOnKmnm3PeHjaoLLMie7kPLQw==}
 
-  stoker@1.4.3:
-    resolution: {integrity: sha512-kijg+1PKUY6laFbNcY7hw5OPgg3QhWD+2wAZsk35IqiZfVwU3S/E3DYbemecRT7vdWbWrZ2mzewQrqD4zoJSeQ==}
+  stoker@2.0.1:
+    resolution: {integrity: sha512-liSQNnJmn8fWSEan7sVaFe6iSHuN3X02fDGLS6snwW+FUuKi5HmKUHm3P+Kzr5xiDPqRpmSTtmGEBbSL9H2zkQ==}
     peerDependencies:
-      '@asteasolutions/zod-to-openapi': ^7.0.0
-      '@hono/zod-openapi': '>=0.16.0'
+      '@asteasolutions/zod-to-openapi': ^8.0.0
+      '@hono/zod-openapi': '>=1.0.0'
       hono: ^4.0.0
-      openapi3-ts: ^4.4.0
+      openapi3-ts: ^4.5.0
     peerDependenciesMeta:
       '@asteasolutions/zod-to-openapi':
         optional: true
@@ -7489,12 +7484,6 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       js-yaml: 4.1.0
-
-  '@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.14)':
-    dependencies:
-      openapi3-ts: 4.5.0
-      zod: 4.0.14
-    optional: true
 
   '@asteasolutions/zod-to-openapi@8.0.0(zod@4.0.14)':
     dependencies:
@@ -14800,11 +14789,11 @@ snapshots:
 
   std-env@3.9.0: {}
 
-  stoker@1.4.3(@asteasolutions/zod-to-openapi@7.3.2(zod@4.0.14))(@hono/zod-openapi@1.0.2(hono@4.8.10)(zod@4.0.14))(hono@4.8.10)(openapi3-ts@4.5.0):
+  stoker@2.0.1(@asteasolutions/zod-to-openapi@8.0.0(zod@4.0.14))(@hono/zod-openapi@1.0.2(hono@4.8.10)(zod@4.0.14))(hono@4.8.10)(openapi3-ts@4.5.0):
     dependencies:
       hono: 4.8.10
     optionalDependencies:
-      '@asteasolutions/zod-to-openapi': 7.3.2(zod@4.0.14)
+      '@asteasolutions/zod-to-openapi': 8.0.0(zod@4.0.14)
       '@hono/zod-openapi': 1.0.2(hono@4.8.10)(zod@4.0.14)
       openapi3-ts: 4.5.0
 
