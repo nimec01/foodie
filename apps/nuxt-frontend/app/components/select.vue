@@ -18,11 +18,11 @@ const { options, defaultValue, selectedValue } = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'update:selectedValue', value: string): void;
-  (e: 'change', value: string): void;
+  (e: 'update:selectedValue', value: string | undefined): void;
+  (e: 'change', value: string | undefined): void;
 }>();
 
-const selectedOptionValue = ref(selectedValue ?? defaultValue ?? options[0].value);
+const selectedOptionValue = ref(selectedValue ?? defaultValue ?? options[0]?.value);
 
 const selectedOptionLabel = computed(() => {
   const selectedOption = options.find(
