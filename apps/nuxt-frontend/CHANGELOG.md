@@ -1,5 +1,12 @@
 # @nimec/nuxt-app
 
+## 0.0.21
+
+### Patch Changes
+
+- 7512283: fix calendar styling
+- 86ba7dc: remove sentry debug logging
+
 ## 0.0.20
 
 ### Patch Changes
