@@ -1,0 +1,6 @@
+
+:root {
+  --fc-border-color: var(--color-base-content);
+  --fc-page-bg-color: var(--color-base-100);
+  --fc-list-event-hover-bg-color: var(--color-base-300);
+}
