@@ -135,7 +135,7 @@ async function saveRecipe() {
       <section class="grow">
         <LexicalEditor
           :editor-state="parsedRecipe"
-          @change="(state) => (editorState = state)"
+          @change="(state: EditorState | undefined) => (editorState = state)"
         >
           <template #placeholder>
             Hier eingeben ...
