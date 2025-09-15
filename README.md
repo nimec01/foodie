@@ -49,7 +49,7 @@ apps/
 │   ├── hono-api/             # Backend API application
 │   └── nuxt-frontend/        # Frontend web application
 ├── dockerfiles/              # Docker build configurations
-├── docker-compose.yml        # Production deployment setup
+├── docker-compose.yml        # Local deployment setup (for testing, etc.)
 ├── package.json              # Root package.json with workspace scripts
 ├── pnpm-workspace.yaml       # pnpm workspace configuration
 ├── turbo.json               # Turborepo build pipeline config
@@ -258,48 +258,6 @@ DATABASE_URL=file:database.sqlite
 NUXT_PUBLIC_API_URL=http://localhost:9999
 ```
 
-## API Documentation
-
-The API provides comprehensive documentation through OpenAPI specifications:
-- **Interactive docs**: http://localhost:9999/reference (when API server is running)
-- **Main endpoints**:
-  - `GET /`: Health check
-  - `GET /list-dishes`: Get all dishes with filtering
-  - `GET /list-serve-events`: Get serving schedule/history
-  - `POST /create-dish`: Create new dish
-  - `POST /serve-dish-variant`: Record serving event
-  - And many more...
-
-## Production Deployment
-
-### Using Docker Compose
-```bash
-# Build Docker images
-pnpm docker:build:hono-api
-pnpm docker:build:nuxt-frontend
-
-# Start production services
-docker-compose up -d
-```
-
-Production URLs:
-- Frontend: http://localhost:8080
-- API: http://localhost:9999
-
-### Manual Production Build
-```bash
-# Build for production
-pnpm build
-
-# Start API server
-cd apps/hono-api
-node dist/src/index.js
-
-# Start frontend server (in another terminal)
-cd apps/nuxt-frontend
-node .output/server/index.mjs
-```
-
 ## Testing and Validation
 
 ### Build Validation
@@ -313,13 +271,6 @@ pnpm check-types
 # Check code quality
 pnpm lint
 ```
-
-### Manual Testing
-1. **API Health**: Visit http://localhost:9999 → should return health message
-2. **API Docs**: Visit http://localhost:9999/reference → should show OpenAPI docs
-3. **Database**: `curl http://localhost:9999/list-dishes` → should return `[]`
-4. **Frontend**: Visit http://localhost:3000 → should load homepage
-5. **Routes**: Test `/dishes` and `/calendar` pages
 
 ## Contributing
 
@@ -365,13 +316,6 @@ pnpm lint
 4. Follow Vue 3 Composition API patterns
 
 ### Troubleshooting
-
-#### Common Issues
-- **Fonts error during build**: Expected network error in sandboxed environments - doesn't affect functionality
-- **Sentry warnings**: Expected when `SENTRY_AUTH_TOKEN` not provided - doesn't affect build
-- **Sharp warnings**: Expected native binary warnings - doesn't affect functionality
-- **Port conflicts**: Ensure ports 3000 and 9999 are available
-- **Database errors**: Run `npx drizzle-kit migrate` to ensure schema is up to date
 
 #### Getting Help
 - Check existing issues in the repository
