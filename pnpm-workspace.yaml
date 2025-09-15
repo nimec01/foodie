@@ -5,3 +5,5 @@ packages:
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - sharp
+
+minimumReleaseAge: 4320 # 3 days
