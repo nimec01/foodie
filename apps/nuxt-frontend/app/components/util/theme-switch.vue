@@ -15,7 +15,6 @@ const themeOptions = [
 function applyTheme() {
   if (import.meta.client) {
     const htmlElement = document.documentElement;
-    
     if (currentTheme.value === 'system') {
       // Use system preference
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -41,12 +40,10 @@ onMounted(() => {
         applyTheme();
       }
     };
-    
+
     mediaQuery.addEventListener('change', handleChange);
-    
     // Initial apply
     applyTheme();
-    
     // Cleanup on unmount
     onUnmounted(() => {
       mediaQuery.removeEventListener('change', handleChange);
@@ -71,11 +68,12 @@ const currentThemeDisplay = computed(() => {
       <div tabindex="0" role="button" class="btn btn-square btn-ghost" aria-label="Select theme">
         <Icon :name="currentThemeDisplay.icon" size="1.5rem" />
       </div>
-      <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
+      <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow text-base-content">
         <li v-for="option in themeOptions" :key="option.value">
-          <button 
+          <button
             type="button"
-            :class="{ 'active': currentTheme === option.value }"
+            class="text-base-content"
+            :class="{ active: currentTheme === option.value }"
             @click="selectTheme(option.value)"
           >
             <Icon :name="option.icon" size="1.25rem" />
