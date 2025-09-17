@@ -7,3 +7,8 @@ notivue
 nuxt
 tabler
 vueuse
+Zuletzt
+serviert
+Älteste
+zuerst
+Neueste

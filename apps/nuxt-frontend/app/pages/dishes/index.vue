@@ -46,6 +46,15 @@ function handleSortChange(value: string) {
   sortBy.value = newSortBy;
   sortOrder.value = newSortOrder;
 }
+
+const currentSortValue = computed(() => `${sortBy.value}-${sortOrder.value}`);
+
+const sortOptions = [
+  { value: 'name-asc', label: 'Name (A-Z)' },
+  { value: 'name-desc', label: 'Name (Z-A)' },
+  { value: 'lastServedAt-asc', label: 'Zuletzt serviert (Älteste zuerst)' },
+  { value: 'lastServedAt-desc', label: 'Zuletzt serviert (Neueste zuerst)' },
+];
 </script>
 
 <template>
@@ -99,47 +108,19 @@ function handleSortChange(value: string) {
             @change="handleTypeFilterChange"
           >
         </form>
-        <div class="dropdown">
-          <div tabindex="0" role="button" class="btn btn-sm btn-neutral">
-            <Icon name="heroicons:bars-arrow-down-20-solid" />
-            Sortierung
-            <Icon name="heroicons:chevron-down-20-solid" />
-          </div>
-          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
-            <li>
-              <button
-                :class="{ active: sortBy === 'name' && sortOrder === 'asc' }"
-                @click="handleSortChange('name-asc')"
-              >
-                Name (A-Z)
-              </button>
-            </li>
-            <li>
-              <button
-                :class="{ active: sortBy === 'name' && sortOrder === 'desc' }"
-                @click="handleSortChange('name-desc')"
-              >
-                Name (Z-A)
-              </button>
-            </li>
-            <li>
-              <button
-                :class="{ active: sortBy === 'lastServedAt' && sortOrder === 'asc' }"
-                @click="handleSortChange('lastServedAt-asc')"
-              >
-                Zuletzt serviert (Älteste zuerst)
-              </button>
-            </li>
-            <li>
-              <button
-                :class="{ active: sortBy === 'lastServedAt' && sortOrder === 'desc' }"
-                @click="handleSortChange('lastServedAt-desc')"
-              >
-                Zuletzt serviert (Neueste zuerst)
-              </button>
-            </li>
-          </ul>
-        </div>
+        <select
+          :value="currentSortValue"
+          class="select select-sm select-bordered w-full max-w-xs"
+          @change="handleSortChange(($event.target as HTMLSelectElement).value)"
+        >
+          <option
+            v-for="option in sortOptions"
+            :key="option.value"
+            :value="option.value"
+          >
+            {{ option.label }}
+          </option>
+        </select>
         <div class="grow" />
         <NuxtLink class="btn btn-sm btn-accent" to="/dishes/create">
           <Icon name="heroicons:plus-circle-20-solid" />
