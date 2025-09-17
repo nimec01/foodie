@@ -6,7 +6,7 @@ import { createRouter } from '#/lib/create-app.js';
 import { dateObjectToDateString } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
 import { closestTo } from 'date-fns';
-import { and, inArray, like } from 'drizzle-orm';
+import { and, asc, desc, inArray, like } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent } from 'stoker/openapi/helpers';
 
@@ -31,6 +31,8 @@ const router = createRouter().openapi(
 
         includeVariants: z.coerce.boolean().optional().default(false),
         includeLastServedDate: z.coerce.boolean().optional().default(false),
+        sortBy: z.enum(['name', 'createdAt', 'lastServedAt']).optional().default('name'),
+        sortOrder: z.enum(['asc', 'desc']).optional().default('asc'),
       }),
     },
     responses: {
@@ -51,6 +53,8 @@ const router = createRouter().openapi(
       descriptionEndsWith,
       includeVariants,
       includeLastServedDate,
+      sortBy,
+      sortOrder,
     } = c.req.valid('query');
 
     const typeList: DishType[] = [];
@@ -59,6 +63,15 @@ const router = createRouter().openapi(
     } else if (type) {
       typeList.push(type);
     }
+
+    // Determine database ordering for sortable fields
+    let orderBy;
+    if (sortBy === 'name') {
+      orderBy = sortOrder === 'asc' ? asc(dishes.name) : desc(dishes.name);
+    } else if (sortBy === 'createdAt') {
+      orderBy = sortOrder === 'asc' ? asc(dishes.createdAt) : desc(dishes.createdAt);
+    }
+    // For lastServedAt, we'll sort after computing the dates
 
     const result = await database.query.dishes.findMany({
       where: and(
@@ -76,6 +89,7 @@ const router = createRouter().openapi(
           ? like(dishes.description, `%${descriptionEndsWith}`)
           : undefined,
       ),
+      orderBy,
       with: {
         variants: {
           with: {
@@ -97,8 +111,29 @@ const router = createRouter().openapi(
       ),
     }));
 
+    // Sort by lastServedAt if requested (has to be done after computing the dates)
+    let finalResult = resultWithLastServedDate;
+    if (sortBy === 'lastServedAt') {
+      finalResult = resultWithLastServedDate.sort((a, b) => {
+        const aDate = a.lastServedAt ?? '';
+        const bDate = b.lastServedAt ?? '';
+
+        // Handle null/undefined dates - put dishes that have never been served first when sorting by lastServedAt
+        if (!aDate && !bDate)
+          return 0;
+        if (!aDate)
+          return sortOrder === 'asc' ? -1 : 1;
+        if (!bDate)
+          return sortOrder === 'asc' ? 1 : -1;
+
+        return sortOrder === 'asc'
+          ? aDate.localeCompare(bDate)
+          : bDate.localeCompare(aDate);
+      });
+    }
+
     return c.json(
-      resultWithLastServedDate.map(d => ({
+      finalResult.map(d => ({
         ...d,
         variants: includeVariants ? d.variants : undefined,
         lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,

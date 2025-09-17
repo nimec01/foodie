@@ -5,6 +5,8 @@ const rpcClient = useRPC();
 
 const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);
+const sortBy = ref<'name' | 'createdAt' | 'lastServedAt'>('name');
+const sortOrder = ref<'asc' | 'desc'>('asc');
 
 const { data: dishes, status } = useLazyAsyncData(
   async () => {
@@ -12,6 +14,9 @@ const { data: dishes, status } = useLazyAsyncData(
       query: {
         nameIncludes: searchText.value,
         type: dishType.value,
+        sortBy: sortBy.value,
+        sortOrder: sortOrder.value,
+        includeLastServedDate: sortBy.value === 'lastServedAt',
       },
     });
 
@@ -22,7 +27,7 @@ const { data: dishes, status } = useLazyAsyncData(
     return undefined;
   },
   {
-    watch: [searchText, dishType],
+    watch: [searchText, dishType, sortBy, sortOrder],
     server: false,
   },
 );
@@ -34,6 +39,12 @@ function handleTypeFilterChange(event: Event) {
   } else if (target.type === 'radio') {
     dishType.value = target.value as DishType;
   }
+}
+
+function handleSortChange(value: string) {
+  const [newSortBy, newSortOrder] = value.split('-') as ['name' | 'createdAt' | 'lastServedAt', 'asc' | 'desc'];
+  sortBy.value = newSortBy;
+  sortOrder.value = newSortOrder;
 }
 </script>
 
@@ -88,6 +99,63 @@ function handleTypeFilterChange(event: Event) {
             @change="handleTypeFilterChange"
           >
         </form>
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-sm btn-neutral">
+            <Icon name="heroicons:bars-arrow-down-20-solid" />
+            Sortierung
+            <Icon name="heroicons:chevron-down-20-solid" />
+          </div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-200 rounded-box z-[1] w-52 p-2 shadow">
+            <li>
+              <button
+                :class="{ active: sortBy === 'name' && sortOrder === 'asc' }"
+                @click="handleSortChange('name-asc')"
+              >
+                Name (A-Z)
+              </button>
+            </li>
+            <li>
+              <button
+                :class="{ active: sortBy === 'name' && sortOrder === 'desc' }"
+                @click="handleSortChange('name-desc')"
+              >
+                Name (Z-A)
+              </button>
+            </li>
+            <li>
+              <button
+                :class="{ active: sortBy === 'createdAt' && sortOrder === 'asc' }"
+                @click="handleSortChange('createdAt-asc')"
+              >
+                Erstellungsdatum (Älteste zuerst)
+              </button>
+            </li>
+            <li>
+              <button
+                :class="{ active: sortBy === 'createdAt' && sortOrder === 'desc' }"
+                @click="handleSortChange('createdAt-desc')"
+              >
+                Erstellungsdatum (Neueste zuerst)
+              </button>
+            </li>
+            <li>
+              <button
+                :class="{ active: sortBy === 'lastServedAt' && sortOrder === 'asc' }"
+                @click="handleSortChange('lastServedAt-asc')"
+              >
+                Zuletzt serviert (Älteste zuerst)
+              </button>
+            </li>
+            <li>
+              <button
+                :class="{ active: sortBy === 'lastServedAt' && sortOrder === 'desc' }"
+                @click="handleSortChange('lastServedAt-desc')"
+              >
+                Zuletzt serviert (Neueste zuerst)
+              </button>
+            </li>
+          </ul>
+        </div>
         <div class="grow" />
         <NuxtLink class="btn btn-sm btn-accent" to="/dishes/create">
           <Icon name="heroicons:plus-circle-20-solid" />

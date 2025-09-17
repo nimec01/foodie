@@ -15,9 +15,21 @@ const { close: closeModal } = useVfm();
 
 const variants = computed(() =>
   dishes
-    .toSorted((a, b) =>
-      (a.lastServedAt ?? '').localeCompare(b.lastServedAt ?? ''),
-    )
+    .toSorted((a, b) => {
+      const aDate = a.lastServedAt ?? '';
+      const bDate = b.lastServedAt ?? '';
+
+      // Put dishes that have never been served at the top
+      if (!aDate && !bDate)
+        return 0;
+      if (!aDate)
+        return -1;
+      if (!bDate)
+        return 1;
+
+      // Sort by last served date descending (newest first)
+      return bDate.localeCompare(aDate);
+    })
     .flatMap(dish =>
       (dish.variants ?? []).map(variant => ({
         variantId: variant.id,

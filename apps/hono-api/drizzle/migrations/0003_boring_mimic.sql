@@ -1,0 +1,1 @@
+ALTER TABLE `dish` ADD `createdAt` text DEFAULT (datetime('now')) NOT NULL;
