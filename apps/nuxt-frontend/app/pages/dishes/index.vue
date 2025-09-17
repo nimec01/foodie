@@ -16,6 +16,7 @@ const { data: dishes, status } = useLazyAsyncData(
         type: dishType.value,
         sortBy: sortBy.value,
         sortOrder: sortOrder.value,
+        includeLastServedDate: true,
       },
     });
 

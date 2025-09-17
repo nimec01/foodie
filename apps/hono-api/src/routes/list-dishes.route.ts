@@ -52,6 +52,7 @@ const router = createRouter().openapi(
       descriptionStartsWith,
       descriptionEndsWith,
       includeVariants,
+      includeLastServedDate,
       sortBy,
       sortOrder,
     } = c.req.valid('query');
@@ -133,7 +134,7 @@ const router = createRouter().openapi(
       finalResult.map(d => ({
         ...d,
         variants: includeVariants ? d.variants : undefined,
-        lastServedAt: d.lastServedAt, // Always include lastServedAt
+        lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,
       })),
     );
   },
