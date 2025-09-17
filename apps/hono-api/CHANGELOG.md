@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.14
+
+### Patch Changes
+
+- e9d2b45: add option to sort dishes by name and last served date
+
 ## 0.0.13
 
 ### Patch Changes

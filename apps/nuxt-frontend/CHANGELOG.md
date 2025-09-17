@@ -1,5 +1,14 @@
 # @nimec/nuxt-app
 
+## 0.0.22
+
+### Patch Changes
+
+- e9d2b45: add option to sort dishes by name and last served date
+- 573b545: fix theme toggle switching between system and dark theme
+- Updated dependencies [e9d2b45]
+  - @nimec/hono-api@0.0.14
+
 ## 0.0.21
 
 ### Patch Changes
