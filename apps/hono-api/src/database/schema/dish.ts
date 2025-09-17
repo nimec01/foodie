@@ -10,9 +10,6 @@ const dishes = sqliteTable('dish', {
   name: text().notNull(),
   description: text(),
   type: text({ mode: 'json' }).notNull().default('lunch').$type<DishType>(),
-  createdAt: text()
-    .notNull()
-    .default(sql`(datetime('now'))`),
 });
 
 export default dishes;

@@ -31,7 +31,7 @@ const router = createRouter().openapi(
 
         includeVariants: z.coerce.boolean().optional().default(false),
         includeLastServedDate: z.coerce.boolean().optional().default(false),
-        sortBy: z.enum(['name', 'createdAt', 'lastServedAt']).optional().default('name'),
+        sortBy: z.enum(['name', 'lastServedAt']).optional().default('name'),
         sortOrder: z.enum(['asc', 'desc']).optional().default('asc'),
       }),
     },
@@ -52,7 +52,6 @@ const router = createRouter().openapi(
       descriptionStartsWith,
       descriptionEndsWith,
       includeVariants,
-      includeLastServedDate,
       sortBy,
       sortOrder,
     } = c.req.valid('query');
@@ -68,8 +67,6 @@ const router = createRouter().openapi(
     let orderBy;
     if (sortBy === 'name') {
       orderBy = sortOrder === 'asc' ? asc(dishes.name) : desc(dishes.name);
-    } else if (sortBy === 'createdAt') {
-      orderBy = sortOrder === 'asc' ? asc(dishes.createdAt) : desc(dishes.createdAt);
     }
     // For lastServedAt, we'll sort after computing the dates
 
@@ -136,7 +133,7 @@ const router = createRouter().openapi(
       finalResult.map(d => ({
         ...d,
         variants: includeVariants ? d.variants : undefined,
-        lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,
+        lastServedAt: d.lastServedAt, // Always include lastServedAt
       })),
     );
   },

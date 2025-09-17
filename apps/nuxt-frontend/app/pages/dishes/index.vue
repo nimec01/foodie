@@ -5,7 +5,7 @@ const rpcClient = useRPC();
 
 const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);
-const sortBy = ref<'name' | 'createdAt' | 'lastServedAt'>('name');
+const sortBy = ref<'name' | 'lastServedAt'>('name');
 const sortOrder = ref<'asc' | 'desc'>('asc');
 
 const { data: dishes, status } = useLazyAsyncData(
@@ -16,7 +16,6 @@ const { data: dishes, status } = useLazyAsyncData(
         type: dishType.value,
         sortBy: sortBy.value,
         sortOrder: sortOrder.value,
-        includeLastServedDate: sortBy.value === 'lastServedAt',
       },
     });
 
@@ -42,7 +41,7 @@ function handleTypeFilterChange(event: Event) {
 }
 
 function handleSortChange(value: string) {
-  const [newSortBy, newSortOrder] = value.split('-') as ['name' | 'createdAt' | 'lastServedAt', 'asc' | 'desc'];
+  const [newSortBy, newSortOrder] = value.split('-') as ['name' | 'lastServedAt', 'asc' | 'desc'];
   sortBy.value = newSortBy;
   sortOrder.value = newSortOrder;
 }
@@ -105,7 +104,7 @@ function handleSortChange(value: string) {
             Sortierung
             <Icon name="heroicons:chevron-down-20-solid" />
           </div>
-          <ul tabindex="0" class="dropdown-content menu bg-base-200 rounded-box z-[1] w-52 p-2 shadow">
+          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
             <li>
               <button
                 :class="{ active: sortBy === 'name' && sortOrder === 'asc' }"
@@ -120,22 +119,6 @@ function handleSortChange(value: string) {
                 @click="handleSortChange('name-desc')"
               >
                 Name (Z-A)
-              </button>
-            </li>
-            <li>
-              <button
-                :class="{ active: sortBy === 'createdAt' && sortOrder === 'asc' }"
-                @click="handleSortChange('createdAt-asc')"
-              >
-                Erstellungsdatum (Älteste zuerst)
-              </button>
-            </li>
-            <li>
-              <button
-                :class="{ active: sortBy === 'createdAt' && sortOrder === 'desc' }"
-                @click="handleSortChange('createdAt-desc')"
-              >
-                Erstellungsdatum (Neueste zuerst)
               </button>
             </li>
             <li>
