@@ -5,6 +5,8 @@ const rpcClient = useRPC();
 
 const searchText = ref<string>('');
 const dishType = ref<DishType | undefined>(undefined);
+const sortBy = ref<'name' | 'lastServedAt'>('name');
+const sortOrder = ref<'asc' | 'desc'>('asc');
 
 const { data: dishes, status } = useLazyAsyncData(
   async () => {
@@ -12,6 +14,9 @@ const { data: dishes, status } = useLazyAsyncData(
       query: {
         nameIncludes: searchText.value,
         type: dishType.value,
+        sortBy: sortBy.value,
+        sortOrder: sortOrder.value,
+        includeLastServedDate: true,
       },
     });
 
@@ -22,7 +27,7 @@ const { data: dishes, status } = useLazyAsyncData(
     return undefined;
   },
   {
-    watch: [searchText, dishType],
+    watch: [searchText, dishType, sortBy, sortOrder],
     server: false,
   },
 );
@@ -35,6 +40,21 @@ function handleTypeFilterChange(event: Event) {
     dishType.value = target.value as DishType;
   }
 }
+
+function handleSortChange(value: string) {
+  const [newSortBy, newSortOrder] = value.split('-') as ['name' | 'lastServedAt', 'asc' | 'desc'];
+  sortBy.value = newSortBy;
+  sortOrder.value = newSortOrder;
+}
+
+const currentSortValue = computed(() => `${sortBy.value}-${sortOrder.value}`);
+
+const sortOptions = [
+  { value: 'name-asc', label: 'Name (A-Z)' },
+  { value: 'name-desc', label: 'Name (Z-A)' },
+  { value: 'lastServedAt-asc', label: 'Zuletzt serviert (Älteste zuerst)' },
+  { value: 'lastServedAt-desc', label: 'Zuletzt serviert (Neueste zuerst)' },
+];
 </script>
 
 <template>
@@ -88,6 +108,19 @@ function handleTypeFilterChange(event: Event) {
             @change="handleTypeFilterChange"
           >
         </form>
+        <select
+          :value="currentSortValue"
+          class="select select-sm select-bordered w-full max-w-xs"
+          @change="handleSortChange(($event.target as HTMLSelectElement).value)"
+        >
+          <option
+            v-for="option in sortOptions"
+            :key="option.value"
+            :value="option.value"
+          >
+            {{ option.label }}
+          </option>
+        </select>
         <div class="grow" />
         <NuxtLink class="btn btn-sm btn-accent" to="/dishes/create">
           <Icon name="heroicons:plus-circle-20-solid" />
