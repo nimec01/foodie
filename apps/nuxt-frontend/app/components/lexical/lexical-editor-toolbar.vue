@@ -51,13 +51,22 @@ onMounted(() => {
 function addList(type: 'bullet' | 'number' = 'bullet') {
   editor.update(() => {
     const selection = $getSelection();
-    if (selection) {
+    if (selection && $isRangeSelection(selection)) {
       const listItemNode = $createListItemNode();
-      listItemNode.append($createTextNode('List Item'));
+
+      // Get the selected text content, if any
+      const selectedText = selection.getTextContent();
+
+      // If there's selected text, use it as the list item content
+      // Otherwise, create an empty list item (just the bullet/number)
+      if (selectedText.trim()) {
+        listItemNode.append($createTextNode(selectedText));
+      }
 
       const listNode = new StyledListNode(type);
-
       listNode.append(listItemNode);
+
+      // Replace the selection with the list
       selection.insertNodes([listNode]);
     }
   });
