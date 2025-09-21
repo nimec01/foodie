@@ -100,10 +100,10 @@ watch(() => variant, (newVariant) => {
             </fieldset>
             <fieldset class="fieldset">
               <legend class="fieldset-legend">
-                Zum Servieren empfohlen
+                Für Empfehlungen verfügbar
               </legend>
               <label class="label cursor-pointer">
-                <span class="label-text">Diese Variante beim Servieren vorschlagen</span>
+                <span class="label-text">Diese Variante für Empfehlungen verfügbar machen</span>
                 <input
                   v-model="formData.isAvailableForRecommendations"
                   type="checkbox"
@@ -111,7 +111,7 @@ watch(() => variant, (newVariant) => {
                 >
               </label>
               <div class="fieldset-label">
-                Deaktivierte Varianten werden nicht zur Servierung vorgeschlagen
+                Nicht verfügbare Varianten werden nicht zur Servierung vorgeschlagen
               </div>
             </fieldset>
             <div class="mt-2 flex gap-2">
