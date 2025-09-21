@@ -20,7 +20,7 @@ const variants = computed(() =>
     )
     .flatMap(dish =>
       (dish.variants ?? [])
-        .filter(variant => variant.isRecommended !== false) // Only include recommended variants
+        .filter(variant => variant.isAvailableForRecommendations !== false) // Only include recommended variants
         .map(variant => ({
           variantId: variant.id,
           variantName: variant.name,

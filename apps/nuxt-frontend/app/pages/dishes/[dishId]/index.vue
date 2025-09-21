@@ -77,18 +77,18 @@ async function handleDishDeletion() {
 async function handleVariantCreation({
   name,
   description,
-  isRecommended,
+  isAvailableForRecommendations,
 }: {
   name: string;
   description?: string;
-  isRecommended: boolean;
+  isAvailableForRecommendations: boolean;
 }) {
   const response = await rpcClient['add-dish-variant'].$post({
     json: {
       dishId: dish.value!.id,
       name: name.trim(),
       description,
-      isRecommended,
+      isAvailableForRecommendations,
     },
   });
 
@@ -105,11 +105,11 @@ async function handleVariantCreation({
 async function handleVariantUpdate(variantId: string, {
   name,
   description,
-  isRecommended,
+  isAvailableForRecommendations,
 }: {
   name: string;
   description?: string;
-  isRecommended: boolean;
+  isAvailableForRecommendations: boolean;
 }) {
   const response = await rpcClient['update-dish-variant'].$post({
     json: {
@@ -117,7 +117,7 @@ async function handleVariantUpdate(variantId: string, {
       updateValues: {
         name: name.trim(),
         description,
-        isRecommended,
+        isAvailableForRecommendations,
       },
     },
   });

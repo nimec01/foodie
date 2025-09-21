@@ -29,6 +29,13 @@
       "when": 1758459893438,
       "tag": "0003_greedy_marvel_boy",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1758479999999,
+      "tag": "0004_rename_isrecommended_to_isavailableforrecommendations",
+      "breakpoints": true
     }
   ]
 }

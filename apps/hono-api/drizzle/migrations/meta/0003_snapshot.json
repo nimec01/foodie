@@ -43,8 +43,8 @@
           "notNull": false,
           "autoincrement": false
         },
-        "isRecommended": {
-          "name": "isRecommended",
+        "isAvailableForRecommendations": {
+          "name": "isAvailableForRecommendations",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,

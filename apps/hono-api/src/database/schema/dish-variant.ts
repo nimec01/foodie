@@ -15,7 +15,7 @@ const dishVariants = sqliteTable('dishVariant', {
   name: text().notNull(),
   description: text(),
   recipe: text(), // JSON string containing Lexical editor state
-  isRecommended: integer({ mode: 'boolean' }).notNull().default(true),
+  isAvailableForRecommendations: integer({ mode: 'boolean' }).notNull().default(true),
 });
 
 export default dishVariants;

@@ -19,7 +19,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@dotenvx/dotenvx": "^1.49.0",
+    "@dotenvx/dotenvx": "^1.50.1",
     "@hono/node-server": "^1.19.2",
     "@hono/zod-openapi": "^1.1.0",
     "@libsql/client": "^0.15.15",

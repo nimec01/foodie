@@ -14,13 +14,13 @@ const emit = defineEmits<{
 interface FormData {
   name: string;
   description: string | undefined;
-  isRecommended: boolean;
+  isAvailableForRecommendations: boolean;
 }
 
 const initialFormData = ref<FormData>({
   name: '',
   description: undefined,
-  isRecommended: true,
+  isAvailableForRecommendations: true,
 });
 
 const formData = ref<FormData>({ ...initialFormData.value });
@@ -38,12 +38,12 @@ watch(() => variant, (newVariant) => {
     initialFormData.value = {
       name: newVariant.name,
       description: newVariant.description as string | undefined,
-      isRecommended: newVariant.isRecommended ?? true,
+      isAvailableForRecommendations: newVariant.isAvailableForRecommendations ?? true,
     };
     formData.value = {
       name: newVariant.name,
       description: newVariant.description as string | undefined,
-      isRecommended: newVariant.isRecommended ?? true,
+      isAvailableForRecommendations: newVariant.isAvailableForRecommendations ?? true,
     };
   }
 }, { immediate: true });
@@ -105,7 +105,7 @@ watch(() => variant, (newVariant) => {
               <label class="label cursor-pointer">
                 <span class="label-text">Diese Variante beim Servieren vorschlagen</span>
                 <input
-                  v-model="formData.isRecommended"
+                  v-model="formData.isAvailableForRecommendations"
                   type="checkbox"
                   class="toggle toggle-primary"
                 >

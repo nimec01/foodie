@@ -1,1 +1,1 @@
-ALTER TABLE `dishVariant` ADD `isRecommended` integer DEFAULT true NOT NULL;
+ALTER TABLE `dishVariant` ADD `isAvailableForRecommendations` integer DEFAULT true NOT NULL;
