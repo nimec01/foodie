@@ -100,10 +100,10 @@ watch(() => variant, (newVariant) => {
             </fieldset>
             <fieldset class="fieldset">
               <legend class="fieldset-legend">
-                Für Empfehlungen verfügbar
+                Zur Servierung verfügbar
               </legend>
               <label class="label cursor-pointer">
-                <span class="label-text">Diese Variante für Empfehlungen verfügbar machen</span>
+                <span class="label-text">Diese Variante für Servierungen verfügbar machen</span>
                 <input
                   v-model="formData.isAvailableForRecommendations"
                   type="checkbox"
