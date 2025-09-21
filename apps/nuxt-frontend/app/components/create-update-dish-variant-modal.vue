@@ -14,11 +14,13 @@ const emit = defineEmits<{
 interface FormData {
   name: string;
   description: string | undefined;
+  isAvailableForRecommendations: boolean;
 }
 
 const initialFormData = ref<FormData>({
   name: '',
   description: undefined,
+  isAvailableForRecommendations: true,
 });
 
 const formData = ref<FormData>({ ...initialFormData.value });
@@ -36,10 +38,12 @@ watch(() => variant, (newVariant) => {
     initialFormData.value = {
       name: newVariant.name,
       description: newVariant.description as string | undefined,
+      isAvailableForRecommendations: newVariant.isAvailableForRecommendations ?? true,
     };
     formData.value = {
       name: newVariant.name,
       description: newVariant.description as string | undefined,
+      isAvailableForRecommendations: newVariant.isAvailableForRecommendations ?? true,
     };
   }
 }, { immediate: true });
@@ -92,6 +96,22 @@ watch(() => variant, (newVariant) => {
               />
               <div class="fieldset-label">
                 Optional
+              </div>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">
+                Zur Servierung verfügbar
+              </legend>
+              <label class="label cursor-pointer">
+                <span class="label-text">Diese Variante für Servierungen verfügbar machen</span>
+                <input
+                  v-model="formData.isAvailableForRecommendations"
+                  type="checkbox"
+                  class="toggle toggle-primary"
+                >
+              </label>
+              <div class="fieldset-label">
+                Nicht verfügbare Varianten werden nicht zur Servierung vorgeschlagen
               </div>
             </fieldset>
             <div class="mt-2 flex gap-2">

@@ -19,12 +19,14 @@ const variants = computed(() =>
       (a.lastServedAt ?? '').localeCompare(b.lastServedAt ?? ''),
     )
     .flatMap(dish =>
-      (dish.variants ?? []).map(variant => ({
-        variantId: variant.id,
-        variantName: variant.name,
-        dishName: dish.name,
-        dishLastServedAt: dish.lastServedAt,
-      })),
+      (dish.variants ?? [])
+        .filter(variant => variant.isAvailableForRecommendations !== false) // Only include recommended variants
+        .map(variant => ({
+          variantId: variant.id,
+          variantName: variant.name,
+          dishName: dish.name,
+          dishLastServedAt: dish.lastServedAt,
+        })),
     ),
 );
 

@@ -1,5 +1,5 @@
 import { relations, sql } from 'drizzle-orm';
-import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import dishes from './dish';
 import serveEvents from './serve-event';
 
@@ -15,6 +15,7 @@ const dishVariants = sqliteTable('dishVariant', {
   name: text().notNull(),
   description: text(),
   recipe: text(), // JSON string containing Lexical editor state
+  isAvailableForRecommendations: integer({ mode: 'boolean' }).notNull().default(true),
 });
 
 export default dishVariants;

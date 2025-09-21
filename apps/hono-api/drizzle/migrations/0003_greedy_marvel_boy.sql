@@ -1,0 +1,1 @@
+ALTER TABLE `dishVariant` ADD `isAvailableForRecommendations` integer DEFAULT true NOT NULL;
