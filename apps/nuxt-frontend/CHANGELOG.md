@@ -1,5 +1,14 @@
 # @nimec/nuxt-app
 
+## 0.0.23
+
+### Patch Changes
+
+- 1cb11e8: Add option to not recommend dish variant for serving
+- 7798fa3: fix list creation in editor
+- Updated dependencies [1cb11e8]
+  - @nimec/hono-api@0.0.15
+
 ## 0.0.22
 
 ### Patch Changes
