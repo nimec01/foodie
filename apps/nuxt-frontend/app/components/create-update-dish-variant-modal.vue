@@ -81,6 +81,9 @@ watch(() => variant, (newVariant) => {
                 class="input w-full validator"
                 required
               >
+              <div class="fieldset-label">
+                Wie heißt diese Variante?
+              </div>
               <div class="validator-hint">
                 Eine Gerichtsvariante benötigt einen Namen.
               </div>
@@ -95,7 +98,7 @@ watch(() => variant, (newVariant) => {
                 class="textarea w-full h-24"
               />
               <div class="fieldset-label">
-                Optional
+                (Optional) Was sollte man über diese Gerichtsvariante wissen?
               </div>
             </fieldset>
             <fieldset class="fieldset">
@@ -103,7 +106,6 @@ watch(() => variant, (newVariant) => {
                 Zur Servierung verfügbar
               </legend>
               <label class="label cursor-pointer">
-                <span class="label-text">Diese Variante für Servierungen verfügbar machen</span>
                 <input
                   v-model="formData.isAvailableForRecommendations"
                   type="checkbox"
@@ -111,7 +113,7 @@ watch(() => variant, (newVariant) => {
                 >
               </label>
               <div class="fieldset-label">
-                Nicht verfügbare Varianten werden nicht zur Servierung vorgeschlagen
+                Nicht verfügbare Varianten werden nicht zur Servierung vorgeschlagen.
               </div>
             </fieldset>
             <div class="mt-2 flex gap-2">

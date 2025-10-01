@@ -79,6 +79,9 @@ function handleFormSubmission(event: Event) {
                 :value="defaultDate"
                 required
               >
+              <div class="fieldset-label">
+                Wann wird oder wurde dieses Gericht serviert?
+              </div>
             </fieldset>
             <fieldset class="fieldset">
               <legend class="fieldset-legend">
@@ -94,6 +97,9 @@ function handleFormSubmission(event: Event) {
                 name="dishVariantId"
                 empty-label="Keine Gerichte gefunden"
               />
+              <div class="fieldset-label">
+                Welches Gericht wurde serviert?
+              </div>
             </fieldset>
             <div class="mt-2 flex gap-2">
               <button type="submit" class="btn btn-primary">

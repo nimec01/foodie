@@ -63,6 +63,9 @@ async function handleReset() {
           name="name"
           required
         >
+        <div class="fieldset-label">
+          Wie heißt das Gericht?
+        </div>
         <div class="validator-hint">
           Ein Name muss aus mindestens einem Zeichen bestehen.
         </div>
@@ -71,6 +74,7 @@ async function handleReset() {
         <legend class="fieldset-legend text-base">
           Typ des Gerichts
         </legend>
+        <!-- TODO: Use default daisyui select -->
         <Select
           v-model:selected-value="formData.type"
           :options="[
@@ -83,6 +87,9 @@ async function handleReset() {
           ]"
           name="type"
         />
+        <div class="fieldset-label">
+          Wann wird dieses Gericht serviert?
+        </div>
       </fieldset>
       <fieldset class="fieldset @min-md:col-span-2">
         <legend class="fieldset-legend text-base">
@@ -95,7 +102,7 @@ async function handleReset() {
           name="description"
         />
         <div class="fieldset-label">
-          Optional
+          (Optional) Weitere Informationen zu diesem Gericht
         </div>
       </fieldset>
     </div>
