@@ -74,19 +74,17 @@ async function handleReset() {
         <legend class="fieldset-legend text-base">
           Typ des Gerichts
         </legend>
-        <!-- TODO: Use default daisyui select -->
-        <Select
-          v-model:selected-value="formData.type"
-          :options="[
-            // eslint-disable-next-line @cspell/spellchecker
-            { value: 'breakfast', label: 'Frühstücksgericht' },
-            // eslint-disable-next-line @cspell/spellchecker
-            { value: 'lunch', label: 'Mittagsgericht' },
-            // eslint-disable-next-line @cspell/spellchecker
-            { value: 'dinner', label: 'Abendgericht' },
-          ]"
-          name="type"
-        />
+        <select v-model="formData.type" name="type" class="select w-full">
+          <option value="breakfast">
+            Frühstücksgericht
+          </option>
+          <option value="lunch">
+            Mittagsgericht
+          </option>
+          <option value="dinner">
+            Abendgericht
+          </option>
+        </select>
         <div class="fieldset-label">
           Wann wird dieses Gericht serviert?
         </div>
