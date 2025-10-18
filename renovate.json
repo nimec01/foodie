@@ -4,12 +4,19 @@
     "config:recommended",
     "group:allNonMajor",
     "helpers:pinGitHubActionDigests",
-    "npm:unpublishSafe"
+    "security:minimumReleaseAgeNpm"
   ],
-  "enabledManagers": ["dockerfile", "docker-compose", "github-actions"],
+  "enabledManagers": [
+    "dockerfile",
+    "docker-compose",
+    "github-actions"
+  ],
   "packageRules": [
     {
-      "matchPackageNames": ["/^(@lexical/|lexical$)/", "pnpm"],
+      "matchPackageNames": [
+        "/^(@lexical/|lexical$)/",
+        "pnpm"
+      ],
       "enabled": false
     }
   ]
