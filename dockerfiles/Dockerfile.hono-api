@@ -8,7 +8,7 @@ RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
 
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
@@ -22,7 +22,7 @@ RUN corepack enable
 
 COPY --from=builder /app/out/json/ .
 
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 
 COPY --from=builder /app/out/full/ .
 
