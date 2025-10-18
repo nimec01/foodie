@@ -6,6 +6,7 @@
     "helpers:pinGitHubActionDigests",
     "npm:unpublishSafe"
   ],
+  "enabledManagers": ["dockerfile", "docker-compose", "github-actions"],
   "packageRules": [
     {
       "matchPackageNames": ["/^(@lexical/|lexical$)/", "pnpm"],
