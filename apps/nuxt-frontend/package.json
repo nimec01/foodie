@@ -28,7 +28,7 @@
     "@sentry/nuxt": "^10.25.0",
     "@tailwindcss/vite": "^4.1.17",
     "date-fns": "^4.1.0",
-    "hono": "^4.9.8",
+    "hono": "^4.10.7",
     "lexical": "0.27.2",
     "lexical-vue": "^0.11.0",
     "notivue": "^2.4.5",
