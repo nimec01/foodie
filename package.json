@@ -9,8 +9,8 @@
     "docker:build:nuxt-frontend": "docker buildx build -t foodie-frontend:dev -f dockerfiles/Dockerfile.nuxt-frontend ."
   },
   "devDependencies": {
-    "@changesets/cli": "^2.29.7",
+    "@changesets/cli": "^2.29.8",
     "turbo": "^2.6.1"
   },
-  "packageManager": "pnpm@10.22.0"
+  "packageManager": "pnpm@10.24.0"
 }
