@@ -12,3 +12,4 @@ trustPolicyExclude:
   - chokidar@4.0.3
   - semver@6.3.1
   - synckit@0.9.3
+  - ts-api-utils@2.3.0
