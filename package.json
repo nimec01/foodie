@@ -12,5 +12,5 @@
     "@changesets/cli": "^2.29.8",
     "turbo": "^2.7.2"
   },
-  "packageManager": "pnpm@10.27.0"
+  "packageManager": "pnpm@10.28.1"
 }
