@@ -18,6 +18,13 @@
         "pnpm"
       ],
       "enabled": false
+    },
+    {
+      "matchPackageNames": [
+        "docker/**"
+      ],
+      "groupName": "docker",
+      "groupSlug": "docker"
     }
   ]
 }
