@@ -12,6 +12,7 @@ export default defineNuxtConfig({
     'vue-final-modal/style.css',
   ],
   vite: {
+    // @ts-expect-error I don't know why this fails
     plugins: [tailwindcss()],
   },
   runtimeConfig: {
