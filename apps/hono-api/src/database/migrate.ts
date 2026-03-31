@@ -45,6 +45,7 @@ export async function backupDatabase() {
     return;
   }
 
+  // eslint-disable-next-line e18e/prefer-static-regex
   const backupFileName = `backup-${new Date().toISOString().replace(/:/g, '-')}.db`;
 
   try {

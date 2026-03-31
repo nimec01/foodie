@@ -4,7 +4,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
 
-    "baseUrl": "./",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "paths": {
