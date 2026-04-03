@@ -1,11 +1,20 @@
 import database from '#/database';
-import { selectDishesSchema, selectServeEventsSchema } from '#/database/schema';
+import { selectDishesSchema, selectServeEventsSchema, serveEvents } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
+import { dateObjectToDateString } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
+import { gte } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent } from 'stoker/openapi/helpers';
+import packageJson from '../../package.json' with { type: 'json' };
+
+const exportMetaSchema = z.object({
+  version: z.string(),
+  exportedAt: z.string().date(),
+});
 
 export const exportSchema = z.object({
+  meta: exportMetaSchema.optional(),
   dishes: z.array(
     selectDishesSchema.extend({
       variants: z.array(
@@ -24,6 +33,11 @@ const router = createRouter().openapi(
     tags: ['Data'],
     method: 'get',
     path: '/export',
+    request: {
+      query: z.object({
+        'ignore-serve-events-before': z.string().date().optional(),
+      }),
+    },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         exportSchema,
@@ -32,17 +46,30 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
+    const ignoreServeEventsBefore = c.req.valid('query')['ignore-serve-events-before'];
+
     const result = await database.query.dishes.findMany({
       with: {
         variants: {
           with: {
-            serveEvents: true,
+            serveEvents: ignoreServeEventsBefore
+              ? { where: gte(serveEvents.servedAt, ignoreServeEventsBefore) }
+              : true,
           },
         },
       },
     });
 
-    return c.json({ dishes: result }, HttpStatusCodes.OK);
+    return c.json(
+      {
+        meta: {
+          version: packageJson.version,
+          exportedAt: dateObjectToDateString(new Date())!,
+        },
+        dishes: result,
+      },
+      HttpStatusCodes.OK,
+    );
   },
 );
 
