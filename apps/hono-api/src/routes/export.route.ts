@@ -5,8 +5,24 @@ import { createRoute, z } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent } from 'stoker/openapi/helpers';
 
-const exportSchema = z.object({
-  dishes: z.array(selectDishesSchema),
+export const exportSchema = z.object({
+  dishes: z.array(
+    selectDishesSchema.extend({
+      variants: z
+        .array(
+          selectDishesSchema.shape.variants.unwrap().element.extend({
+            serveEvents: z.array(
+              z.object({
+                id: z.string(),
+                dishVariantId: z.string(),
+                servedAt: z.string().date(),
+              }),
+            ),
+          }),
+        )
+        .default([]),
+    }),
+  ),
 });
 
 const router = createRouter().openapi(

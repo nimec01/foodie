@@ -2,18 +2,14 @@ import database from '#/database';
 import {
   dishes,
   dishVariants,
-  selectDishesSchema,
   serveEvents,
 } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
+import { exportSchema } from '#/routes/export.route';
 import { createRoute, z } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
-
-const importSchema = z.object({
-  dishes: z.array(selectDishesSchema),
-});
 
 const importResultSchema = z.object({
   importedDishes: z.number(),
@@ -27,7 +23,7 @@ const router = createRouter().openapi(
     method: 'post',
     path: '/import',
     request: {
-      body: jsonContentRequired(importSchema, 'The data to import'),
+      body: jsonContentRequired(exportSchema, 'The data to import'),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
@@ -35,7 +31,7 @@ const router = createRouter().openapi(
         'Summary of imported records',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
-        createErrorSchema(importSchema),
+        createErrorSchema(exportSchema),
         'The validation error(s)',
       ),
     },
@@ -57,7 +53,7 @@ const router = createRouter().openapi(
     }));
 
     const variantInserts = dishInserts.flatMap(({ newId: newDishId, dish }) =>
-      (dish.variants ?? []).map(variant => ({
+      dish.variants.map(variant => ({
         newId: crypto.randomUUID(),
         newDishId,
         variant,
@@ -66,45 +62,47 @@ const router = createRouter().openapi(
 
     const serveEventInserts = variantInserts.flatMap(
       ({ newId: newVariantId, variant }) =>
-        (variant.serveEvents ?? []).map(serveEvent => ({
+        variant.serveEvents.map(serveEvent => ({
           newVariantId,
           serveEvent,
         })),
     );
 
-    // Batch-insert all dishes
-    await database.insert(dishes).values(
-      dishInserts.map(({ newId, dish }) => ({
-        id: newId,
-        name: dish.name,
-        description: dish.description,
-        type: dish.type,
-      })),
-    );
-
-    // Batch-insert all variants
-    if (variantInserts.length > 0) {
-      await database.insert(dishVariants).values(
-        variantInserts.map(({ newId, newDishId, variant }) => ({
+    await database.transaction(async (tx) => {
+      // Batch-insert all dishes
+      await tx.insert(dishes).values(
+        dishInserts.map(({ newId, dish }) => ({
           id: newId,
-          dishId: newDishId,
-          name: variant.name,
-          description: variant.description,
-          recipe: variant.recipe,
-          isAvailableForRecommendations: variant.isAvailableForRecommendations,
+          name: dish.name,
+          description: dish.description,
+          type: dish.type,
         })),
       );
-    }
 
-    // Batch-insert all serve events
-    if (serveEventInserts.length > 0) {
-      await database.insert(serveEvents).values(
-        serveEventInserts.map(({ newVariantId, serveEvent }) => ({
-          dishVariantId: newVariantId,
-          servedAt: serveEvent.servedAt,
-        })),
-      );
-    }
+      // Batch-insert all variants
+      if (variantInserts.length > 0) {
+        await tx.insert(dishVariants).values(
+          variantInserts.map(({ newId, newDishId, variant }) => ({
+            id: newId,
+            dishId: newDishId,
+            name: variant.name,
+            description: variant.description,
+            recipe: variant.recipe,
+            isAvailableForRecommendations: variant.isAvailableForRecommendations,
+          })),
+        );
+      }
+
+      // Batch-insert all serve events
+      if (serveEventInserts.length > 0) {
+        await tx.insert(serveEvents).values(
+          serveEventInserts.map(({ newVariantId, serveEvent }) => ({
+            dishVariantId: newVariantId,
+            servedAt: serveEvent.servedAt,
+          })),
+        );
+      }
+    });
 
     return c.json(
       {
