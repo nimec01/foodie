@@ -18,6 +18,9 @@ const WEEKDAYS = [
 
 type Weekday = (typeof WEEKDAYS)[number];
 
+// Variants never served before are sorted first (treated as oldest)
+const NEVER_SERVED_DATE = '0000-01-01';
+
 const nextWeekRecommendationSchema = z.object({
   monday: selectDishVariantsSchema.nullable(),
   tuesday: selectDishVariantsSchema.nullable(),
@@ -67,8 +70,8 @@ const router = createRouter().openapi(
     }
 
     const sorted = [...available].sort((a, b) => {
-      const aDate = lastServedMap.get(a.id) ?? '0000-01-01';
-      const bDate = lastServedMap.get(b.id) ?? '0000-01-01';
+      const aDate = lastServedMap.get(a.id) ?? NEVER_SERVED_DATE;
+      const bDate = lastServedMap.get(b.id) ?? NEVER_SERVED_DATE;
       return aDate < bDate ? -1 : aDate > bDate ? 1 : 0;
     });
 
@@ -83,6 +86,7 @@ const router = createRouter().openapi(
     };
 
     if (sorted.length > 0) {
+      // When fewer variants are available than days, cycle through them
       for (let i = 0; i < WEEKDAYS.length; i++) {
         recommendation[WEEKDAYS[i]] = sorted[i % sorted.length];
       }
