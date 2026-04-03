@@ -43,49 +43,75 @@ const router = createRouter().openapi(
   async (c) => {
     const { dishes: dishData } = c.req.valid('json');
 
-    let importedDishes = 0;
-    let importedVariants = 0;
-    let importedServeEvents = 0;
+    if (dishData.length === 0) {
+      return c.json(
+        { importedDishes: 0, importedVariants: 0, importedServeEvents: 0 },
+        HttpStatusCodes.OK,
+      );
+    }
 
-    for (const dish of dishData) {
-      const [insertedDish] = await database
-        .insert(dishes)
-        .values({
-          name: dish.name,
-          description: dish.description,
-          type: dish.type,
-        })
-        .returning();
+    // Assign new IDs upfront to remap foreign key relationships
+    const dishInserts = dishData.map(dish => ({
+      newId: crypto.randomUUID(),
+      dish,
+    }));
 
-      importedDishes++;
+    const variantInserts = dishInserts.flatMap(({ newId: newDishId, dish }) =>
+      (dish.variants ?? []).map(variant => ({
+        newId: crypto.randomUUID(),
+        newDishId,
+        variant,
+      })),
+    );
 
-      for (const variant of dish.variants ?? []) {
-        const [insertedVariant] = await database
-          .insert(dishVariants)
-          .values({
-            dishId: insertedDish.id,
-            name: variant.name,
-            description: variant.description,
-            recipe: variant.recipe,
-            isAvailableForRecommendations: variant.isAvailableForRecommendations,
-          })
-          .returning();
+    const serveEventInserts = variantInserts.flatMap(
+      ({ newId: newVariantId, variant }) =>
+        (variant.serveEvents ?? []).map(serveEvent => ({
+          newVariantId,
+          serveEvent,
+        })),
+    );
 
-        importedVariants++;
+    // Batch-insert all dishes
+    await database.insert(dishes).values(
+      dishInserts.map(({ newId, dish }) => ({
+        id: newId,
+        name: dish.name,
+        description: dish.description,
+        type: dish.type,
+      })),
+    );
 
-        for (const serveEvent of variant.serveEvents ?? []) {
-          await database.insert(serveEvents).values({
-            dishVariantId: insertedVariant.id,
-            servedAt: serveEvent.servedAt,
-          });
+    // Batch-insert all variants
+    if (variantInserts.length > 0) {
+      await database.insert(dishVariants).values(
+        variantInserts.map(({ newId, newDishId, variant }) => ({
+          id: newId,
+          dishId: newDishId,
+          name: variant.name,
+          description: variant.description,
+          recipe: variant.recipe,
+          isAvailableForRecommendations: variant.isAvailableForRecommendations,
+        })),
+      );
+    }
 
-          importedServeEvents++;
-        }
-      }
+    // Batch-insert all serve events
+    if (serveEventInserts.length > 0) {
+      await database.insert(serveEvents).values(
+        serveEventInserts.map(({ newVariantId, serveEvent }) => ({
+          dishVariantId: newVariantId,
+          servedAt: serveEvent.servedAt,
+        })),
+      );
     }
 
     return c.json(
-      { importedDishes, importedVariants, importedServeEvents },
+      {
+        importedDishes: dishInserts.length,
+        importedVariants: variantInserts.length,
+        importedServeEvents: serveEventInserts.length,
+      },
       HttpStatusCodes.OK,
     );
   },
