@@ -1,5 +1,5 @@
 import database from '#/database';
-import { selectDishesSchema } from '#/database/schema';
+import { selectDishesSchema, selectServeEventsSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { createRoute, z } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
@@ -8,19 +8,13 @@ import { jsonContent } from 'stoker/openapi/helpers';
 export const exportSchema = z.object({
   dishes: z.array(
     selectDishesSchema.extend({
-      variants: z
-        .array(
-          selectDishesSchema.shape.variants.unwrap().element.extend({
-            serveEvents: z.array(
-              z.object({
-                id: z.string(),
-                dishVariantId: z.string(),
-                servedAt: z.string().date(),
-              }),
-            ),
-          }),
-        )
-        .default([]),
+      variants: z.array(
+        selectDishesSchema.shape.variants.unwrap().element.extend({
+          serveEvents: z.array(
+            selectServeEventsSchema.omit({ dishVariant: true }),
+          ),
+        }),
+      ),
     }),
   ),
 });
