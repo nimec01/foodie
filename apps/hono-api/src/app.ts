@@ -9,8 +9,10 @@ import getDishDetails from '#/routes/get-dish-details.route';
 import index from '#/routes/index.route';
 import listDishes from '#/routes/list-dishes.route';
 import listServeEvents from '#/routes/list-serve-events.route';
+import nextWeekRecommendation from '#/routes/next-week-recommendation.route';
 import serveDishVariant from '#/routes/serve-dish-variant.route';
 import setDishVariantRecipe from '#/routes/set-dish-variant-recipe.route';
+import thisWeekDishes from '#/routes/this-week-dishes.route';
 import updateDishVariant from '#/routes/update-dish-variant.route';
 import updateDish from '#/routes/update-dish.route';
 import configureOpenApi from './lib/configure-openapi';
@@ -33,6 +35,8 @@ const routes = [
   deleteServeEvent,
   setDishVariantRecipe,
   deleteDishVariantRecipe,
+  thisWeekDishes,
+  nextWeekRecommendation,
   debugSentry,
 ] as const;
 
