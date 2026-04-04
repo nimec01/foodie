@@ -140,12 +140,9 @@ async function saveRecipe() {
       <section class="grow">
         <TiptapEditor
           :editor-content="parsedRecipe"
+          placeholder="Hier eingeben ..."
           @change="(json: string) => (editorJSON = json)"
-        >
-          <template #placeholder>
-            Hier eingeben ...
-          </template>
-        </TiptapEditor>
+        />
       </section>
       <section>
         <button class="btn btn-secondary" @click="saveRecipe">

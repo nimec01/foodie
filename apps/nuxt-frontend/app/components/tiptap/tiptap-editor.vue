@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { Placeholder } from '@tiptap/extension-placeholder';
 import { StarterKit } from '@tiptap/starter-kit';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
 
-const { editorContent, name, readonly } = defineProps<{
+const { editorContent, name, readonly, placeholder } = defineProps<{
   editorContent?: string;
   name?: string;
   readonly?: boolean;
+  placeholder?: string;
 }>();
 
 const emit = defineEmits<{
@@ -27,6 +29,9 @@ const editor = useEditor({
   content: parseContent(editorContent),
   extensions: [
     StarterKit,
+    Placeholder.configure({
+      placeholder: placeholder ?? '',
+    }),
   ],
   onUpdate: ({ editor: e }) => {
     emit('change', JSON.stringify(e.getJSON()));
@@ -56,18 +61,26 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
     >
       <TiptapEditorToolbar v-if="!readonly && editor" :editor="editor" />
       <input type="hidden" :name="name" :value="currentJSON">
-      <div class="relative grow">
+      <div
+        class="grow"
+        :class="{ 'cursor-text': !readonly }"
+        @click="editor?.commands.focus()"
+      >
         <EditorContent
           :editor="editor"
-          class="outline-none p-2 h-full w-full prose prose-sm max-w-none [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24"
+          class="outline-none p-2 h-full w-full prose prose-sm max-w-none [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24 [&_.tiptap>*:first-child]:mt-0"
         />
-        <div
-          v-if="!readonly && editor && editor.isEmpty"
-          class="absolute top-2 left-2 select-none pointer-events-none text-base-content/60"
-        >
-          <slot name="placeholder" />
-        </div>
       </div>
     </div>
   </ClientOnly>
 </template>
+
+<style>
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: oklch(var(--bc) / 0.4);
+  pointer-events: none;
+  height: 0;
+}
+</style>
