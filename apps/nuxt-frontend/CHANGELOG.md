@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.26
+
+### Patch Changes
+
+- Another try to fix the Docker build workflow
+- Updated dependencies
+  - @nimec/hono-api@0.0.26
+
 ## 0.0.25
 
 ### Patch Changes

@@ -67,7 +67,7 @@ jobs:
     name: Build Docker Image for API
     needs: convert-to-object
     if: fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api']
-    uses: docker/github-builder/.github/workflows/bake.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
+    uses: docker/github-builder/.github/workflows/build.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
     permissions:
       contents: write
       id-token: write
@@ -75,17 +75,22 @@ jobs:
     with:
       output: image
       push: true
-      target: api
-      meta-image: ghcr.io/nimec01/foodie/api
-      vars: |
-        VERSION=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
-        LATEST=true
+      platforms: linux/amd64,linux/arm64
+      context: .
+      file: ./dockerfiles/Dockerfile.hono-api
+      meta-images: ghcr.io/nimec01/foodie/api
+      meta-tags: |
+        type=ref,event=branch
+        type=ref,event=pr
+        type=semver,pattern={{version}}
+      meta-flavor: |
+        latest=true
 
   docker-frontend:
     name: Build Docker Image for Frontend
     needs: convert-to-object
     if: fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app']
-    uses: docker/github-builder/.github/workflows/bake.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
+    uses: docker/github-builder/.github/workflows/build.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
     permissions:
       contents: write
       id-token: write
@@ -93,10 +98,15 @@ jobs:
     with:
       output: image
       push: true
-      target: frontend
-      meta-image: ghcr.io/nimec01/foodie/frontend
-      vars: |
-        VERSION=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
-        LATEST=true
+      platforms: linux/amd64,linux/arm64
+      context: .
+      file: ./dockerfiles/Dockerfile.nuxt-frontend
+      meta-images: ghcr.io/nimec01/foodie/frontend
+      meta-tags: |
+        type=ref,event=branch
+        type=ref,event=pr
+        type=semver,pattern={{version}}
+      meta-flavor: |
+        latest=true
 
 
