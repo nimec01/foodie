@@ -14,7 +14,7 @@
   "packageRules": [
     {
       "matchPackageNames": [
-        "/^(@lexical/|lexical$)/",
+        "/^@tiptap\\//",
         "pnpm"
       ],
       "enabled": false

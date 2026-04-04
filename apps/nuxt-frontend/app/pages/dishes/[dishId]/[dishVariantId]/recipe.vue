@@ -82,11 +82,11 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
         Rezept für {{ dish?.name }} - {{ variantDetails?.name }}
       </h1>
       <section class="grow">
-        <LexicalEditor :readonly="true" :editor-state="parsedRecipe">
+        <TiptapEditor :readonly="true" :editor-content="parsedRecipe">
           <template #placeholder>
             Hier eingeben ...
           </template>
-        </LexicalEditor>
+        </TiptapEditor>
       </section>
       <section>
         <NuxtLink

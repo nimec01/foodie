@@ -1,7 +1,5 @@
 <script lang="ts" setup>
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
-import type { EditorState } from 'lexical';
-import { $getRoot } from 'lexical';
 
 const rpcClient = useRPC();
 
@@ -54,22 +52,12 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
   return variant.recipe;
 });
 
-const editorState = ref<EditorState | undefined>(undefined);
+const editorHTML = ref<string | undefined>(undefined);
 
 async function saveRecipe() {
-  const isEditorEmpty
-    = editorState.value?.read(() => {
-      const root = $getRoot();
-      if (root.getChildrenSize() === 0) {
-        return true;
-      }
-      const text = root.getTextContent().trim();
-      return text.length === 0;
-    }) ?? true;
+  const isEditorEmpty = !editorHTML.value || editorHTML.value === '<p></p>';
 
-  const recipe = isEditorEmpty
-    ? undefined
-    : JSON.stringify(editorState.value!.toJSON());
+  const recipe = isEditorEmpty ? undefined : editorHTML.value;
 
   if (recipe) {
     const response = await rpcClient['set-dish-variant-recipe'].$post({
@@ -133,14 +121,14 @@ async function saveRecipe() {
         Rezept für {{ dish?.name }} - {{ variantDetails?.name }}
       </h1>
       <section class="grow">
-        <LexicalEditor
-          :editor-state="parsedRecipe"
-          @change="(state: EditorState | undefined) => (editorState = state)"
+        <TiptapEditor
+          :editor-content="parsedRecipe"
+          @change="(html: string) => (editorHTML = html)"
         >
           <template #placeholder>
             Hier eingeben ...
           </template>
-        </LexicalEditor>
+        </TiptapEditor>
       </section>
       <section>
         <button class="btn btn-secondary" @click="saveRecipe">
