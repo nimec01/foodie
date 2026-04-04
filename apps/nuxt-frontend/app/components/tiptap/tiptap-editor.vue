@@ -69,7 +69,7 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
       >
         <EditorContent
           :editor="editor"
-          class="outline-none p-2 h-full w-full prose prose-sm max-w-none [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24 [&_.tiptap>*:first-child]:mt-0"
+          class="outline-none p-2 h-full w-full prose prose-sm leading-none max-w-none text-base [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24 [&_.tiptap>*:first-child]:mt-0"
         />
       </div>
     </div>
