@@ -1,5 +1,12 @@
 # @nimec/hono-api
 
+## 0.0.24
+
+### Patch Changes
+
+- 899654d: Replace custom Docker build workflow with Docker-maintained reusable workflow
+- 26b6e33: add /export and /import routes for JSON data transfer
+
 ## 0.0.15
 
 ### Patch Changes

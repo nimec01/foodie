@@ -1,5 +1,19 @@
 # @nimec/nuxt-app
 
+## 0.0.24
+
+### Patch Changes
+
+- 116a736: add more form descriptions
+- ebdf4ff: Fix: unchecking "Nach Erstellung schließen" in add history dialog no longer resets the selected date
+- e244033: use daisyui native select
+- ed83569: replace Lexical with Tiptap rich text editor
+- 899654d: Replace custom Docker build workflow with Docker-maintained reusable workflow
+- 1f3010d: Make previous page links not take full width
+- Updated dependencies [899654d]
+- Updated dependencies [26b6e33]
+  - @nimec/hono-api@0.0.24
+
 ## 0.0.23
 
 ### Patch Changes
