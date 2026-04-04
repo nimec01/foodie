@@ -10,8 +10,10 @@ const emit = defineEmits<{
 
 <template>
   <button
+    type="button"
     class="btn btn-ghost btn-sm btn-square w-7 h-7"
     :class="{ 'btn-active': !!active }"
+    @mousedown.prevent
     @click="emit('click')"
   >
     <slot />

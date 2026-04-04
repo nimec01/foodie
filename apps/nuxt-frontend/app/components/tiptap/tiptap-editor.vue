@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Underline } from '@tiptap/extension-underline';
 import { StarterKit } from '@tiptap/starter-kit';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
 
@@ -28,7 +27,6 @@ const editor = useEditor({
   content: parseContent(editorContent),
   extensions: [
     StarterKit,
-    Underline,
   ],
   onUpdate: ({ editor: e }) => {
     emit('change', JSON.stringify(e.getJSON()));
