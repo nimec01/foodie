@@ -20,7 +20,7 @@ target "api" {
   platforms  = ["linux/amd64", "linux/arm64"]
   tags = concat(
     ["${REGISTRY}/foodie/api:${VERSION}"],
-    LATEST ? ["${REGISTRY}/foodie-api:latest"] : []
+    LATEST ? ["${REGISTRY}/foodie/api:latest"] : []
   )
 }
 
@@ -30,6 +30,6 @@ target "frontend" {
   platforms  = ["linux/amd64", "linux/arm64"]
   tags = concat(
     ["${REGISTRY}/foodie/frontend:${VERSION}"],
-    LATEST ? ["${REGISTRY}/foodie-frontend:latest"] : []
+    LATEST ? ["${REGISTRY}/foodie/frontend:latest"] : []
   )
 }
