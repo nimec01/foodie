@@ -5,7 +5,9 @@ import deleteDishVariantRecipe from '#/routes/delete-dish-variant-recipe.route';
 import deleteDishVariant from '#/routes/delete-dish-variant.route';
 import deleteDish from '#/routes/delete-dish.route';
 import deleteServeEvent from '#/routes/delete-serve-event.route';
+import exportData from '#/routes/export.route';
 import getDishDetails from '#/routes/get-dish-details.route';
+import importData from '#/routes/import.route';
 import index from '#/routes/index.route';
 import listDishes from '#/routes/list-dishes.route';
 import listServeEvents from '#/routes/list-serve-events.route';
@@ -33,6 +35,8 @@ const routes = [
   deleteServeEvent,
   setDishVariantRecipe,
   deleteDishVariantRecipe,
+  exportData,
+  importData,
   debugSentry,
 ] as const;
 
