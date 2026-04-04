@@ -11,7 +11,7 @@ const { editor } = defineProps<{
     class="bg-base-200/20 rounded-t-lg border-b border-gray-200 p-2 flex gap-1"
   >
     <TiptapToolbarButton
-      :active="editor.isActive('heading', { level: 1 }) === false && editor.isActive('heading', { level: 2 }) === false && editor.isActive('heading', { level: 3 }) === false"
+      :active="!editor.isActive('heading')"
       @click="editor.chain().focus().setParagraph().run()"
     >
       <span class="font-normal">N</span>
