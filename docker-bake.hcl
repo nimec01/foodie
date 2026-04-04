@@ -2,11 +2,7 @@ variable "REGISTRY" {
   default = "ghcr.io/nimec01"
 }
 
-variable "API_VERSION" {
-  default = "dev"
-}
-
-variable "FRONTEND_VERSION" {
+variable "VERSION" {
   default = "dev"
 }
 
@@ -23,7 +19,7 @@ target "api" {
   dockerfile = "./dockerfiles/Dockerfile.hono-api"
   platforms  = ["linux/amd64", "linux/arm64"]
   tags = concat(
-    ["${REGISTRY}/foodie-api:${API_VERSION}"],
+    ["${REGISTRY}/foodie/api:${VERSION}"],
     LATEST ? ["${REGISTRY}/foodie-api:latest"] : []
   )
 }
@@ -33,7 +29,7 @@ target "frontend" {
   dockerfile = "./dockerfiles/Dockerfile.nuxt-frontend"
   platforms  = ["linux/amd64", "linux/arm64"]
   tags = concat(
-    ["${REGISTRY}/foodie-frontend:${FRONTEND_VERSION}"],
+    ["${REGISTRY}/foodie/frontend:${VERSION}"],
     LATEST ? ["${REGISTRY}/foodie-frontend:latest"] : []
   )
 }
