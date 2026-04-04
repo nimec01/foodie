@@ -76,6 +76,7 @@ jobs:
       output: image
       push: true
       target: api
+      meta-image: ghcr.io/nimec01/foodie/api
       vars: |
         VERSION=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
         LATEST=true
@@ -93,6 +94,7 @@ jobs:
       output: image
       push: true
       target: frontend
+      meta-image: ghcr.io/nimec01/foodie/frontend
       vars: |
         VERSION=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
         LATEST=true

@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.25
+
+### Patch Changes
+
+- Fix Docker build workflow
+
 ## 0.0.24
 
 ### Patch Changes

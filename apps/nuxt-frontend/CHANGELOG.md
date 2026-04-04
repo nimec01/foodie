@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.25
+
+### Patch Changes
+
+- Fix Docker build workflow
+- Updated dependencies
+  - @nimec/hono-api@0.0.25
+
 ## 0.0.24
 
 ### Patch Changes
