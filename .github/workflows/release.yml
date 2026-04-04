@@ -85,6 +85,11 @@ jobs:
         type=semver,pattern={{version}}
       meta-flavor: |
         latest=true
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: nimec01
+          password: ${{ secrets.GITHUB_TOKEN }}
 
   docker-frontend:
     name: Build Docker Image for Frontend
@@ -108,5 +113,10 @@ jobs:
         type=semver,pattern={{version}}
       meta-flavor: |
         latest=true
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: nimec01
+          password: ${{ secrets.GITHUB_TOKEN }}
 
 

@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.27
+
+### Patch Changes
+
+- 4bed3dd: Another try to fix Docker build workflow v2
+- Updated dependencies [4bed3dd]
+  - @nimec/hono-api@0.0.27
+
 ## 0.0.26
 
 ### Patch Changes
