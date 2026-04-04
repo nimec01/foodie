@@ -24,6 +24,7 @@
     "@nuxt/fonts": "^0.14.0",
     "@nuxt/image": "^2.0.0",
     "@sentry/nuxt": "^10.46.0",
+    "@tailwindcss/typography": "0.5.19",
     "@tailwindcss/vite": "^4.2.2",
     "@tiptap/extension-underline": "3.22.0",
     "@tiptap/pm": "3.22.0",
