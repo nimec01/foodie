@@ -1,5 +1,4 @@
 import { serve } from '@hono/node-server';
-import { init as sentryInit } from '@sentry/node';
 import packageJSON from '../package.json' with { type: 'json' };
 import app from './app';
 import { backupDatabase, migrateDatabase } from './database/migrate';
@@ -21,12 +20,6 @@ async function prepareProduction() {
     await backupDatabase();
     await migrateDatabase();
   }
-
-  sentryInit({
-    dsn: environment.SENTRY_DSN,
-    environment: 'production',
-    release: packageJSON.version,
-  });
 }
 
 async function run() {

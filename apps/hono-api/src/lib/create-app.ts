@@ -2,7 +2,6 @@ import type { AppBindings } from './types';
 import environment from '#/environment';
 import { loggingMiddleware } from '#/middlewares/logger';
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { captureException } from '@sentry/node';
 import { cors } from 'hono/cors';
 import { requestId } from 'hono/request-id';
 import { notFound, onError, serveEmojiFavicon } from 'stoker/middlewares';
@@ -23,7 +22,6 @@ export default function createApp() {
   app.notFound(notFound);
 
   app.onError((error, context) => {
-    captureException(error);
     return onError(error, context);
   });
 

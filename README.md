@@ -138,7 +138,7 @@ cd ../..
 pnpm build
 ```
 
-> **Note**: You may see warnings about Google Fonts, Sentry, or Sharp during the build. These are expected in development and don't affect functionality.
+> **Note**: You may see warnings about Google Fonts or Sharp during the build. These are expected in development and don't affect functionality.
 
 ## Development
 

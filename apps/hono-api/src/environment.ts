@@ -44,16 +44,6 @@ const EnvironmentSchema = z
 
         return [];
       }),
-    SENTRY_DSN: z.url().optional(),
-  })
-  .check((context) => {
-    if (context.value.NODE_ENV === 'production' && !context.value.SENTRY_DSN) {
-      context.issues.push({
-        code: 'custom',
-        message: 'SENTRY_DSN must be defined in production',
-        input: context.value,
-      });
-    }
   });
 
 export type Environment = z.infer<typeof EnvironmentSchema>;

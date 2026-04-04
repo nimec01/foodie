@@ -17,7 +17,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:9999/',
-      sentryDsn: process.env.NUXT_PUBLIC_SENTRY_DSN || '',
     },
   },
   appConfig: {
@@ -32,7 +31,6 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/fonts',
     'notivue/nuxt',
-    '@sentry/nuxt/module',
     '@vueuse/nuxt',
   ],
   notivue: {
@@ -59,18 +57,6 @@ export default defineNuxtConfig({
       ],
     },
   },
-  sentry: process.env.SENTRY_AUTH_TOKEN
-    ? {
-        sourceMapsUploadOptions: {
-          org: 'nimec',
-          project: 'foodie-frontend',
-          authToken: process.env.SENTRY_AUTH_TOKEN,
-          release: {
-            name: packageJSON.version,
-          },
-        },
-      }
-    : undefined,
   eslint: {
     config: {
       standalone: false,

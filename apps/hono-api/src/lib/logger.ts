@@ -17,5 +17,4 @@ export function logEnvironment() {
   logger.debug(`DATA_DIRECTORY=${environment.DATA_DIRECTORY}`);
   logger.debug(`DATABASE_URL=${environment.DATABASE_URL}`);
   logger.debug(`ALLOWED_ORIGINS=${environment.ALLOWED_ORIGINS}`);
-  logger.debug(`SENTRY_DSN=${environment.SENTRY_DSN}`);
 }
