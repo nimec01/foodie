@@ -167,7 +167,6 @@ npx drizzle-kit studio
 
 #### Build Failures
 - **Fonts error**: Expected network error for Google Fonts in sandboxed environments - does not affect functionality
-- **Sentry warnings**: Expected when `SENTRY_AUTH_TOKEN` is not provided - does not affect build
 - **Sharp warnings**: Expected native binary warnings - does not affect functionality
 
 #### Development Server Issues
