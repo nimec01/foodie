@@ -1,7 +1,5 @@
 <script lang="ts" setup>
 import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
-import type { EditorState } from 'lexical';
-import { $getRoot } from 'lexical';
 
 const rpcClient = useRPC();
 
@@ -54,22 +52,29 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
   return variant.recipe;
 });
 
-const editorState = ref<EditorState | undefined>(undefined);
+const editorJSON = ref<string | undefined>(undefined);
+
+function isEditorEmpty(jsonString: string | undefined): boolean {
+  if (!jsonString)
+    return true;
+  try {
+    const doc = JSON.parse(jsonString) as { content?: unknown[] };
+    const hasText = (node: unknown): boolean => {
+      if (!node || typeof node !== 'object')
+        return false;
+      const n = node as { text?: string; content?: unknown[] };
+      if (n.text?.trim())
+        return true;
+      return n.content?.some(hasText) ?? false;
+    };
+    return !hasText(doc);
+  } catch {
+    return true;
+  }
+}
 
 async function saveRecipe() {
-  const isEditorEmpty
-    = editorState.value?.read(() => {
-      const root = $getRoot();
-      if (root.getChildrenSize() === 0) {
-        return true;
-      }
-      const text = root.getTextContent().trim();
-      return text.length === 0;
-    }) ?? true;
-
-  const recipe = isEditorEmpty
-    ? undefined
-    : JSON.stringify(editorState.value!.toJSON());
+  const recipe = isEditorEmpty(editorJSON.value) ? undefined : editorJSON.value;
 
   if (recipe) {
     const response = await rpcClient['set-dish-variant-recipe'].$post({
@@ -133,14 +138,11 @@ async function saveRecipe() {
         Rezept für {{ dish?.name }} - {{ variantDetails?.name }}
       </h1>
       <section class="grow">
-        <LexicalEditor
-          :editor-state="parsedRecipe"
-          @change="(state: EditorState | undefined) => (editorState = state)"
-        >
-          <template #placeholder>
-            Hier eingeben ...
-          </template>
-        </LexicalEditor>
+        <TiptapEditor
+          :editor-content="parsedRecipe"
+          placeholder="Hier eingeben ..."
+          @change="(json: string) => (editorJSON = json)"
+        />
       </section>
       <section>
         <button class="btn btn-secondary" @click="saveRecipe">
