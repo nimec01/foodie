@@ -64,6 +64,7 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
       <div
         class="grow"
         :class="{ 'cursor-text': !readonly }"
+        :tabindex="!readonly ? -1 : undefined"
         @click="editor?.commands.focus()"
       >
         <EditorContent
@@ -75,8 +76,8 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
   </ClientOnly>
 </template>
 
-<style>
-.tiptap p.is-editor-empty:first-child::before {
+<style scoped>
+:deep(.tiptap p.is-editor-empty:first-child::before) {
   content: attr(data-placeholder);
   float: left;
   color: oklch(var(--bc) / 0.4);
