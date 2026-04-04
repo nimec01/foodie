@@ -67,7 +67,7 @@ jobs:
     name: Build Docker Image for API
     needs: convert-to-object
     if: fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api']
-    uses: docker/github-builder/.github/workflows/bake.yml@v1
+    uses: docker/github-builder/.github/workflows/bake.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
     permissions:
       contents: write
       id-token: write
@@ -84,7 +84,7 @@ jobs:
     name: Build Docker Image for Frontend
     needs: convert-to-object
     if: fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app']
-    uses: docker/github-builder/.github/workflows/bake.yml@v1
+    uses: docker/github-builder/.github/workflows/bake.yml@2497a7d1e7d8683af4949c9d6d62012bc16ed59c # v1
     permissions:
       contents: write
       id-token: write
