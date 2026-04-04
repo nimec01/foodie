@@ -80,9 +80,8 @@ jobs:
       file: ./dockerfiles/Dockerfile.hono-api
       meta-images: ghcr.io/nimec01/foodie/api
       meta-tags: |
-        type=ref,event=branch
-        type=ref,event=pr
-        type=semver,pattern={{version}}
+        type=sha
+        type=pep440,pattern={{version}},value=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/hono-api'] }}
       meta-flavor: |
         latest=true
     secrets:
@@ -108,9 +107,8 @@ jobs:
       file: ./dockerfiles/Dockerfile.nuxt-frontend
       meta-images: ghcr.io/nimec01/foodie/frontend
       meta-tags: |
-        type=ref,event=branch
-        type=ref,event=pr
-        type=semver,pattern={{version}}
+        type=sha
+        type=pep440,pattern={{version}},value=${{ fromJSON(needs.convert-to-object.outputs.packagesRecord)['@nimec/nuxt-app'] }}
       meta-flavor: |
         latest=true
     secrets:
