@@ -24,7 +24,6 @@
     "@hono/zod-openapi": "^1.2.4",
     "@libsql/client": "^0.17.2",
     "@scalar/hono-api-reference": "^0.10.5",
-    "@sentry/node": "^10.46.0",
     "date-fns": "^4.1.0",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",

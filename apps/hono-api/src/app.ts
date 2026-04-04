@@ -1,6 +1,5 @@
 import addDishVariant from '#/routes/add-dish-variant.route';
 import createDish from '#/routes/create-dish.route';
-import debugSentry from '#/routes/debug-sentry.route';
 import deleteDishVariantRecipe from '#/routes/delete-dish-variant-recipe.route';
 import deleteDishVariant from '#/routes/delete-dish-variant.route';
 import deleteDish from '#/routes/delete-dish.route';
@@ -37,7 +36,6 @@ const routes = [
   deleteDishVariantRecipe,
   exportData,
   importData,
-  debugSentry,
 ] as const;
 
 configureOpenApi(app);
