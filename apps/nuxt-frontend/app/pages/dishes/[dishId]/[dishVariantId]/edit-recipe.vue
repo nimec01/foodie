@@ -52,12 +52,29 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
   return variant.recipe;
 });
 
-const editorHTML = ref<string | undefined>(undefined);
+const editorJSON = ref<string | undefined>(undefined);
+
+function isEditorEmpty(jsonString: string | undefined): boolean {
+  if (!jsonString)
+    return true;
+  try {
+    const doc = JSON.parse(jsonString) as { content?: unknown[] };
+    const hasText = (node: unknown): boolean => {
+      if (!node || typeof node !== 'object')
+        return false;
+      const n = node as { text?: string; content?: unknown[] };
+      if (n.text?.trim())
+        return true;
+      return n.content?.some(hasText) ?? false;
+    };
+    return !hasText(doc);
+  } catch {
+    return true;
+  }
+}
 
 async function saveRecipe() {
-  const isEditorEmpty = !editorHTML.value || editorHTML.value === '<p></p>';
-
-  const recipe = isEditorEmpty ? undefined : editorHTML.value;
+  const recipe = isEditorEmpty(editorJSON.value) ? undefined : editorJSON.value;
 
   if (recipe) {
     const response = await rpcClient['set-dish-variant-recipe'].$post({
@@ -123,7 +140,7 @@ async function saveRecipe() {
       <section class="grow">
         <TiptapEditor
           :editor-content="parsedRecipe"
-          @change="(html: string) => (editorHTML = html)"
+          @change="(json: string) => (editorJSON = json)"
         >
           <template #placeholder>
             Hier eingeben ...

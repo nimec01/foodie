@@ -10,26 +10,36 @@ const { editorContent, name, readonly } = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (event: 'change', html: string): void;
+  (event: 'change', json: string): void;
 }>();
+
+function parseContent(content?: string) {
+  if (!content)
+    return undefined;
+  try {
+    return JSON.parse(content);
+  } catch {
+    return content;
+  }
+}
 
 const editor = useEditor({
   editable: !readonly,
-  content: editorContent,
+  content: parseContent(editorContent),
   extensions: [
     StarterKit,
     Underline,
   ],
   onUpdate: ({ editor: e }) => {
-    emit('change', e.getHTML());
+    emit('change', JSON.stringify(e.getJSON()));
   },
 });
 
 watch(
   () => editorContent,
   (newContent) => {
-    if (editor.value && newContent !== editor.value.getHTML()) {
-      editor.value.commands.setContent(newContent ?? '', { emitUpdate: false });
+    if (editor.value) {
+      editor.value.commands.setContent(parseContent(newContent) ?? '', { emitUpdate: false });
     }
   },
 );
@@ -38,7 +48,7 @@ onBeforeUnmount(() => {
   editor.value?.destroy();
 });
 
-const currentHTML = computed(() => editor.value?.getHTML() ?? '');
+const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.getJSON()) : '');
 </script>
 
 <template>
@@ -47,7 +57,7 @@ const currentHTML = computed(() => editor.value?.getHTML() ?? '');
       class="border rounded-field border-gray-200 h-full w-full flex flex-col bg-base-100 text-base-content"
     >
       <TiptapEditorToolbar v-if="!readonly && editor" :editor="editor" />
-      <input type="hidden" :name="name" :value="currentHTML">
+      <input type="hidden" :name="name" :value="currentJSON">
       <div class="relative grow">
         <EditorContent
           :editor="editor"
