@@ -2,7 +2,7 @@
 import type { Dish } from '@nimec/hono-api';
 import { useVfm, VueFinalModal } from 'vue-final-modal';
 
-const { dishes } = defineProps<{
+const { dishes, defaultDate } = defineProps<{
   dishes: Dish[];
   defaultDate?: string;
 }>();
@@ -31,6 +31,12 @@ const variants = computed(() =>
 );
 
 const closeSwitch = ref(true);
+
+const selectedDate = ref(defaultDate ?? '');
+
+watch(() => defaultDate, (val) => {
+  selectedDate.value = val ?? '';
+});
 
 function handleFormSubmission(event: Event) {
   const formElement = event.target as HTMLFormElement;
@@ -73,10 +79,10 @@ function handleFormSubmission(event: Event) {
                 Datum
               </legend>
               <input
+                v-model="selectedDate"
                 type="date"
                 name="date"
                 class="input w-full"
-                :value="defaultDate"
                 required
               >
               <div class="fieldset-label">
