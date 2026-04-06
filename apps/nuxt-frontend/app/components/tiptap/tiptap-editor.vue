@@ -1,6 +1,15 @@
 <script setup lang="ts">
+import Bold from '@tiptap/extension-bold';
+import Document from '@tiptap/extension-document';
+import Heading from '@tiptap/extension-heading';
+import Italic from '@tiptap/extension-italic';
+import { BulletList, ListItem, ListKeymap, OrderedList } from '@tiptap/extension-list';
+import Paragraph from '@tiptap/extension-paragraph';
 import { Placeholder } from '@tiptap/extension-placeholder';
-import { StarterKit } from '@tiptap/starter-kit';
+import Strike from '@tiptap/extension-strike';
+import Text from '@tiptap/extension-text';
+import Underline from '@tiptap/extension-underline';
+import { TrailingNode, UndoRedo } from '@tiptap/extensions';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
 
 const { editorContent, name, readonly, placeholder } = defineProps<{
@@ -28,7 +37,20 @@ const editor = useEditor({
   editable: !readonly,
   content: parseContent(editorContent),
   extensions: [
-    StarterKit,
+    BulletList,
+    Document,
+    Heading,
+    OrderedList,
+    Paragraph,
+    Text,
+    Bold,
+    Italic,
+    Strike,
+    Underline,
+    UndoRedo,
+    ListItem,
+    ListKeymap,
+    TrailingNode,
     Placeholder.configure({
       placeholder: placeholder ?? '',
     }),
@@ -93,5 +115,20 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
 :deep(.tiptap ul) {
   list-style: disc;
   padding-left: 1rem;
+}
+
+:deep(.tiptap h1) {
+  font-size: 1.75em;
+  font-weight: bold;
+}
+
+:deep(.tiptap h2) {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+:deep(.tiptap h3) {
+  font-size: 1.25em;
+  font-weight: bold;
 }
 </style>
