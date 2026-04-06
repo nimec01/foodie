@@ -69,7 +69,7 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
       >
         <EditorContent
           :editor="editor"
-          class="outline-none p-2 h-full w-full prose prose-sm leading-none max-w-none text-base [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24 [&_.tiptap>*:first-child]:mt-0"
+          class="outline-none p-2 h-full w-full max-w-none text-base [&_.tiptap]:outline-none [&_.tiptap]:h-full [&_.tiptap]:min-h-24"
         />
       </div>
     </div>
@@ -83,5 +83,15 @@ const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.ge
   color: oklch(var(--bc) / 0.4);
   pointer-events: none;
   height: 0;
+}
+
+:deep(.tiptap ol) {
+  list-style: decimal;
+  padding-left: 1rem;
+}
+
+:deep(.tiptap ul) {
+  list-style: disc;
+  padding-left: 1rem;
 }
 </style>
