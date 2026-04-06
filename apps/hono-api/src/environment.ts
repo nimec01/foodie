@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 config({
   quiet: true,
+  ignore: ['MISSING_ENV_FILE'],
 });
 
 const EnvironmentSchema = z
