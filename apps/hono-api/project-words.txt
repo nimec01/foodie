@@ -1,3 +1,0 @@
-dotenvx
-libsql
-nimec

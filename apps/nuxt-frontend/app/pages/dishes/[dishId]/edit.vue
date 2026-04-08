@@ -43,10 +43,8 @@ async function handleSubmit({ name, type, description }: {
   });
 
   if (response.ok) {
-    // eslint-disable-next-line @cspell/spellchecker
     push.success('Gericht wurde erfolgreich erstellt.');
   } else {
-    // eslint-disable-next-line @cspell/spellchecker
     push.error('Gericht konnte nicht erstellt werden.');
   }
 }

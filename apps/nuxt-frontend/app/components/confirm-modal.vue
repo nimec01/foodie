@@ -31,11 +31,9 @@ const emit = defineEmits<{
               class="btn btn-success shadow-none"
               @click="emit('confirm')"
             >
-              <!-- eslint-disable-next-line @cspell/spellchecker -->
               {{ confirmButtonText ?? 'Bestätigen' }}
             </button>
             <button class="btn btn-error shadow-none" @click="() => close()">
-              <!-- eslint-disable-next-line @cspell/spellchecker -->
               {{ cancelButtonText ?? 'Abbrechen' }}
             </button>
           </div>

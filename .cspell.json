@@ -1,0 +1,15 @@
+{
+  "version": "0.2",
+  "import": [
+    "@cspell/dict-de-de/cspell-ext.json"
+  ],
+  "language": "en, de",
+  "dictionaries": ["allowed-words"],
+  "dictionaryDefinitions": [
+    {
+      "name": "allowed-words",
+      "path": "./allowedWords.txt",
+      "addWords": true
+    }
+  ],
+}

@@ -106,7 +106,6 @@ async function handleReset() {
     </div>
     <div class="mt-4 flex gap-2">
       <button type="submit" class="btn btn-primary">
-        <!-- eslint-disable-next-line @cspell/spellchecker -->
         {{ type === "create" ? "Erstellen" : "Speichern" }}
       </button>
       <button type="button" class="btn btn-soft btn-secondary" @click="handleReset">

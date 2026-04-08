@@ -91,11 +91,9 @@ async function handleAddDishVariantCreation({
   });
 
   if (response.ok) {
-    // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtshistorie erfolgreich erstellt');
     await refreshEvents();
   } else {
-    // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtshistorie');
   }
 }
@@ -174,13 +172,13 @@ const calendarOptions: CalendarOptions = {
   eventTextColor: 'var(--color-secondary-content)',
   eventClick: async (event) => {
     const accepted = await confirm({
-      // eslint-disable-next-line @cspell/spellchecker
+
       title: 'Gerichtshistorie löschen?',
-      // eslint-disable-next-line @cspell/spellchecker
+
       message: `Möchten Sie die Servierung <span class="font-bold">${event.event.title}</span> am <span class="font-bold">${formatDate(event.event.start, 'de-DE')}</span> wirklich löschen?`,
-      // eslint-disable-next-line @cspell/spellchecker
+
       confirmButtonText: 'Ja, löschen.',
-      // eslint-disable-next-line @cspell/spellchecker
+
       cancelButtonText: 'Abbrechen',
     });
 
@@ -192,12 +190,10 @@ const calendarOptions: CalendarOptions = {
       });
 
       if (response.ok) {
-        // eslint-disable-next-line @cspell/spellchecker
         push.success('Gerichtshistorie erfolgreich gelöscht');
         await refreshEvents();
         event.event.remove();
       } else {
-        // eslint-disable-next-line @cspell/spellchecker
         push.error('Fehler beim Löschen der Gerichtshistorie');
       }
     }

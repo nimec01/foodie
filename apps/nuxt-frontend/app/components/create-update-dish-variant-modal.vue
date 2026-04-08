@@ -67,7 +67,6 @@ watch(() => variant, (newVariant) => {
           </button>
           <form @submit.prevent="handleFormSubmission">
             <h3 class="text-lg font-bold">
-              <!-- eslint-disable-next-line @cspell/spellchecker -->
               Gerichtsvariante {{ type === 'create' ? 'erstellen' : 'bearbeiten' }}
             </h3>
             <fieldset class="fieldset">
@@ -118,7 +117,6 @@ watch(() => variant, (newVariant) => {
             </fieldset>
             <div class="mt-2 flex gap-2">
               <button type="submit" class="btn btn-primary">
-                <!-- eslint-disable-next-line @cspell/spellchecker -->
                 {{ type === 'create' ? 'Erstellen' : 'Speichern' }}
               </button>
               <button type="button" class="btn btn-soft btn-secondary" @click="handleFormReset">

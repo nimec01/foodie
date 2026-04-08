@@ -85,10 +85,8 @@ async function saveRecipe() {
     });
 
     if (response.ok) {
-      // eslint-disable-next-line @cspell/spellchecker
       push.success('Rezept wurde erfolgreich gespeichert.');
     } else {
-      // eslint-disable-next-line @cspell/spellchecker
       push.error('Rezept konnte nicht gespeichert werden.');
     }
   } else {
@@ -99,10 +97,8 @@ async function saveRecipe() {
     });
 
     if (response.ok) {
-      // eslint-disable-next-line @cspell/spellchecker
       push.success('Rezept wurde erfolgreich gelöscht.');
     } else {
-      // eslint-disable-next-line @cspell/spellchecker
       push.error('Rezept konnte nicht gelöscht werden.');
     }
   }

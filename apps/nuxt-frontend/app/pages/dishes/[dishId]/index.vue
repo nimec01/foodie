@@ -46,13 +46,13 @@ const serveHistory = computed(() =>
 
 async function handleDishDeletion() {
   const accepted = await confirm({
-    // eslint-disable-next-line @cspell/spellchecker
+
     title: 'Bist du dir sicher?',
-    // eslint-disable-next-line @cspell/spellchecker
+
     message: `Möchtest du wirklich das Gericht <span class="font-bold">${dish.value!.name}</span> löschen?`,
-    // eslint-disable-next-line @cspell/spellchecker
+
     confirmButtonText: 'Ja, löschen',
-    // eslint-disable-next-line @cspell/spellchecker
+
     cancelButtonText: 'Abbrechen',
   });
 
@@ -65,10 +65,9 @@ async function handleDishDeletion() {
 
     if (response.ok) {
       await navigateTo('/dishes');
-      // eslint-disable-next-line @cspell/spellchecker
+
       push.success('Gericht erfolgreich gelöscht');
     } else {
-      // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen des Gerichts');
     }
   }
@@ -93,11 +92,9 @@ async function handleVariantCreation({
   });
 
   if (response.ok) {
-    // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich erstellt');
     await refreshDishDetails();
   } else {
-    // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Erstellen der Gerichtsvariante');
   }
 }
@@ -123,24 +120,22 @@ async function handleVariantUpdate(variantId: string, {
   });
 
   if (response.ok) {
-    // eslint-disable-next-line @cspell/spellchecker
     push.success('Gerichtsvariante erfolgreich geändert');
     await refreshDishDetails();
   } else {
-    // eslint-disable-next-line @cspell/spellchecker
     push.error('Fehler beim Ändern der Gerichtsvariante');
   }
 }
 
 async function handleVariantDeletion(dishVariant: DishVariant) {
   const accepted = await confirm({
-    // eslint-disable-next-line @cspell/spellchecker
+
     title: 'Bist du dir sicher?',
-    // eslint-disable-next-line @cspell/spellchecker
+
     message: `Möchtest du wirklich die Variante <span class="font-bold">${dishVariant.name}</span> löschen?`,
-    // eslint-disable-next-line @cspell/spellchecker
+
     confirmButtonText: 'Ja, löschen',
-    // eslint-disable-next-line @cspell/spellchecker
+
     cancelButtonText: 'Abbrechen',
   });
 
@@ -152,11 +147,9 @@ async function handleVariantDeletion(dishVariant: DishVariant) {
     });
 
     if (response.ok) {
-      // eslint-disable-next-line @cspell/spellchecker
       push.success('Variante erfolgreich gelöscht');
       await refreshDishDetails();
     } else {
-      // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Variante');
     }
   }
@@ -168,13 +161,13 @@ async function handleServeEventDeletion(serveEvent: {
   id: string;
 }) {
   const accepted = await confirm({
-    // eslint-disable-next-line @cspell/spellchecker
+
     title: 'Bist du dir sicher?',
-    // eslint-disable-next-line @cspell/spellchecker
+
     message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${formatDate(serveEvent.date, 'de-DE')}</span> löschen?`,
-    // eslint-disable-next-line @cspell/spellchecker
+
     confirmButtonText: 'Ja, löschen',
-    // eslint-disable-next-line @cspell/spellchecker
+
     cancelButtonText: 'Abbrechen',
   });
 
@@ -186,11 +179,9 @@ async function handleServeEventDeletion(serveEvent: {
     });
 
     if (response.ok) {
-      // eslint-disable-next-line @cspell/spellchecker
       push.success('Gerichtshistorie erfolgreich gelöscht');
       await refreshDishDetails();
     } else {
-      // eslint-disable-next-line @cspell/spellchecker
       push.error('Fehler beim Löschen der Gerichtshistorie');
     }
   }
