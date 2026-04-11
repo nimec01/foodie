@@ -135,6 +135,7 @@ const router = createRouter().openapi(
         ...d,
         variants: includeVariants ? d.variants : undefined,
         lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,
+        variantAmount: d.variants.length,
       })),
     );
   },
