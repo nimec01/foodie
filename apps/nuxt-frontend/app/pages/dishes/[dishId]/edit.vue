@@ -51,7 +51,7 @@ async function handleSubmit({ name, type, description }: {
 </script>
 
 <template>
-  <div>
+  <div class="@container container mx-auto p-6 min-h-full">
     <PreviousPageLink :to="`/dishes/${params.dishId}`">
       Zurück
     </PreviousPageLink>

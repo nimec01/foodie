@@ -58,7 +58,7 @@ const sortOptions = [
 </script>
 
 <template>
-  <main class="@container flex flex-col max-h-full">
+  <main class="@container container mx-auto p-6 min-h-full">
     <Head>
       <Title>Foodie - Gerichte</Title>
     </Head>

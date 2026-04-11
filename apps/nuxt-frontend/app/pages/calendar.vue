@@ -225,7 +225,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="h-full flex flex-col gap-2 @container">
+  <main class="container mx-auto p-6 flex flex-col gap-2 @container">
     <Head>
       <Title>Foodie - Kalender</Title>
     </Head>

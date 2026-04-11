@@ -220,7 +220,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
 </script>
 
 <template>
-  <div>
+  <div class="@container container mx-auto p-6 min-h-full">
     <Head>
       <Title v-if="dish">
         Foodie - {{ dish.name }}

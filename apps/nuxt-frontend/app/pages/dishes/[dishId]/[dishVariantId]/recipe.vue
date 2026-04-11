@@ -54,7 +54,7 @@ const parsedRecipe: ComputedRef<string | undefined> = computed(() => {
 </script>
 
 <template>
-  <div class="h-full flex flex-col ">
+  <div class="@container container mx-auto p-6 h-full flex flex-col">
     <PreviousPageLink :to="`/dishes/${params.dishId}`">
       Zurück
     </PreviousPageLink>

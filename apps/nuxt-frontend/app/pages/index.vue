@@ -1,5 +1,5 @@
 <template>
-  <main class="@container flex flex-col max-h-full">
+  <main class="@container p-4 flex flex-col max-h-full">
     <Head>
       <Title>Foodie</Title>
     </Head>
