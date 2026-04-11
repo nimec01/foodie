@@ -4,7 +4,8 @@ import { useConfirm } from '#imports';
 
 import { useModal } from 'vue-final-modal';
 import CreateUpdateDishVariantModal from '~/components/create-update-dish-variant-modal.vue';
-import { formatDate } from '~/lib/utility';
+import ServeEventList from '~/components/dish/serve-event-list.vue';
+import DishVariantDetailsSmall from '~/components/dish/variant/dish-variant-details-small.vue';
 
 const rpcClient = useRPC();
 
@@ -73,6 +74,24 @@ async function handleDishDeletion() {
   }
 }
 
+const { open: openDishVariantMenu, patchOptions: patchDishVariantMenu, close: closeVariantMenu } = useModal({
+  component: CreateUpdateDishVariantModal,
+  attrs: {
+    type: 'create',
+    onSubmitted: handleVariantCreation,
+  },
+});
+
+function openCreateDishVariantDialog() {
+  patchDishVariantMenu({
+    attrs: {
+      type: 'create',
+      onSubmitted: handleVariantCreation,
+    },
+  });
+  openDishVariantMenu();
+}
+
 async function handleVariantCreation({
   name,
   description,
@@ -94,9 +113,23 @@ async function handleVariantCreation({
   if (response.ok) {
     push.success('Gerichtsvariante erfolgreich erstellt');
     await refreshDishDetails();
+    closeVariantMenu();
   } else {
     push.error('Fehler beim Erstellen der Gerichtsvariante');
   }
+}
+
+function openUpdateDishVariantDialog(variant: DishVariant) {
+  patchDishVariantMenu({
+    attrs: {
+      type: 'update',
+      variant,
+      onSubmitted: (data) => {
+        handleVariantUpdate(variant.id, data);
+      },
+    },
+  });
+  openDishVariantMenu();
 }
 
 async function handleVariantUpdate(variantId: string, {
@@ -122,100 +155,10 @@ async function handleVariantUpdate(variantId: string, {
   if (response.ok) {
     push.success('Gerichtsvariante erfolgreich geändert');
     await refreshDishDetails();
+    closeVariantMenu();
   } else {
     push.error('Fehler beim Ändern der Gerichtsvariante');
   }
-}
-
-async function handleVariantDeletion(dishVariant: DishVariant) {
-  const accepted = await confirm({
-
-    title: 'Bist du dir sicher?',
-
-    message: `Möchtest du wirklich die Variante <span class="font-bold">${dishVariant.name}</span> löschen?`,
-
-    confirmButtonText: 'Ja, löschen',
-
-    cancelButtonText: 'Abbrechen',
-  });
-
-  if (accepted) {
-    const response = await rpcClient['delete-dish-variant'].$post({
-      json: {
-        id: dishVariant.id,
-      },
-    });
-
-    if (response.ok) {
-      push.success('Variante erfolgreich gelöscht');
-      await refreshDishDetails();
-    } else {
-      push.error('Fehler beim Löschen der Variante');
-    }
-  }
-}
-
-async function handleServeEventDeletion(serveEvent: {
-  date: Date;
-  variantName: string;
-  id: string;
-}) {
-  const accepted = await confirm({
-
-    title: 'Bist du dir sicher?',
-
-    message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${formatDate(serveEvent.date, 'de-DE')}</span> löschen?`,
-
-    confirmButtonText: 'Ja, löschen',
-
-    cancelButtonText: 'Abbrechen',
-  });
-
-  if (accepted) {
-    const response = await rpcClient['delete-serve-event'].$post({
-      json: {
-        id: serveEvent.id,
-      },
-    });
-
-    if (response.ok) {
-      push.success('Gerichtshistorie erfolgreich gelöscht');
-      await refreshDishDetails();
-    } else {
-      push.error('Fehler beim Löschen der Gerichtshistorie');
-    }
-  }
-}
-
-const { open: openDishVariantMenu, patchOptions: patchDishVariantMenu } = useModal({
-  component: CreateUpdateDishVariantModal,
-  attrs: {
-    type: 'create',
-    onSubmitted: handleVariantCreation,
-  },
-});
-
-function openCreateDishVariantDialog() {
-  patchDishVariantMenu({
-    attrs: {
-      type: 'create',
-      onSubmitted: handleVariantCreation,
-    },
-  });
-  openDishVariantMenu();
-}
-
-function openUpdateDishVariantDialog(variant: DishVariant) {
-  patchDishVariantMenu({
-    attrs: {
-      type: 'update',
-      variant,
-      onSubmitted: (data) => {
-        handleVariantUpdate(variant.id, data);
-      },
-    },
-  });
-  openDishVariantMenu();
 }
 </script>
 
@@ -232,7 +175,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
     <PreviousPageLink to="/dishes">
       Zurück zu den Gerichten
     </PreviousPageLink>
-    <main class="@container flex flex-col gap-8">
+    <main class="@container grid grid-cols-4 gap-8">
       <div v-show="status === 'pending'">
         <Delayed :delay="200">
           <p
@@ -245,7 +188,7 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
       </div>
       <template v-if="status === 'success'">
         <div
-          class="card lg:card-side bg-primary text-primary-content shadow-sm"
+          class="card lg:card-side bg-primary text-primary-content shadow-sm col-span-full"
         >
           <div class="card-body">
             <h2 class="card-title text-2xl">
@@ -270,110 +213,35 @@ function openUpdateDishVariantDialog(variant: DishVariant) {
             </div>
           </div>
         </div>
-        <section>
+        <!-- Variants -->
+        <section class="col-span-3 @max-lg:col-span-full">
           <h3 class="text-2xl font-bold">
             Varianten
           </h3>
-          <div class="mt-2 grid grid-cols-5 @max-lg:grid-cols-1 gap-2 overflow-y-auto max-h-80">
+          <div class="mt-2 grid grid-cols-3 @max-lg:grid-cols-1 gap-4 overflow-y-auto">
             <p
               v-if="(dish?.variants || []).length === 0"
               class="text-center italic"
             >
               Keine Varianten vorhanden
             </p>
-            <div
+            <DishVariantDetailsSmall
               v-for="variant in dish?.variants"
               :key="variant.id"
-              class="card w-full bg-primary/80 text-primary-content card-sm shadow-sm"
-            >
-              <div class="card-body">
-                <h2 class="card-title">
-                  <span class="whitespace-nowrap text-ellipsis overflow-hidden">{{ variant.name }}</span>
-                </h2>
-                <p class="line-clamp-3">
-                  {{ variant.description }}
-                </p>
-                <div class="card-actions">
-                  <NuxtLink
-                    v-if="!!variant.recipe"
-                    class="btn btn-sm btn-secondary"
-                    :to="`/dishes/${dish?.id}/${variant.id}/recipe`"
-                  >
-                    <Icon name="heroicons:eye-20-solid" />
-                    Rezept ansehen
-                  </NuxtLink>
-                  <NuxtLink
-                    v-else
-                    class="btn btn-sm btn-secondary"
-                    :to="`/dishes/${dish?.id}/${variant.id}/edit-recipe`"
-                  >
-                    <Icon name="heroicons:pencil-square-20-solid" />
-                    Rezept erstellen
-                  </NuxtLink>
-
-                  <CollapsedMenu :id="variant.id">
-                    <template #menu-content="{ popoverId }">
-                      <li>
-                        <button
-                          class="btn btn-sm btn-secondary"
-                          :popovertarget="popoverId"
-                          popovertargetaction="hide"
-                          @click="() => openUpdateDishVariantDialog(variant)"
-                        >
-                          <Icon name="heroicons:pencil-square-20-solid" />
-                          Bearbeiten
-                        </button>
-                      </li>
-                      <li>
-                        <button
-                          class="btn btn-sm btn-error"
-                          :popovertarget="popoverId"
-                          popovertargetaction="hide"
-                          @click="() => handleVariantDeletion(variant)"
-                        >
-                          <Icon name="heroicons:trash-20-solid" />
-                          Delete
-                        </button>
-                      </li>
-                    </template>
-                  </CollapsedMenu>
-                </div>
-              </div>
-            </div>
+              :dish-id="dish!.id"
+              :variant="variant"
+              @variant-added="() => refreshDishDetails()"
+              @variant-deleted="() => refreshDishDetails()"
+              @user-prompt-update-dialog="openUpdateDishVariantDialog"
+            />
           </div>
         </section>
-        <section>
+        <!-- History -->
+        <section class="@max-lg:col-span-full">
           <h3 class="text-2xl font-bold">
             Verlauf
           </h3>
-          <div class="flex gap-2 overflow-x-auto py-2">
-            <p
-              v-if="(serveHistory || []).length === 0"
-              class="text-center italic"
-            >
-              Keine Varianten bisher serviert
-            </p>
-            <div
-              v-for="serveEvent in serveHistory.sort(
-                (a, b) => b.date.getTime() - a.date.getTime(),
-              )" :key="serveEvent.date.getTime()" class="p-4 bg-base-100 rounded-xl shadow-sm flex gap-2 min-w-64 w-64"
-            >
-              <div class="w-9 h-9">
-                <Icon name="heroicons:calendar-days-20-solid" size="2.25rem" />
-              </div>
-              <div class="grow overflow-hidden">
-                <p class="text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis">
-                  {{ formatDate(serveEvent.date, 'de-DE') }}
-                </p>
-                <p class="text-xs whitespace-nowrap overflow-hidden text-ellipsis">
-                  {{ serveEvent.variantName }}
-                </p>
-              </div>
-              <button class="btn btn-soft btn-square btn-error w-9 h-9" @click="() => handleServeEventDeletion(serveEvent)">
-                <Icon name="heroicons:trash-20-solid" />
-              </button>
-            </div>
-          </div>
+          <ServeEventList :serve-history="serveHistory" @event-deleted="() => refreshDishDetails()" />
         </section>
       </template>
     </main>

@@ -6,6 +6,7 @@
 @import "./theme.css";
 @import "./notivue-overrides.css";
 @import "./fullcalendar-overrides.css";
+@import "./overrides.css";
 
 html, body {
   @apply bg-base-200 text-base-content;

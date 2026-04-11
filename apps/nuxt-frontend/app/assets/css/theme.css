@@ -93,6 +93,7 @@
 
 @theme {
   --font-display: "Inter", "Helvetica Neue", "Segoe UI", system-ui;
+  --color-control: color-mix(in oklab, var(--color-base-content) 20%, #0000);
 }
 
 :root {

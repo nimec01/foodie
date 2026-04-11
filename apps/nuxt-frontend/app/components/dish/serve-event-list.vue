@@ -1,0 +1,84 @@
+<script lang="ts" setup>
+import { formatDate } from '~/lib/utility';
+
+interface SimplifiedServeEvent {
+  date: Date;
+  variantName: string;
+  id: string;
+}
+
+const { disableDeletion } = defineProps<{
+  serveHistory: SimplifiedServeEvent[];
+  disableDeletion?: boolean;
+}>();
+
+const emit = defineEmits<{
+  (event: 'eventDeleted', deleted: string): void;
+}>();
+
+const rpcClient = useRPC();
+
+const confirm = useConfirm();
+
+async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {
+  if (disableDeletion) {
+    return;
+  }
+  const accepted = await confirm({
+
+    title: 'Bist du dir sicher?',
+
+    message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${formatDate(serveEvent.date, 'de-DE')}</span> löschen?`,
+
+    confirmButtonText: 'Ja, löschen',
+
+    cancelButtonText: 'Abbrechen',
+  });
+
+  if (accepted) {
+    const response = await rpcClient['delete-serve-event'].$post({
+      json: {
+        id: serveEvent.id,
+      },
+    });
+
+    if (response.ok) {
+      push.success('Gerichtshistorie erfolgreich gelöscht');
+      emit('eventDeleted', serveEvent.id);
+    } else {
+      push.error('Fehler beim Löschen der Gerichtshistorie');
+    }
+  }
+}
+</script>
+
+<template>
+  <div class="p-4 pr-0 bg-base-100 mt-2 rounded-2xl h-80 overflow-auto flex flex-col gap-1 justify-around border border-control" style="scrollbar-gutter: stable;">
+    <p
+      v-if="(serveHistory || []).length === 0"
+      class="text-center italic pr-4"
+    >
+      Keine Varianten bisher serviert
+    </p>
+    <div
+      v-for="serveEvent in serveHistory.toSorted(
+        (a, b) => b.date.getTime() - a.date.getTime(),
+      )" :key="serveEvent.date.getTime()" class="flex gap-2 w-full hover:bg-base-300 rounded-xl p-2"
+    >
+      <div class="w-9 h-9">
+        <Icon name="heroicons:calendar-days-20-solid" size="2.25rem" />
+      </div>
+      <div class="grow overflow-hidden">
+        <p class="text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis">
+          {{ formatDate(serveEvent.date, 'de-DE') }}
+        </p>
+        <p class="text-xs whitespace-nowrap overflow-hidden text-ellipsis">
+          {{ serveEvent.variantName }}
+        </p>
+      </div>
+      <button v-if="!disableDeletion" class="btn btn-soft btn-square btn-error w-9 h-9" @click="() => handleServeEventDeletion(serveEvent)">
+        <Icon name="heroicons:trash-20-solid" />
+      </button>
+    </div>
+  </div>
+</template>

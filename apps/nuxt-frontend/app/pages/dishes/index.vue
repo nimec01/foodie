@@ -1,60 +1,40 @@
 <script lang="ts" setup>
-import type { Dish, DishType } from '@nimec/hono-api';
+import type { Dish } from '@nimec/hono-api';
+import type { FilterOptions } from '~/lib/types';
+import DishListOptionBar from '~/components/dish/dish-list-option-bar.vue';
 
 const rpcClient = useRPC();
 
-const searchText = ref<string>('');
-const dishType = ref<DishType | undefined>(undefined);
-const sortBy = ref<'name' | 'lastServedAt'>('name');
-const sortOrder = ref<'asc' | 'desc'>('asc');
+const filterOptions = ref<FilterOptions>({
+  searchText: '',
+  type: undefined,
+  sortKey: 'name',
+  sortOrder: 'asc',
+});
 
 const { data: dishes, status } = useLazyAsyncData(
   async () => {
     const response = await rpcClient['list-dishes'].$get({
       query: {
-        nameIncludes: searchText.value,
-        type: dishType.value,
-        sortBy: sortBy.value,
-        sortOrder: sortOrder.value,
+        nameIncludes: filterOptions.value.searchText,
+        type: filterOptions.value.type,
+        sortBy: filterOptions.value.sortKey,
+        sortOrder: filterOptions.value.sortOrder,
         includeLastServedDate: true,
       },
     });
 
     if (response.ok) {
-      return (await response.json()) satisfies Dish[];
+      return (await response.json()) as (Dish & { variantAmount: number })[];
     }
 
     return undefined;
   },
   {
-    watch: [searchText, dishType, sortBy, sortOrder],
+    watch: [filterOptions],
     server: false,
   },
 );
-
-function handleTypeFilterChange(event: Event) {
-  const target = event.target as HTMLInputElement;
-  if (target?.type === 'reset') {
-    dishType.value = undefined;
-  } else if (target.type === 'radio') {
-    dishType.value = target.value as DishType;
-  }
-}
-
-function handleSortChange(value: string) {
-  const [newSortBy, newSortOrder] = value.split('-') as ['name' | 'lastServedAt', 'asc' | 'desc'];
-  sortBy.value = newSortBy;
-  sortOrder.value = newSortOrder;
-}
-
-const currentSortValue = computed(() => `${sortBy.value}-${sortOrder.value}`);
-
-const sortOptions = [
-  { value: 'name-asc', label: 'Name (A-Z)' },
-  { value: 'name-desc', label: 'Name (Z-A)' },
-  { value: 'lastServedAt-asc', label: 'Zuletzt serviert (Älteste zuerst)' },
-  { value: 'lastServedAt-desc', label: 'Zuletzt serviert (Neueste zuerst)' },
-];
 </script>
 
 <template>
@@ -62,74 +42,14 @@ const sortOptions = [
     <Head>
       <Title>Foodie - Gerichte</Title>
     </Head>
-    <h1 class="text-3xl font-bold">
-      Gerichte
-    </h1>
-    <div class="mt-4 flex flex-col gap-2">
-      <label class="input w-full">
-        <Icon name="heroicons:magnifying-glass-20-solid" />
-        <input
-          v-model="searchText"
-          type="search"
-          class="grow"
-          placeholder="Gericht suchen"
-        >
-      </label>
-      <div class="flex @max-lg:flex-col gap-1">
-        <form class="filter">
-          <input
-            class="btn btn-neutral btn-sm btn-square btn-soft"
-            type="reset"
-            value="×"
-            @click="handleTypeFilterChange"
-          >
-          <input
-            class="btn btn-neutral btn-sm"
-            type="radio"
-            name="dishType"
-            value="breakfast"
-            aria-label="Frühstücksgericht"
-            @change="handleTypeFilterChange"
-          >
-          <input
-            class="btn btn-neutral btn-sm"
-            type="radio"
-            name="dishType"
-            value="lunch"
-            aria-label="Mittagsgericht"
-            @change="handleTypeFilterChange"
-          >
-          <input
-            class="btn btn-neutral btn-sm"
-            type="radio"
-            name="dishType"
-            value="dinner"
-            aria-label="Abendgericht"
-            @change="handleTypeFilterChange"
-          >
-        </form>
-        <select
-          :value="currentSortValue"
-          class="select select-sm select-bordered w-full max-w-xs"
-          @change="handleSortChange(($event.target as HTMLSelectElement).value)"
-        >
-          <option
-            v-for="option in sortOptions"
-            :key="option.value"
-            :value="option.value"
-          >
-            {{ option.label }}
-          </option>
-        </select>
-        <div class="grow" />
-        <NuxtLink class="btn btn-sm btn-accent" to="/dishes/create">
-          <Icon name="heroicons:plus-circle-20-solid" />
-          Gericht erstellen
-        </NuxtLink>
-      </div>
+    <div class="sticky top-0 z-20 -mt-6 pt-6 pb-4 bg-base-200">
+      <h1 class="text-3xl font-bold mb-4">
+        Gerichte
+      </h1>
+      <DishListOptionBar v-model="filterOptions" />
     </div>
     <div
-      class="mt-4 grid grid-cols-3 @max-lg:grid-cols-1 gap-4 grow overflow-auto"
+      class="grid grid-cols-3 @max-lg:grid-cols-1 gap-4 grow"
     >
       <Delayed v-if="status === 'pending'" :delay="200">
         <p
@@ -145,7 +65,13 @@ const sortOptions = [
       >
         Keine Gerichte gefunden
       </p>
-      <dish-card-small
+      <DishDetailsSmall
+        v-for="dish in dishes"
+        v-show="status === 'success'"
+        :key="dish.id"
+        :dish="dish"
+      />
+      <DishDetailsSmall
         v-for="dish in dishes"
         v-show="status === 'success'"
         :key="dish.id"
