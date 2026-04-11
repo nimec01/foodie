@@ -1,11 +1,16 @@
 daygrid
 dotenvx
 fullcalendar
+heroicons
+hono
 iconify
 kepler
 libsql
 nimec
 notivue
+Nuxt
+popovertarget
+popovertargetaction
 Servierung
 tabler
 vueuse
