@@ -65,10 +65,10 @@ const currentThemeDisplay = computed(() => {
 <template>
   <ClientOnly>
     <div class="dropdown dropdown-end">
-      <div tabindex="0" role="button" class="btn btn-square btn-ghost" aria-label="Select theme">
+      <div tabindex="0" role="button" class="btn btn-square btn-primary" aria-label="Select theme">
         <Icon :name="currentThemeDisplay.icon" size="1.5rem" />
       </div>
-      <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow text-base-content">
+      <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow text-base-content">
         <li v-for="option in themeOptions" :key="option.value">
           <button
             type="button"
