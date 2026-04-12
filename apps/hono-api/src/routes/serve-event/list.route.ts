@@ -13,10 +13,10 @@ const router = createRouter().openapi(
     path: '/',
     request: {
       query: z.object({
-        dishVariantId: z.string().uuid().optional(),
+        dishVariantId: z.uuid().optional(),
         includeDishVariant: z.coerce.boolean().optional().default(false),
-        before: z.string().date().optional(),
-        after: z.string().date().optional(),
+        before: z.iso.date().optional(),
+        after: z.iso.date().optional(),
       }),
     },
     responses: {

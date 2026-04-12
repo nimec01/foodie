@@ -10,7 +10,7 @@ import { jsonContent } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const bodySchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
 });
 
 const router = createRouter().openapi(
@@ -20,7 +20,7 @@ const router = createRouter().openapi(
     path: '/{id}',
     request: {
       params: z.object({
-        id: z.string().uuid(),
+        id: z.uuid(),
       }),
     },
     responses: {

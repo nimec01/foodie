@@ -13,7 +13,7 @@ export { default as serveEvents, serveEventsRelations } from './serve-event';
 // zod schemas
 
 const selectServeEventsSchemaBase = createSelectSchema(serveEvents, {
-  servedAt: () => z.string().date(),
+  servedAt: () => z.iso.date(),
 });
 
 export const selectDishesSchemaBase = createSelectSchema(dishes, {
@@ -27,12 +27,12 @@ export const selectDishVariantsSchema = selectDishVariantsSchemaBase.extend({
 });
 
 export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
-  dishId: () => z.string().uuid(),
+  dishId: () => z.uuid(),
 });
 
 export const selectDishesSchema = selectDishesSchemaBase.extend({
   variants: z.array(selectDishVariantsSchema).optional(),
-  lastServedAt: z.string().date().optional(),
+  lastServedAt: z.iso.date().optional(),
 });
 
 export const insertDishesSchema = createInsertSchema(dishes, {
@@ -45,7 +45,7 @@ export const selectServeEventsSchema = selectServeEventsSchemaBase.extend({
 
 export const insertServeEventsSchema = createInsertSchema(serveEvents, {
   servedAt: z
-    .string()
+    .iso
     .date()
     .optional()
     .default(dateObjectToDateString(new Date())!),

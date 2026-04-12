@@ -10,7 +10,7 @@ import { jsonContent } from 'stoker/openapi/helpers';
 
 const exportMetaSchema = z.object({
   version: z.string(),
-  exportedAt: z.string().date(),
+  exportedAt: z.iso.date(),
 });
 
 export const exportSchema = z.object({
@@ -35,7 +35,7 @@ const router = createRouter().openapi(
     path: '/export',
     request: {
       query: z.object({
-        'ignore-serve-events-before': z.string().date().optional(),
+        'ignore-serve-events-before': z.iso.date().optional(),
       }),
     },
     responses: {
