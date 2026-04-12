@@ -15,8 +15,8 @@ const confirm = useConfirm();
 
 const { data: dish, status, refresh: refreshDishDetails } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['get-dish-details'].$get({
-      query: {
+    const response = await rpcClient.dish[':id'].$get({
+      param: {
         id: params.dishId as string,
       },
     });
@@ -58,8 +58,8 @@ async function handleDishDeletion() {
   });
 
   if (accepted) {
-    const response = await rpcClient['delete-dish'].$post({
-      json: {
+    const response = await rpcClient.dish[':id'].$delete({
+      param: {
         id: dish.value!.id,
       },
     });
@@ -101,7 +101,7 @@ async function handleVariantCreation({
   description?: string;
   isAvailableForRecommendations: boolean;
 }) {
-  const response = await rpcClient['add-dish-variant'].$post({
+  const response = await rpcClient.variant.$post({
     json: {
       dishId: dish.value!.id,
       name: name.trim(),
@@ -141,14 +141,14 @@ async function handleVariantUpdate(variantId: string, {
   description?: string;
   isAvailableForRecommendations: boolean;
 }) {
-  const response = await rpcClient['update-dish-variant'].$post({
-    json: {
+  const response = await rpcClient.variant[':id'].$post({
+    param: {
       id: variantId,
-      updateValues: {
-        name: name.trim(),
-        description,
-        isAvailableForRecommendations,
-      },
+    },
+    json: {
+      name: name.trim(),
+      description,
+      isAvailableForRecommendations,
     },
   });
 

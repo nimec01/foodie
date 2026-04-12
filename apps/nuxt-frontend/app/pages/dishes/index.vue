@@ -14,7 +14,7 @@ const filterOptions = ref<FilterOptions>({
 
 const { data: dishes, status } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['list-dishes'].$get({
+    const response = await rpcClient.dish.$get({
       query: {
         nameIncludes: filterOptions.value.searchText,
         type: filterOptions.value.type,

@@ -1,12 +1,12 @@
 import database from '#/database';
-import { selectServeEventsSchema, serveEvents } from '#/database/schema';
+import { dishes, selectDishesSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
+import { jsonContent } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const bodySchema = z.object({
@@ -15,23 +15,19 @@ const bodySchema = z.object({
 
 const router = createRouter().openapi(
   createRoute({
-    tags: ['Serve Events'],
-    method: 'post',
-    path: '/delete-serve-event',
+    tags: ['Dishes'],
+    method: 'delete',
+    path: '/{id}',
     request: {
-      body: jsonContentRequired(
-        bodySchema,
-        'The id of the server event to delete',
-      ),
+      params: z.object({
+        id: z.string().uuid(),
+      }),
     },
     responses: {
-      [HttpStatusCodes.OK]: jsonContent(
-        selectServeEventsSchema,
-        'The deleted serve event',
-      ),
+      [HttpStatusCodes.OK]: jsonContent(selectDishesSchema, 'The deleted dish'),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Serve event not found',
+        'Dish not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
@@ -40,14 +36,14 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
+    const { id } = c.req.valid('param');
 
-    const [serveEvent] = await database
-      .delete(serveEvents)
-      .where(eq(serveEvents.id, body.id))
+    const [dish] = await database
+      .delete(dishes)
+      .where(eq(dishes.id, id))
       .returning();
 
-    if (!serveEvent) {
+    if (!dish) {
       return c.json(
         {
           message: HttpStatusPhrases.NOT_FOUND,
@@ -56,7 +52,7 @@ const router = createRouter().openapi(
       );
     }
 
-    return c.json(serveEvent, HttpStatusCodes.OK);
+    return c.json(dish, HttpStatusCodes.OK);
   },
 );
 

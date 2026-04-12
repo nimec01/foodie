@@ -16,7 +16,7 @@ const selectServeEventsSchemaBase = createSelectSchema(serveEvents, {
   servedAt: () => z.string().date(),
 });
 
-const selectDishesSchemaBase = createSelectSchema(dishes, {
+export const selectDishesSchemaBase = createSelectSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),
 });
 

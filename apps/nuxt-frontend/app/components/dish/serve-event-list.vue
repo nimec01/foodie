@@ -36,8 +36,8 @@ async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {
   });
 
   if (accepted) {
-    const response = await rpcClient['delete-serve-event'].$post({
-      json: {
+    const response = await rpcClient['serve-event'][':id'].$delete({
+      param: {
         id: serveEvent.id,
       },
     });

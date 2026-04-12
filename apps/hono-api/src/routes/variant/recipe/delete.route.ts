@@ -1,39 +1,32 @@
 import database from '#/database';
-import {
-  dishVariants,
-  insertDishVariantsSchema,
-  selectDishVariantsSchema,
-} from '#/database/schema';
-import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
+import { dishVariants, selectDishVariantsSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
+import { jsonContent } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const bodySchema = z.object({
   id: z.string().uuid(),
-  updateValues: insertDishVariantsSchema.partial(),
 });
 
 const router = createRouter().openapi(
   createRoute({
     tags: ['Dish Variants'],
-    method: 'post',
-    path: '/update-dish-variant',
+    method: 'delete',
+    path: '/',
     request: {
-      body: jsonContentRequired(
-        bodySchema,
-        'The information of the dish variant and values to update',
-      ),
+      params: z.object({
+        id: z.uuid(),
+      }),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'The updated dish variant',
+        'The updated dish variant with recipe removed',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
@@ -46,31 +39,12 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
-
-    if (Object.keys(body.updateValues).length === 0) {
-      return c.json(
-        {
-          success: false,
-          error: {
-            issues: [
-              {
-                code: ZOD_ERROR_CODES.INVALID_UPDATES,
-                path: [],
-                message: ZOD_ERROR_MESSAGES.NO_UPDATES,
-              },
-            ],
-            name: 'ZodError',
-          },
-        },
-        HttpStatusCodes.UNPROCESSABLE_ENTITY,
-      );
-    }
+    const { id } = c.req.valid('param');
 
     const [dishVariant] = await database
       .update(dishVariants)
-      .set(body.updateValues)
-      .where(eq(dishVariants.id, body.id))
+      .set({ recipe: null })
+      .where(eq(dishVariants.id, id))
       .returning();
 
     if (!dishVariant) {

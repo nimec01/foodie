@@ -29,8 +29,8 @@ async function handleVariantDeletion(dishVariant: DishVariant) {
   });
 
   if (accepted) {
-    const response = await rpcClient['delete-dish-variant'].$post({
-      json: {
+    const response = await rpcClient.variant[':id'].$delete({
+      param: {
         id: dishVariant.id,
       },
     });

@@ -3,3 +3,4 @@ node_modules
 .turbo
 data/
 .pnpm-store/
+!apps/**/*

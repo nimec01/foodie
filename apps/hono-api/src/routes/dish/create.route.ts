@@ -15,7 +15,7 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Dishes'],
     method: 'post',
-    path: '/create-dish',
+    path: '/',
     request: {
       body: jsonContentRequired(insertDishesSchema, 'The dish to create'),
     },

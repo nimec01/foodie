@@ -7,8 +7,8 @@ const { params } = useRoute();
 
 const { data: dish, status } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['get-dish-details'].$get({
-      query: {
+    const response = await rpcClient.dish[':id'].$get({
+      param: {
         id: params.dishId as string,
       },
     });
@@ -77,11 +77,11 @@ async function saveRecipe() {
   const recipe = isEditorEmpty(editorJSON.value) ? undefined : editorJSON.value;
 
   if (recipe) {
-    const response = await rpcClient['set-dish-variant-recipe'].$post({
-      json: {
+    const response = await rpcClient.variant[':id'].recipe.$post({
+      param: {
         id: params.dishVariantId as string,
-        recipe,
       },
+      json: recipe,
     });
 
     if (response.ok) {
@@ -90,8 +90,8 @@ async function saveRecipe() {
       push.error('Rezept konnte nicht gespeichert werden.');
     }
   } else {
-    const response = await rpcClient['delete-dish-variant-recipe'].$post({
-      json: {
+    const response = await rpcClient.variant[':id'].recipe.$delete({
+      param: {
         id: params.dishVariantId as string,
       },
     });

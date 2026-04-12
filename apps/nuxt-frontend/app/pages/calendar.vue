@@ -30,7 +30,7 @@ const calendarReference = useTemplateRef('fullCalendar');
 
 const { data: dishes } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['list-dishes'].$get({
+    const response = await rpcClient.dish.$get({
       query: {
         includeVariants: true,
         includeLastServedDate: true,
@@ -50,7 +50,7 @@ const { data: dishes } = useLazyAsyncData(
 
 const { data: serveEvents, status: serveEventStatus, refresh: refreshEvents } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['list-serve-events'].$get({
+    const response = await rpcClient['serve-event'].$get({
       query: {
         includeDishVariant: true,
         after: dateObjectToDateString(
@@ -83,7 +83,7 @@ async function handleAddDishVariantCreation({
   date: string;
   dishVariantId: string;
 }) {
-  const response = await rpcClient['serve-dish-variant'].$post({
+  const response = await rpcClient['serve-event'].$post({
     json: {
       dishVariantId,
       servedAt: date,
@@ -183,8 +183,8 @@ const calendarOptions: CalendarOptions = {
     });
 
     if (accepted) {
-      const response = await rpcClient['delete-serve-event'].$post({
-        json: {
+      const response = await rpcClient['serve-event'][':id'].$delete({
+        param: {
           id: event.event.extendedProps.serveEvent.id,
         },
       });

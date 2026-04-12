@@ -14,7 +14,7 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Dishes'],
     method: 'get',
-    path: '/list-dishes',
+    path: '/',
     request: {
       query: z.object({
         nameIncludes: z.string().optional(),

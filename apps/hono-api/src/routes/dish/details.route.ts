@@ -12,10 +12,10 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Dishes'],
     method: 'get',
-    path: '/get-dish-details',
+    path: '/{id}',
     request: {
-      query: z.object({
-        id: z.string().uuid(),
+      params: z.object({
+        id: z.uuid(),
       }),
     },
     responses: {
@@ -30,7 +30,7 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const { id } = c.req.valid('query');
+    const { id } = c.req.valid('param');
 
     const result = await database.query.dishes.findFirst({
       where: eq(dishes.id, id),

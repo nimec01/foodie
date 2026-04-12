@@ -10,7 +10,7 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Serve Events'],
     method: 'get',
-    path: '/list-serve-events',
+    path: '/',
     request: {
       query: z.object({
         dishVariantId: z.string().uuid().optional(),

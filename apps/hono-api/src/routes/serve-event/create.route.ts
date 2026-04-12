@@ -14,7 +14,7 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Serve Events'],
     method: 'post',
-    path: '/serve-dish-variant',
+    path: '/',
     request: {
       body: jsonContentRequired(
         insertServeEventsSchema,

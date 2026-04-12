@@ -14,7 +14,7 @@ const router = createRouter().openapi(
   createRoute({
     tags: ['Dish Variants'],
     method: 'post',
-    path: '/add-dish-variant',
+    path: '/',
     request: {
       body: jsonContentRequired(
         insertDishVariantsSchema,

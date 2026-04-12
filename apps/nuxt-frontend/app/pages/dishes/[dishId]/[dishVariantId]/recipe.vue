@@ -7,8 +7,8 @@ const { params } = useRoute();
 
 const { data: dish, status } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['get-dish-details'].$get({
-      query: {
+    const response = await rpcClient.dish[':id'].$get({
+      param: {
         id: params.dishId as string,
       },
     });

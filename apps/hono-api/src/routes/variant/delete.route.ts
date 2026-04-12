@@ -6,29 +6,27 @@ import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
+import { jsonContent } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const bodySchema = z.object({
   id: z.string().uuid(),
-  recipe: z.string().min(1),
 });
 
 const router = createRouter().openapi(
   createRoute({
     tags: ['Dish Variants'],
-    method: 'post',
-    path: '/set-dish-variant-recipe',
+    method: 'delete',
+    path: '/{id}',
     request: {
-      body: jsonContentRequired(
-        bodySchema,
-        'The dish variant ID and recipe JSON string',
-      ),
+      params: z.object({
+        id: z.string().uuid(),
+      }),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'The updated dish variant with recipe',
+        'The deleted dish variant',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
@@ -41,12 +39,11 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
+    const { id } = c.req.valid('param');
 
     const [dishVariant] = await database
-      .update(dishVariants)
-      .set({ recipe: body.recipe })
-      .where(eq(dishVariants.id, body.id))
+      .delete(dishVariants)
+      .where(eq(dishVariants.id, id))
       .returning();
 
     if (!dishVariant) {

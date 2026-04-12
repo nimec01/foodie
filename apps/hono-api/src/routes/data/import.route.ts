@@ -5,7 +5,7 @@ import {
   serveEvents,
 } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
-import { exportSchema } from '#/routes/export.route';
+import { exportSchema } from '#/routes/data/export.route';
 import { createRoute, z } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';

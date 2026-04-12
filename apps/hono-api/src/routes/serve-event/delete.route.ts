@@ -1,12 +1,12 @@
 import database from '#/database';
-import { dishVariants, selectDishVariantsSchema } from '#/database/schema';
+import { selectServeEventsSchema, serveEvents } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
+import { jsonContent } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const bodySchema = z.object({
@@ -15,23 +15,22 @@ const bodySchema = z.object({
 
 const router = createRouter().openapi(
   createRoute({
-    tags: ['Dish Variants'],
-    method: 'post',
-    path: '/delete-dish-variant',
+    tags: ['Serve Events'],
+    method: 'delete',
+    path: '/{id}',
     request: {
-      body: jsonContentRequired(
-        bodySchema,
-        'The id of the dish variant to delete',
-      ),
+      params: z.object({
+        id: z.string().uuid(),
+      }),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
-        selectDishVariantsSchema,
-        'The deleted dish variant',
+        selectServeEventsSchema,
+        'The deleted serve event',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish Variant not found',
+        'Serve event not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
@@ -40,14 +39,14 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
+    const { id } = c.req.valid('param');
 
-    const [dishVariant] = await database
-      .delete(dishVariants)
-      .where(eq(dishVariants.id, body.id))
+    const [serveEvent] = await database
+      .delete(serveEvents)
+      .where(eq(serveEvents.id, id))
       .returning();
 
-    if (!dishVariant) {
+    if (!serveEvent) {
       return c.json(
         {
           message: HttpStatusPhrases.NOT_FOUND,
@@ -56,7 +55,7 @@ const router = createRouter().openapi(
       );
     }
 
-    return c.json(dishVariant, HttpStatusCodes.OK);
+    return c.json(serveEvent, HttpStatusCodes.OK);
   },
 );
 

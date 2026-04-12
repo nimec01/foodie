@@ -9,25 +9,26 @@ import * as HttpStatusPhrases from 'stoker/http-status-phrases';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
-const bodySchema = z.object({
-  id: z.string().uuid(),
-});
+const bodySchema = z.string().min(1);
 
 const router = createRouter().openapi(
   createRoute({
     tags: ['Dish Variants'],
     method: 'post',
-    path: '/delete-dish-variant-recipe',
+    path: '/',
     request: {
+      params: z.object({
+        id: z.uuid(),
+      }),
       body: jsonContentRequired(
         bodySchema,
-        'The dish variant ID to delete recipe from',
+        'Recipe JSON string',
       ),
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
         selectDishVariantsSchema,
-        'The updated dish variant with recipe removed',
+        'The updated dish variant with recipe',
       ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
@@ -40,12 +41,13 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
+    const { id } = c.req.valid('param');
+    const recipe = c.req.valid('json');
 
     const [dishVariant] = await database
       .update(dishVariants)
-      .set({ recipe: null })
-      .where(eq(dishVariants.id, body.id))
+      .set({ recipe })
+      .where(eq(dishVariants.id, id))
       .returning();
 
     if (!dishVariant) {

@@ -1,8 +1,8 @@
 import database from '#/database';
 import {
-  dishes,
-  insertDishesSchema,
-  selectDishesSchema,
+  dishVariants,
+  insertDishVariantsSchema,
+  selectDishVariantsSchema,
 } from '#/database/schema';
 import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
 import { createRouter } from '#/lib/create-app.js';
@@ -14,27 +14,33 @@ import * as HttpStatusPhrases from 'stoker/http-status-phrases';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
 
-const bodySchema = z.object({
-  id: z.string().uuid(),
-  updateValues: insertDishesSchema.partial(),
+const bodySchema = insertDishVariantsSchema.partial().omit({
+  dishId: true,
+  id: true,
 });
 
 const router = createRouter().openapi(
   createRoute({
-    tags: ['Dishes'],
+    tags: ['Dish Variants'],
     method: 'post',
-    path: '/update-dish',
+    path: '/{id}',
     request: {
+      params: z.object({
+        id: z.uuid(),
+      }),
       body: jsonContentRequired(
         bodySchema,
-        'The information of the dish and values to update',
+        'Values to update',
       ),
     },
     responses: {
-      [HttpStatusCodes.OK]: jsonContent(selectDishesSchema, 'The updated dish'),
+      [HttpStatusCodes.OK]: jsonContent(
+        selectDishVariantsSchema,
+        'The updated dish variant',
+      ),
       [HttpStatusCodes.NOT_FOUND]: jsonContent(
         notFoundSchema,
-        'Dish not found',
+        'Dish Variant not found',
       ),
       [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
         createErrorSchema(bodySchema),
@@ -43,9 +49,10 @@ const router = createRouter().openapi(
     },
   }),
   async (c) => {
-    const body = c.req.valid('json');
+    const { id } = c.req.valid('param');
+    const updateValues = c.req.valid('json');
 
-    if (Object.keys(body.updateValues).length === 0) {
+    if (Object.keys(updateValues).length === 0) {
       return c.json(
         {
           success: false,
@@ -64,13 +71,13 @@ const router = createRouter().openapi(
       );
     }
 
-    const [dish] = await database
-      .update(dishes)
-      .set(body.updateValues)
-      .where(eq(dishes.id, body.id))
+    const [dishVariant] = await database
+      .update(dishVariants)
+      .set(updateValues)
+      .where(eq(dishVariants.id, id))
       .returning();
 
-    if (!dish) {
+    if (!dishVariant) {
       return c.json(
         {
           message: HttpStatusPhrases.NOT_FOUND,
@@ -79,7 +86,7 @@ const router = createRouter().openapi(
       );
     }
 
-    return c.json(dish, HttpStatusCodes.OK);
+    return c.json(dishVariant, HttpStatusCodes.OK);
   },
 );
 
