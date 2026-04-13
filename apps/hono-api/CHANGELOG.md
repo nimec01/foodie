@@ -1,5 +1,13 @@
 # @nimec/hono-api
 
+## 0.0.29
+
+### Patch Changes
+
+- 4b21abb: Adda amount of variants to list dishes route
+- bbee04d: Suppress MISSING_ENV_FILE error
+- f49bd8d: Paginate serve events and remove serve events from details page
+
 ## 0.0.28
 
 ### Patch Changes
