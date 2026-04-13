@@ -12,7 +12,7 @@ export { default as serveEvents, serveEventsRelations } from './serve-event';
 
 // zod schemas
 
-const selectServeEventsSchemaBase = createSelectSchema(serveEvents, {
+export const selectServeEventsSchemaBase = createSelectSchema(serveEvents, {
   servedAt: () => z.iso.date(),
 });
 
@@ -20,7 +20,7 @@ export const selectDishesSchemaBase = createSelectSchema(dishes, {
   type: () => z.enum(DISH_TYPES).default('lunch'),
 });
 
-const selectDishVariantsSchemaBase = createSelectSchema(dishVariants);
+export const selectDishVariantsSchemaBase = createSelectSchema(dishVariants);
 
 export const selectDishVariantsSchema = selectDishVariantsSchemaBase.extend({
   serveEvents: z.array(selectServeEventsSchemaBase).optional(),

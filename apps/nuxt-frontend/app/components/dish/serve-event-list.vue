@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { parseResponse } from 'hono/client';
 import { formatDate } from '~/lib/utility';
 
 interface SimplifiedServeEvent {
@@ -7,8 +8,8 @@ interface SimplifiedServeEvent {
   id: string;
 }
 
-const { disableDeletion } = defineProps<{
-  serveHistory: SimplifiedServeEvent[];
+const { dishId, disableDeletion } = defineProps<{
+  dishId: string;
   disableDeletion?: boolean;
 }>();
 
@@ -16,22 +17,55 @@ const emit = defineEmits<{
   (event: 'eventDeleted', deleted: string): void;
 }>();
 
+const serveHistory = ref<SimplifiedServeEvent[]>([]);
+
+const serveHistoryMeta = ref<{
+  totalPages: number;
+  currentPage: number;
+  pageSize: number;
+} | undefined>();
+
 const rpcClient = useRPC();
 
 const confirm = useConfirm();
+
+onMounted(() => {
+  fetchHistory(1, true);
+});
+
+watch(() => dishId, () => {
+  fetchHistory(1, true);
+});
+
+async function fetchHistory(page: number, clearBefore: boolean = false) {
+  if (clearBefore) {
+    serveHistory.value = [];
+  }
+
+  const { data: events, meta } = await parseResponse(rpcClient['serve-event'].$get({
+    query: {
+      dishId,
+      page: page.toString(),
+    },
+  }));
+
+  serveHistoryMeta.value = meta;
+
+  serveHistory.value = [...serveHistory.value, ...events.map(event => ({
+    date: new Date(event.servedAt),
+    variantName: event.variantName,
+    id: event.id,
+  }))];
+}
 
 async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {
   if (disableDeletion) {
     return;
   }
   const accepted = await confirm({
-
     title: 'Bist du dir sicher?',
-
     message: `Möchtest du wirklich die Servierung von <span class="font-bold">${serveEvent.variantName}</span> am <span class="font-bold">${formatDate(serveEvent.date, 'de-DE')}</span> löschen?`,
-
     confirmButtonText: 'Ja, löschen',
-
     cancelButtonText: 'Abbrechen',
   });
 
@@ -56,14 +90,14 @@ async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {
   <div class="p-4 pr-0 bg-base-100 mt-2 rounded-2xl h-80 overflow-auto flex flex-col gap-1 justify-around border border-control" style="scrollbar-gutter: stable;">
     <p
       v-if="(serveHistory || []).length === 0"
-      class="text-center italic pr-4"
+      class="text-center italic"
     >
       Keine Varianten bisher serviert
     </p>
     <div
       v-for="serveEvent in serveHistory.toSorted(
         (a, b) => b.date.getTime() - a.date.getTime(),
-      )" :key="serveEvent.date.getTime()" class="flex gap-2 w-full hover:bg-base-300 rounded-xl p-2"
+      )" :key="serveEvent.id" class="flex gap-2 w-full hover:bg-base-300 rounded-xl p-2"
     >
       <div class="w-9 h-9">
         <Icon name="heroicons:calendar-days-20-solid" size="2.25rem" />
@@ -80,5 +114,12 @@ async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {
         <Icon name="heroicons:trash-20-solid" />
       </button>
     </div>
+    <button
+      v-if="serveHistoryMeta && serveHistoryMeta.currentPage < serveHistoryMeta.totalPages"
+      class="btn"
+      @click="() => fetchHistory(serveHistoryMeta!.currentPage + 1)"
+    >
+      Weitere laden
+    </button>
   </div>
 </template>

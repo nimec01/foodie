@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { CalendarOptions } from '@fullcalendar/core';
-import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
 import deLocale from '@fullcalendar/core/locales/de';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import listPlugin from '@fullcalendar/list';
@@ -14,6 +13,7 @@ import {
   startOfWeek,
   subDays,
 } from 'date-fns';
+import { parseResponse } from 'hono/client';
 import { useModal } from 'vue-final-modal';
 import AddServeEventModal from '~/components/add-serve-event-modal.vue';
 import {
@@ -30,18 +30,14 @@ const calendarReference = useTemplateRef('fullCalendar');
 
 const { data: dishes } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient.dish.$get({
+    const response = await parseResponse(rpcClient.dish.$get({
       query: {
         includeVariants: true,
         includeLastServedDate: true,
       },
-    });
+    }));
 
-    if (response.ok) {
-      return (await response.json()) satisfies Dish[];
-    }
-
-    return undefined;
+    return response;
   },
   {
     server: false,
@@ -50,8 +46,9 @@ const { data: dishes } = useLazyAsyncData(
 
 const { data: serveEvents, status: serveEventStatus, refresh: refreshEvents } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient['serve-event'].$get({
+    const response = await parseResponse(rpcClient['serve-event'].$get({
       query: {
+        includeDish: true,
         includeDishVariant: true,
         after: dateObjectToDateString(
           subDays(startOfWeek(startOfMonth(currentMonth.value), { weekStartsOn: 1 }), 1),
@@ -59,16 +56,11 @@ const { data: serveEvents, status: serveEventStatus, refresh: refreshEvents } = 
         before: dateObjectToDateString(
           addDays(endOfWeek(endOfMonth(currentMonth.value), { weekStartsOn: 1 }), 1),
         ),
+        pageSize: 100, // This is the maximum page size, so we hope to get all serve events of the month in one request
       },
-    });
+    }));
 
-    if (response.ok) {
-      return (await response.json()) as (Omit<ServeEvent, 'dishVariant'> & {
-        dishVariant: DishVariant & { dish: Dish };
-      })[];
-    }
-
-    return undefined;
+    return response.data;
   },
   {
     watch: [currentMonth],
@@ -141,7 +133,7 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
   calendarReference.value?.getApi().setOption(
     'events',
     (updatedServeEvents ?? []).map(serveEvent => ({
-      title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
+      title: `${serveEvent.dish!.name} - ${serveEvent.variantName}`,
       date: serveEvent.servedAt,
       extendedProps: {
         serveEvent,
@@ -160,7 +152,7 @@ const calendarOptions: CalendarOptions = {
   fixedWeekCount: false,
   headerToolbar: false,
   events: serveEvents.value?.map(serveEvent => ({
-    title: `${serveEvent.dishVariant.dish.name} - ${serveEvent.dishVariant.name}`,
+    title: `${serveEvent.dish!.name} - ${serveEvent.variantName}`,
     date: serveEvent.servedAt,
     extendedProps: {
       serveEvent,
@@ -172,13 +164,9 @@ const calendarOptions: CalendarOptions = {
   eventTextColor: 'var(--color-secondary-content)',
   eventClick: async (event) => {
     const accepted = await confirm({
-
       title: 'Gerichtshistorie löschen?',
-
       message: `Möchten Sie die Servierung <span class="font-bold">${event.event.title}</span> am <span class="font-bold">${formatDate(event.event.start, 'de-DE')}</span> wirklich löschen?`,
-
       confirmButtonText: 'Ja, löschen.',
-
       cancelButtonText: 'Abbrechen',
     });
 

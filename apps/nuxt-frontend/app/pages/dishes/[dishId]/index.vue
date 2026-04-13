@@ -34,17 +34,6 @@ const { data: dish, status, refresh: refreshDishDetails } = useLazyAsyncData(
   },
 );
 
-const serveHistory = computed(() =>
-  (dish.value?.variants ?? []).flatMap(
-    (variant: DishVariant & { serveEvents: ServeEvent[] }) =>
-      variant.serveEvents.map(serveEvent => ({
-        date: new Date(serveEvent.servedAt),
-        variantName: variant.name,
-        id: serveEvent.id,
-      })),
-  ),
-);
-
 async function handleDishDeletion() {
   const accepted = await confirm({
 
@@ -241,7 +230,7 @@ async function handleVariantUpdate(variantId: string, {
           <h3 class="text-2xl font-bold">
             Verlauf
           </h3>
-          <ServeEventList :serve-history="serveHistory" @event-deleted="() => refreshDishDetails()" />
+          <ServeEventList :dish-id="dish!.id" @event-deleted="() => refreshDishDetails()" />
         </section>
       </template>
     </main>

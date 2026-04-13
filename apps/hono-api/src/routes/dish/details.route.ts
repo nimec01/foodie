@@ -35,11 +35,7 @@ const router = createRouter().openapi(
     const result = await database.query.dishes.findFirst({
       where: eq(dishes.id, id),
       with: {
-        variants: {
-          with: {
-            serveEvents: true,
-          },
-        },
+        variants: true,
       },
     });
 
