@@ -1,5 +1,20 @@
 # @nimec/nuxt-app
 
+## 0.0.29
+
+### Patch Changes
+
+- f63b112: Manually declare TipTap nodes and fix heading not working
+- 0cb4139: Change button color of theme switch
+- 38c00fa: Refactor main layout
+- b1fa08e: Update dish list and details layout and styling
+- f49bd8d: Paginate serve events and remove serve events from details page
+- d432279: Refactor editor styling
+- Updated dependencies [4b21abb]
+- Updated dependencies [bbee04d]
+- Updated dependencies [f49bd8d]
+  - @nimec/hono-api@0.0.29
+
 ## 0.0.28
 
 ### Patch Changes
