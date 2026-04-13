@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: ["master"]
+    paths-ignore:
+      - '.changeset/**'
+      - '.vscode/**'
   pull_request:
 
 concurrency:
