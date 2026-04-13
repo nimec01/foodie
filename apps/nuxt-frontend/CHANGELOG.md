@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.30
+
+### Patch Changes
+
+- 5d1673d: Fix pnpm lockfile errors in Docker builds
+- Updated dependencies [5d1673d]
+  - @nimec/hono-api@0.0.30
+
 ## 0.0.29
 
 ### Patch Changes
