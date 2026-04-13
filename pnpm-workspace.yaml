@@ -14,3 +14,6 @@ trustPolicyExclude:
   - synckit@0.9.3
   - ts-api-utils@2.3.0
 blockExoticSubdeps: true
+
+overrides:
+  "@tiptap/core": "3.22.3"
