@@ -1,11 +1,12 @@
 <script lang="ts" setup>
 import type { Dish } from '@nimec/hono-api';
 import type { FilterOptions } from '~/lib/types';
+import { useStorage } from '@vueuse/core';
 import DishListOptionBar from '~/components/dish/dish-list-option-bar.vue';
 
 const rpcClient = useRPC();
 
-const filterOptions = ref<FilterOptions>({
+const filterOptions = useStorage<FilterOptions>('foodie-dish-query-filter', {
   searchText: '',
   type: undefined,
   sortKey: 'name',
