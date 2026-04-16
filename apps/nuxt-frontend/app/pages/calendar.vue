@@ -9,6 +9,7 @@ import {
   closestTo,
   endOfMonth,
   endOfWeek,
+  isFuture,
   startOfMonth,
   startOfWeek,
   subDays,
@@ -138,6 +139,13 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
       extendedProps: {
         serveEvent,
       },
+      ...(isFuture(serveEvent.servedAt)
+        ? {
+            backgroundColor: 'var(--color-base-300)',
+            borderColor: 'var(--color-base-300)',
+            textColor: 'var(--color-base-content)',
+          }
+        : {}),
     })),
   );
 });
@@ -157,6 +165,13 @@ const calendarOptions: CalendarOptions = {
     extendedProps: {
       serveEvent,
     },
+    ...(isFuture(serveEvent.servedAt)
+      ? {
+          backgroundColor: 'var(--color-base-300)',
+          borderColor: 'var(--color-base-300)',
+          textColor: 'var(--color-base-content)',
+        }
+      : {}),
   })),
   eventClassNames: 'cursor-pointer',
   eventBackgroundColor: 'var(--color-secondary)',
