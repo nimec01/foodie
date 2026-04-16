@@ -1,5 +1,12 @@
 # @nimec/hono-api
 
+## 0.0.31
+
+### Patch Changes
+
+- 173b11c: Include whether dish has recipe on dish list route
+- 0de2903: Fix misaligned response type in dish list route docs
+
 ## 0.0.30
 
 ### Patch Changes
