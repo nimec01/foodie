@@ -1,5 +1,17 @@
 # @nimec/nuxt-app
 
+## 0.0.31
+
+### Patch Changes
+
+- a01a267: Use parseResposne from hono instead of manual parsing
+- 649daa2: Save dish list filters across session
+- 7eda7c1: Add gray-scale to serve events in future
+- 8f92f2c: Add more info tags to dish details component
+- Updated dependencies [173b11c]
+- Updated dependencies [0de2903]
+  - @nimec/hono-api@0.0.31
+
 ## 0.0.30
 
 ### Patch Changes
