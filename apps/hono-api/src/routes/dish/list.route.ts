@@ -39,6 +39,7 @@ const router = createRouter().openapi(
       [HttpStatusCodes.OK]: jsonContent(
         z.array(selectDishesSchema.extend({
           variantAmount: z.number(),
+          hasRecipe: z.boolean(),
         })),
         'List of dishes',
       ),
@@ -138,6 +139,7 @@ const router = createRouter().openapi(
         variants: includeVariants ? d.variants : undefined,
         lastServedAt: includeLastServedDate ? d.lastServedAt : undefined,
         variantAmount: d.variants.length,
+        hasRecipe: d.variants.some(v => !!v.recipe),
       })),
     );
   },
