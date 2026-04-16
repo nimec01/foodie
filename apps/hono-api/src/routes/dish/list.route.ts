@@ -37,7 +37,9 @@ const router = createRouter().openapi(
     },
     responses: {
       [HttpStatusCodes.OK]: jsonContent(
-        z.array(selectDishesSchema),
+        z.array(selectDishesSchema.extend({
+          variantAmount: z.number(),
+        })),
         'List of dishes',
       ),
     },
