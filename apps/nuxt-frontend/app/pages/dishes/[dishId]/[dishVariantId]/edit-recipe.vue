@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
+import { parseResponse } from 'hono/client';
 
 const rpcClient = useRPC();
 
@@ -7,19 +7,13 @@ const { params } = useRoute();
 
 const { data: dish, status } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient.dish[':id'].$get({
+    const response = await parseResponse(rpcClient.dish[':id'].$get({
       param: {
         id: params.dishId as string,
       },
-    });
+    }));
 
-    if (response.ok) {
-      return (await response.json()) as Omit<Dish, 'variants'> & {
-        variants: (DishVariant & { serveEvents: ServeEvent[] })[];
-      };
-    }
-
-    return undefined;
+    return response;
   },
   {
     server: false,
@@ -27,7 +21,7 @@ const { data: dish, status } = useLazyAsyncData(
 );
 
 const variantDetails = computed(() => {
-  const variant = dish.value?.variants.find(
+  const variant = dish.value?.variants?.find(
     variant_ => variant_.id === params.dishVariantId,
   );
 

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import type { Dish } from '@nimec/hono-api';
 import type { FilterOptions } from '~/lib/types';
 import { useStorage } from '@vueuse/core';
+import { parseResponse } from 'hono/client';
 import DishListOptionBar from '~/components/dish/dish-list-option-bar.vue';
 
 const rpcClient = useRPC();
@@ -15,7 +15,7 @@ const filterOptions = useStorage<FilterOptions>('foodie-dish-query-filter', {
 
 const { data: dishes, status } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient.dish.$get({
+    const response = await parseResponse(rpcClient.dish.$get({
       query: {
         nameIncludes: filterOptions.value.searchText,
         type: filterOptions.value.type,
@@ -23,13 +23,9 @@ const { data: dishes, status } = useLazyAsyncData(
         sortOrder: filterOptions.value.sortOrder,
         includeLastServedDate: true,
       },
-    });
+    }));
 
-    if (response.ok) {
-      return (await response.json()) as (Dish & { variantAmount: number })[];
-    }
-
-    return undefined;
+    return response;
   },
   {
     watch: [filterOptions],

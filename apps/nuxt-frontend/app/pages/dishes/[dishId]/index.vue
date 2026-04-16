@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import type { Dish, DishVariant, ServeEvent } from '@nimec/hono-api';
+import type { DishVariant } from '@nimec/hono-api';
 import { useConfirm } from '#imports';
 
+import { parseResponse } from 'hono/client';
 import { useModal } from 'vue-final-modal';
 import CreateUpdateDishVariantModal from '~/components/create-update-dish-variant-modal.vue';
 import ServeEventList from '~/components/dish/serve-event-list.vue';
@@ -15,19 +16,13 @@ const confirm = useConfirm();
 
 const { data: dish, status, refresh: refreshDishDetails } = useLazyAsyncData(
   async () => {
-    const response = await rpcClient.dish[':id'].$get({
+    const response = await parseResponse(rpcClient.dish[':id'].$get({
       param: {
         id: params.dishId as string,
       },
-    });
+    }));
 
-    if (response.ok) {
-      return (await response.json()) as Omit<Dish, 'variants'> & {
-        variants: (DishVariant & { serveEvents: ServeEvent[] })[];
-      };
-    }
-
-    return undefined;
+    return response;
   },
   {
     server: false,
