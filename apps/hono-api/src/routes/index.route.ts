@@ -1,3 +1,4 @@
+import packageJSON from '!!/package.json';
 import { createRouter } from '#/lib/create-app';
 import { createRoute, z } from '@hono/zod-openapi';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
@@ -12,6 +13,7 @@ const router = createRouter().openapi(
       [HttpStatusCodes.OK]: jsonContent(
         z.object({
           message: z.string(),
+          version: z.string(),
         }),
         'Foodie API Index',
       ),
@@ -20,6 +22,7 @@ const router = createRouter().openapi(
   c =>
     c.json({
       message: 'This is Foodie API 🍟',
+      version: packageJSON.version,
     }),
 );
 
