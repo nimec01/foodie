@@ -15,14 +15,12 @@
     "strict": true,
     "declaration": true,
     "inlineSources": true,
+    "noEmit": true,
     "outDir": "./dist",
     "sourceMap": true,
     "sourceRoot": "/",
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
-  },
-  "tsc-alias": {
-    "resolveFullPaths": true
   },
   "exclude": ["node_modules", "dist/"]
 }

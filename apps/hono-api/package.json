@@ -5,17 +5,17 @@
   "packageManager": "pnpm@10.33.0",
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "module": "dist/src/index.js",
-  "types": "dist/src/index.d.ts",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "build": "tsc && tsc-alias",
+    "build": "vite build",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
@@ -37,11 +37,13 @@
   "devDependencies": {
     "@antfu/eslint-config": "^8.1.1",
     "@cspell/eslint-plugin": "^10.0.0",
+    "@microsoft/api-extractor": "^7.58.2",
     "@types/node": "^25.5.0",
     "drizzle-kit": "^0.31.10",
     "eslint": "^10.2.0",
-    "tsc-alias": "^1.8.16",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "unplugin-dts": "1.0.0-beta.6",
+    "vite": "^8.0.8"
   }
 }
