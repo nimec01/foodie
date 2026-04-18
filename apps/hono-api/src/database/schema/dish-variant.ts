@@ -1,6 +1,7 @@
 import { relations, sql } from 'drizzle-orm';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import dishes from './dish';
+import dishVariantTags from './dish-variant-tag';
 import serveEvents from './serve-event';
 
 const dishVariants = sqliteTable('dishVariant', {
@@ -28,5 +29,6 @@ export const dishVariantsRelations = relations(
       references: [dishes.id],
     }),
     serveEvents: many(serveEvents),
+    dishVariantTags: many(dishVariantTags),
   }),
 );
