@@ -2,6 +2,7 @@ import database from '#/database';
 import { dishes, selectDishesSchema } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
 import { notFoundSchema } from '#/lib/schemas';
+import { mergeTags } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
@@ -35,7 +36,15 @@ const router = createRouter().openapi(
     const result = await database.query.dishes.findFirst({
       where: eq(dishes.id, id),
       with: {
-        variants: true,
+        variants: {
+          with: {
+            dishVariantTags: {
+              with: {
+                tag: true,
+              },
+            },
+          },
+        },
       },
     });
 
@@ -48,7 +57,19 @@ const router = createRouter().openapi(
       );
     }
 
-    return c.json(result, HttpStatusCodes.OK);
+    const variantsWithTags = result.variants.map(({ dishVariantTags, ...variant }) => ({
+      ...variant,
+      tags: dishVariantTags.map(dvt => dvt.tag),
+    }));
+
+    return c.json(
+      {
+        ...result,
+        variants: variantsWithTags,
+        tags: mergeTags(variantsWithTags.map(v => v.tags)),
+      },
+      HttpStatusCodes.OK,
+    );
   },
 );
 

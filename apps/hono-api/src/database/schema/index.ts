@@ -31,6 +31,7 @@ export const selectDishVariantsSchemaBase = createSelectSchema(dishVariants);
 
 export const selectDishVariantsSchema = selectDishVariantsSchemaBase.extend({
   serveEvents: z.array(selectServeEventsSchemaBase).optional(),
+  tags: z.array(selectTagsSchemaBase).optional(),
 });
 
 export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
@@ -40,6 +41,7 @@ export const insertDishVariantsSchema = createInsertSchema(dishVariants, {
 export const selectDishesSchema = selectDishesSchemaBase.extend({
   variants: z.array(selectDishVariantsSchema).optional(),
   lastServedAt: z.iso.date().optional(),
+  tags: z.array(selectTagsSchemaBase).optional(),
 });
 
 export const insertDishesSchema = createInsertSchema(dishes, {
