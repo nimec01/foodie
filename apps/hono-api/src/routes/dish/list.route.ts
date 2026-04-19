@@ -3,7 +3,7 @@ import database from '#/database';
 import { dishes, selectDishesSchema } from '#/database/schema';
 import { DISH_TYPES } from '#/lib/consts';
 import { createRouter } from '#/lib/create-app.js';
-import { dateObjectToDateString } from '#/lib/utility';
+import { dateObjectToDateString, mergeTags } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
 import { closestTo } from 'date-fns';
 import { and, asc, desc, inArray, like } from 'drizzle-orm';
@@ -95,27 +95,41 @@ const router = createRouter().openapi(
         variants: {
           with: {
             serveEvents: true,
+            dishVariantTags: {
+              with: {
+                tag: true,
+              },
+            },
           },
         },
       },
     });
 
-    const resultWithLastServedDate = result.map(dish => ({
-      ...dish,
-      lastServedAt: dateObjectToDateString(
-        closestTo(
-          new Date(),
-          dish.variants.flatMap(v =>
-            v.serveEvents.map(serveEvent => serveEvent.servedAt),
+    const resultWithComputedFields = result.map((dish) => {
+      const variantsWithTags = dish.variants.map(({ dishVariantTags, ...variant }) => ({
+        ...variant,
+        tags: dishVariantTags.map(dvt => dvt.tag),
+      }));
+
+      return {
+        ...dish,
+        variants: variantsWithTags,
+        tags: mergeTags(variantsWithTags.map(v => v.tags)),
+        lastServedAt: dateObjectToDateString(
+          closestTo(
+            new Date(),
+            variantsWithTags.flatMap(v =>
+              v.serveEvents.map(serveEvent => serveEvent.servedAt),
+            ),
           ),
         ),
-      ),
-    }));
+      };
+    });
 
     // Sort by lastServedAt if requested (has to be done after computing the dates)
-    let finalResult = resultWithLastServedDate;
+    let finalResult = resultWithComputedFields;
     if (sortBy === 'lastServedAt') {
-      finalResult = resultWithLastServedDate.sort((a, b) => {
+      finalResult = resultWithComputedFields.sort((a, b) => {
         const aDate = a.lastServedAt ?? '';
         const bDate = b.lastServedAt ?? '';
 
