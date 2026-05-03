@@ -13,5 +13,5 @@
     "@cspell/dict-de-de": "^4.1.2",
     "turbo": "^2.9.6"
   },
-  "packageManager": "pnpm@10.33.1"
+  "packageManager": "pnpm@10.33.2"
 }
