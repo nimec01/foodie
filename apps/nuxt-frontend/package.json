@@ -23,7 +23,7 @@
     "@nuxt/eslint": "^1.15.2",
     "@nuxt/fonts": "^0.14.0",
     "@nuxt/image": "^2.0.0",
-    "@tailwindcss/vite": "^4.2.4",
+    "@tailwindcss/vite": "^4.3.0",
     "@tiptap/extension-bold": "^3.22.4",
     "@tiptap/extension-document": "^3.22.4",
     "@tiptap/extension-hard-break": "^3.22.4",
