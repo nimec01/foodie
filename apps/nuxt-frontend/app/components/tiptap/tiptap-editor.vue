@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Bold from '@tiptap/extension-bold';
 import Document from '@tiptap/extension-document';
+import HardBreak from '@tiptap/extension-hard-break';
 import Heading from '@tiptap/extension-heading';
 import Italic from '@tiptap/extension-italic';
 import { BulletList, ListItem, ListKeymap, OrderedList } from '@tiptap/extension-list';
@@ -39,6 +40,7 @@ const editor = useEditor({
   extensions: [
     BulletList,
     Document,
+    HardBreak,
     Heading,
     OrderedList,
     Paragraph,
