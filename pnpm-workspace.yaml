@@ -2,10 +2,6 @@ packages:
   - packages/*
   - apps/*
 
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - sharp
-
 minimumReleaseAge: 4320 # 3 days
 trustPolicy: no-downgrade
 trustPolicyExclude:
@@ -17,3 +13,6 @@ blockExoticSubdeps: true
 
 overrides:
   "@tiptap/core": "3.22.3"
+allowBuilds:
+  '@tailwindcss/oxide': true
+  sharp: true
