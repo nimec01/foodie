@@ -1,9 +1,9 @@
 import child_process from 'node:child_process';
 
 import { dirname, join } from 'node:path';
+import { migrate } from 'drizzle-orm/libsql/migrator';
 import environment from '#/environment';
 import { logger } from '#/lib/logger';
-import { migrate } from 'drizzle-orm/libsql/migrator';
 import database from '.';
 
 async function exec(command: string) {

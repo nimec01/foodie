@@ -1,10 +1,10 @@
-import database from '#/database';
-import { selectTagsSchemaBase, tags } from '#/database/schema';
-import { createRouter } from '#/lib/create-app';
 import { createRoute } from '@hono/zod-openapi';
 import { asc } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import { jsonContent } from 'stoker/openapi/helpers';
+import database from '#/database';
+import { selectTagsSchemaBase, tags } from '#/database/schema';
+import { createRouter } from '#/lib/create-app';
 
 const router = createRouter().openapi(
   createRoute({

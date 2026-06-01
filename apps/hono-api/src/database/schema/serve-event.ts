@@ -1,6 +1,6 @@
-import { dateObjectToDateString } from '#/lib/utility';
 import { relations, sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { dateObjectToDateString } from '#/lib/utility';
 import dishVariants from './dish-variant';
 
 const serveEvents = sqliteTable('serveEvents', {

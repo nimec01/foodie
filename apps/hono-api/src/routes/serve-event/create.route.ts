@@ -1,3 +1,7 @@
+import { createRoute } from '@hono/zod-openapi';
+import * as HttpStatusCodes from 'stoker/http-status-codes';
+import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
+import { createErrorSchema } from 'stoker/openapi/schemas';
 import database from '#/database';
 import {
   insertServeEventsSchema,
@@ -5,10 +9,6 @@ import {
   serveEvents,
 } from '#/database/schema';
 import { createRouter } from '#/lib/create-app.js';
-import { createRoute } from '@hono/zod-openapi';
-import * as HttpStatusCodes from 'stoker/http-status-codes';
-import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
-import { createErrorSchema } from 'stoker/openapi/schemas';
 
 const router = createRouter().openapi(
   createRoute({

@@ -1,14 +1,14 @@
-import database from '#/database';
-import { insertTagsSchema, selectTagsSchemaBase, tags } from '#/database/schema';
-import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
-import { createRouter } from '#/lib/create-app';
-import { notFoundSchema } from '#/lib/schemas';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
 import { jsonContent, jsonContentRequired } from 'stoker/openapi/helpers';
 import { createErrorSchema } from 'stoker/openapi/schemas';
+import database from '#/database';
+import { insertTagsSchema, selectTagsSchemaBase, tags } from '#/database/schema';
+import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from '#/lib/consts';
+import { createRouter } from '#/lib/create-app';
+import { notFoundSchema } from '#/lib/schemas';
 
 const bodySchema = insertTagsSchema.partial().omit({ id: true });
 

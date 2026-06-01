@@ -1,6 +1,6 @@
-import environment from '#/environment';
 import pino from 'pino';
 import pretty from 'pino-pretty';
+import environment from '#/environment';
 
 export const logger = pino(
   {

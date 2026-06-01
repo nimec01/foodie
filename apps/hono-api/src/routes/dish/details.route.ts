@@ -1,13 +1,13 @@
-import database from '#/database';
-import { dishes, selectDishesSchema } from '#/database/schema';
-import { createRouter } from '#/lib/create-app.js';
-import { notFoundSchema } from '#/lib/schemas';
-import { mergeTags } from '#/lib/utility';
 import { createRoute, z } from '@hono/zod-openapi';
 import { eq } from 'drizzle-orm';
 import * as HttpStatusCodes from 'stoker/http-status-codes';
 import * as HttpStatusPhrases from 'stoker/http-status-phrases';
 import { jsonContent } from 'stoker/openapi/helpers';
+import database from '#/database';
+import { dishes, selectDishesSchema } from '#/database/schema';
+import { createRouter } from '#/lib/create-app.js';
+import { notFoundSchema } from '#/lib/schemas';
+import { mergeTags } from '#/lib/utility';
 
 const router = createRouter().openapi(
   createRoute({

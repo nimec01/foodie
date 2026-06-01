@@ -1,11 +1,11 @@
 import type { AppBindings } from './types';
-import environment from '#/environment';
-import { loggingMiddleware } from '#/middlewares/logger';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
 import { requestId } from 'hono/request-id';
 import { notFound, onError, serveEmojiFavicon } from 'stoker/middlewares';
 import { defaultHook } from 'stoker/openapi';
+import environment from '#/environment';
+import { loggingMiddleware } from '#/middlewares/logger';
 
 export function createRouter() {
   return new OpenAPIHono<AppBindings>({
