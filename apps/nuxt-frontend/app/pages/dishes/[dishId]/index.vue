@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { DishVariant } from '@nimec/hono-api';
-import { useConfirm } from '#imports';
-
 import { parseResponse } from 'hono/client';
+
 import { useModal } from 'vue-final-modal';
+import { useConfirm } from '#imports';
 import CreateUpdateDishVariantModal from '~/components/create-update-dish-variant-modal.vue';
 import ServeEventList from '~/components/dish/serve-event-list.vue';
 import DishVariantDetailsSmall from '~/components/dish/variant/dish-variant-details-small.vue';
