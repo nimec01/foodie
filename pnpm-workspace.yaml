@@ -14,5 +14,8 @@ blockExoticSubdeps: true
 overrides:
   "@tiptap/core": "3.22.3"
 allowBuilds:
+  '@parcel/watcher': false
   '@tailwindcss/oxide': true
+  esbuild: false
   sharp: true
+  unrs-resolver: false
