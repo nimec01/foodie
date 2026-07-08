@@ -25,5 +25,7 @@
       "groupName": "docker",
       "groupSlug": "docker"
     }
-  ]
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict"
 }
