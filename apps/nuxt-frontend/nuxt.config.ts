@@ -44,6 +44,11 @@ export default defineNuxtConfig({
   },
   icon: {
     size: '1rem',
+    clientBundle: {
+      scan: {
+        globInclude: ['**\/*.{vue,jsx,tsx,md,mdc,mdx,ts}'],
+      },
+    },
   },
   app: {
     head: {
