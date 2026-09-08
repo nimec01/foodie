@@ -5,8 +5,8 @@ Foodie is a full-stack recipe management application built with modern web techn
 ## Architecture Overview
 
 ### Technology Stack
-- **Frontend**: Nuxt.js 4.1.2 (Vue 3), TailwindCSS, DaisyUI
-- **Backend**: Hono.js 4.9.7 with Node.js
+- **Frontend**: Nuxt.js 4 (Vue 3), TailwindCSS, DaisyUI
+- **Backend**: Hono.js 4 with Node.js
 - **Database**: SQLite with Drizzle ORM
 - **Build System**: Turbo (monorepo), pnpm workspaces
 - **Linting**: ESLint with @antfu/eslint-config
