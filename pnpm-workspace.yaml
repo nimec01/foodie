@@ -12,7 +12,7 @@ trustPolicyExclude:
 blockExoticSubdeps: true
 
 overrides:
-  "@tiptap/core": "3.22.3"
+  "prosemirror-model": "1.25.11"
 allowBuilds:
   '@parcel/watcher': false
   '@tailwindcss/oxide': true
