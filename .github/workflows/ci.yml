@@ -3,11 +3,30 @@ name: Continuous Integration
 on:
   workflow_dispatch:
   push:
-    branches: ["master"]
+    branches: [master]
     paths-ignore:
+      - '**/*.md'
       - '.changeset/**'
+      - '.devcontainer/**'
       - '.vscode/**'
+      - '.agents/**'
+      - .gitignore
+      - LICENSE
+      - 'LICENSE.*'
+      - opencode.jsonc
+      - skills-lock.json
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '.changeset/**'
+      - '.devcontainer/**'
+      - '.vscode/**'
+      - '.agents/**'
+      - .gitignore
+      - LICENSE
+      - 'LICENSE.*'
+      - opencode.jsonc
+      - skills-lock.json
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,11 +34,10 @@ concurrency:
 
 env:
   CI: true
-  HUSKY: 0
 
 jobs:
   lint:
-    name: Build, Lint and Check Types
+    name: Build, Lint, Check Types
     timeout-minutes: 15
     runs-on: ubuntu-latest
 
@@ -29,17 +47,8 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Setup PNPM
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6
-
-      - name: Setup Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
-        with:
-          node-version: lts/*
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm ci
+      - name: Setup PNPM and Node
+        uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2
 
       - name: Build
         run: pnpm build
