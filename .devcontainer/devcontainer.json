@@ -1,11 +1,22 @@
 {
   "name": "Foodie Development Container",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.config/opencode/github_token.txt,target=/root/.config/opencode/github_token.txt,type=bind,readonly",
+    "source=${localEnv:HOME}/.gitconfig.github,target=/root/.gitconfig.github,type=bind,readonly"
+  ],
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    },
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installOhMyZsh": true,
       "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/nimec01/dev/devcontainer-features/zsh-aliases:0.1.0": {
+      "aliases": "npx=pnpm dlx"
     }
   },
   "customizations": {
