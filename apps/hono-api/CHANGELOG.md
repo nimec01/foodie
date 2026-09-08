@@ -1,5 +1,13 @@
 # @nimec/hono-api
 
+## 0.0.32
+
+### Patch Changes
+
+- ac10678: Add tags to backend API
+- a060ec0: Use vite to build API
+- 29b16c5: Readd index route and include current version
+
 ## 0.0.31
 
 ### Patch Changes
