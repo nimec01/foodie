@@ -14,10 +14,7 @@
     "check-types": "nuxt prepare && vue-tsc -b --noEmit"
   },
   "dependencies": {
-    "@fullcalendar/core": "^6.1.20",
-    "@fullcalendar/daygrid": "^6.1.21",
-    "@fullcalendar/list": "^6.1.21",
-    "@fullcalendar/vue3": "^6.1.20",
+    "@fullcalendar/vue3": "7.1.0",
     "@headlessui/vue": "^1.7.23",
     "@nimec/hono-api": "workspace:*",
     "@nuxt/eslint": "^1.17.0",
@@ -44,6 +41,7 @@
     "notivue": "^2.4.5",
     "nuxt": "^4.5.2",
     "tailwindcss": "^4.3.3",
+    "temporal-polyfill": "^1.0.5",
     "vue": "^3.5.43",
     "vue-final-modal": "^4.5.5",
     "vue-router": "^5.3.1"

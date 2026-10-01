@@ -1,6 +1,13 @@
 
 :root {
-  --fc-border-color: var(--color-base-content);
-  --fc-page-bg-color: var(--color-base-100);
-  --fc-list-event-hover-bg-color: var(--color-base-300);
+  --fc-classic-background: var(--color-base-100);
+  --fc-classic-border: var(--color-base-content);
+  --fc-classic-primary: var(--color-secondary);
+  --fc-classic-primary-foreground: var(--color-secondary-content);
+  --fc-classic-button: var(--color-base-300);
+  --fc-classic-button-border: var(--color-base-content);
+  --fc-classic-button-strong: var(--color-base-content);
+  --fc-classic-button-strong-border: var(--color-base-content);
+  --fc-classic-button-foreground: var(--color-base-content);
+  --fc-classic-muted: var(--color-base-300);
 }

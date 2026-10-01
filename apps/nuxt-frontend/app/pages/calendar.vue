@@ -1,9 +1,10 @@
 <script lang="ts" setup>
-import type { CalendarOptions } from '@fullcalendar/core';
-import deLocale from '@fullcalendar/core/locales/de';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import listPlugin from '@fullcalendar/list';
+import type { CalendarOptions } from '@fullcalendar/vue3';
 import FullCalendar from '@fullcalendar/vue3';
+import dayGridPlugin from '@fullcalendar/vue3/daygrid';
+import listPlugin from '@fullcalendar/vue3/list';
+import deLocale from '@fullcalendar/vue3/locales/de';
+import themePlugin from '@fullcalendar/vue3/themes/classic';
 import {
   addDays,
   closestTo,
@@ -22,6 +23,9 @@ import {
   formatDate,
   optionalAddDays,
 } from '~/lib/utility';
+import '@fullcalendar/vue3/skeleton.css';
+import '@fullcalendar/vue3/themes/classic/palette.css';
+import '@fullcalendar/vue3/themes/classic/theme.css';
 
 const rpcClient = useRPC();
 
@@ -141,9 +145,8 @@ watch([dishes, serveEvents], ([updatedDishes, updatedServeEvents]) => {
       },
       ...(isFuture(serveEvent.servedAt)
         ? {
-            backgroundColor: 'var(--color-base-300)',
-            borderColor: 'var(--color-base-300)',
-            textColor: 'var(--color-base-content)',
+            color: 'var(--color-base-300)',
+            contrastColor: 'var(--color-base-content)',
           }
         : {}),
     })),
@@ -154,7 +157,7 @@ const confirm = useConfirm();
 
 const calendarOptions: CalendarOptions = {
   locale: deLocale,
-  plugins: [dayGridPlugin, listPlugin],
+  plugins: [dayGridPlugin, listPlugin, themePlugin],
   initialView: 'dayGridMonth',
   firstDay: 1,
   fixedWeekCount: false,
@@ -167,16 +170,14 @@ const calendarOptions: CalendarOptions = {
     },
     ...(isFuture(serveEvent.servedAt)
       ? {
-          backgroundColor: 'var(--color-base-300)',
-          borderColor: 'var(--color-base-300)',
-          textColor: 'var(--color-base-content)',
+          color: 'var(--color-base-300)',
+          contrastColor: 'var(--color-base-content)',
         }
       : {}),
   })),
-  eventClassNames: 'cursor-pointer',
-  eventBackgroundColor: 'var(--color-secondary)',
-  eventBorderColor: 'var(--color-secondary)',
-  eventTextColor: 'var(--color-secondary-content)',
+  eventClass: 'cursor-pointer',
+  eventColor: 'var(--color-secondary)',
+  eventContrastColor: 'var(--color-secondary-content)',
   eventClick: async (event) => {
     const accepted = await confirm({
       title: 'Gerichtshistorie löschen?',
