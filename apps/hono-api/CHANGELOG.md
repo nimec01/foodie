@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.34
+
+### Patch Changes
+
+- 1053b16: Fix docker build under Node v26
+
 ## 0.0.33
 
 ### Patch Changes
