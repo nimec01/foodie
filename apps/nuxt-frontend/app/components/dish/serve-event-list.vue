@@ -51,11 +51,14 @@ async function fetchHistory(page: number, clearBefore: boolean = false) {
 
   serveHistoryMeta.value = meta;
 
-  serveHistory.value = [...serveHistory.value, ...events.map(event => ({
-    date: new Date(event.servedAt),
-    variantName: event.variantName,
-    id: event.id,
-  }))];
+  serveHistory.value = [
+    ...serveHistory.value,
+    ...events.map(event => ({
+      date: new Date(event.servedAt),
+      variantName: event.variantName,
+      id: event.id,
+    })),
+  ];
 }
 
 async function handleServeEventDeletion(serveEvent: SimplifiedServeEvent) {

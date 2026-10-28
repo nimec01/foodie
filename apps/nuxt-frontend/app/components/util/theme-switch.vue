@@ -21,7 +21,9 @@ function applyTheme() {
       htmlElement.setAttribute('data-theme', prefersDark ? 'foodie-dark' : 'foodie');
     } else {
       // Use explicit theme
-      htmlElement.setAttribute('data-theme', currentTheme.value === 'dark' ? 'foodie-dark' : 'foodie');
+      htmlElement.setAttribute('data-theme', currentTheme.value === 'dark'
+        ? 'foodie-dark'
+        : 'foodie');
     }
   }
 }

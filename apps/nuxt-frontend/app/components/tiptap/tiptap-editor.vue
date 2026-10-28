@@ -75,7 +75,9 @@ onBeforeUnmount(() => {
   editor.value?.destroy();
 });
 
-const currentJSON = computed(() => editor.value ? JSON.stringify(editor.value.getJSON()) : '');
+const currentJSON = computed(() => editor.value
+  ? JSON.stringify(editor.value.getJSON())
+  : '');
 </script>
 
 <template>

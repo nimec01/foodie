@@ -12,7 +12,9 @@ export default defineNuxtConfig({
     'vue-final-modal/style.css',
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+    ],
   },
   runtimeConfig: {
     public: {
@@ -69,7 +71,17 @@ export default defineNuxtConfig({
   },
   fonts: {
     defaults: {
-      weights: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+      weights: [
+        '100',
+        '200',
+        '300',
+        '400',
+        '500',
+        '600',
+        '700',
+        '800',
+        '900',
+      ],
       styles: ['normal', 'italic'],
     },
     assets: {

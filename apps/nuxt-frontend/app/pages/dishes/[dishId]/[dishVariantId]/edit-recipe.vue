@@ -68,7 +68,9 @@ function isEditorEmpty(jsonString: string | undefined): boolean {
 }
 
 async function saveRecipe() {
-  const recipe = isEditorEmpty(editorJSON.value) ? undefined : editorJSON.value;
+  const recipe = isEditorEmpty(editorJSON.value)
+    ? undefined
+    : editorJSON.value;
 
   if (recipe) {
     const response = await rpcClient.variant[':id'].recipe.$post({
