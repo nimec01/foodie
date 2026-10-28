@@ -12,7 +12,7 @@ COPY . .
 
 RUN pnpm turbo prune @nimec/hono-api --docker
 
-FROM base AS installer
+FROM base AS runner
 
 WORKDIR /app
 
@@ -24,14 +24,11 @@ COPY --from=builder /app/out/full/ .
 
 RUN pnpm turbo run build
 
-FROM node:26-alpine AS runner
-
 WORKDIR /app
 
-RUN apk add sqlite
+RUN apt-get update && apt-get install sqlite3 -y
 
-COPY --from=installer /app/apps/hono-api/dist/ ./
-COPY --from=installer /app/apps/hono-api/drizzle/migrations drizzle/migrations
+WORKDIR /app/apps/hono-api
 
 ENV NODE_ENV=production
 ENV PORT=9999
@@ -39,6 +36,4 @@ ENV LOG_LEVEL=info
 
 EXPOSE $PORT
 
-RUN npm install @hono/node-server
-
-CMD ["node", "/app/index.js"]
+CMD ["pnpm", "node", "./dist/index.js"]
