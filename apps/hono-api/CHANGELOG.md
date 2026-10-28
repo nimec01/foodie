@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.33
+
+### Patch Changes
+
+- f584176: Upgrade dependencies
+
 ## 0.0.32
 
 ### Patch Changes
