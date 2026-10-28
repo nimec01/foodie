@@ -1,12 +1,10 @@
-FROM node:26-alpine AS base
+FROM ghcr.io/pnpm/pnpm:12 AS base
 
 FROM base AS builder
 
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
-RUN corepack enable
 
 RUN pnpm install --frozen-lockfile
 
@@ -20,15 +18,13 @@ WORKDIR /app
 
 COPY --from=builder /app/out/json/ .
 
-RUN corepack enable
-
 RUN pnpm install --frozen-lockfile
 
 COPY --from=builder /app/out/full/ .
 
 RUN pnpm turbo run build
 
-FROM base AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 
