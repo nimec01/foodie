@@ -5,7 +5,7 @@ export default defineConfig({
   build: {
     ssr: 'src/index.ts',
     outDir: 'dist',
-    target: 'node24',
+    target: 'node26',
   },
   plugins: [dts({
     bundleTypes: true,
