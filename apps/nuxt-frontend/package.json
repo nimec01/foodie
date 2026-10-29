@@ -1,7 +1,7 @@
 {
   "name": "@nimec/nuxt-app",
   "type": "module",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "build": "nuxt build",

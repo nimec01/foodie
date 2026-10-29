@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.36
+
+### Patch Changes
+
+- 20d6973: Fix API container permissions by running the bundled Node runtime directly instead of through pnpm
+
 ## 0.0.35
 
 ### Patch Changes
