@@ -5,10 +5,11 @@ services:
     container_name: foodie_api
     restart: unless-stopped
     environment:
-      DATABASE_URL: "file:db/db.sqlite"
+      DATA_DIRECTORY: "/app/data"
+      DATABASE_URL: "file:/app/data/db/db.sqlite"
       ALLOWED_ORIGINS: "http://localhost:8080"
     volumes:
-      - ./data/db:/app/db/
+      - ./data:/app/data
     ports:
       - 9999:9999
 
