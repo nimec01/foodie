@@ -1,10 +1,32 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import environment from '#/environment';
 import packageJSON from '../../package.json' with { type: 'json' };
 import { logger } from './logger';
 
 const metaDirectoryPath = join(environment.DATA_DIRECTORY, 'meta');
+
+export function makeDatabaseFolderIfNotExists() {
+  if (!environment.DATABASE_URL.startsWith('file:')) {
+    return;
+  }
+
+  const databasePath = environment.DATABASE_URL
+    .slice('file:'.length)
+    .split(/[?#]/)[0];
+  const databaseFolder = dirname(databasePath);
+
+  if (databaseFolder === '.' || existsSync(databaseFolder)) {
+    return;
+  }
+
+  logger.debug('Database folder does not exist. Creating it...');
+  try {
+    mkdirSync(databaseFolder, { recursive: true });
+  } catch (error) {
+    logger.error(`Error creating database folder: ${error}`);
+  }
+}
 
 export function makeDataFolderIfNotExists() {
   const folderExists = existsSync(environment.DATA_DIRECTORY);
