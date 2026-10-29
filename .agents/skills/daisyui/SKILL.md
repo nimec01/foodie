@@ -1,3 +1,8 @@
+---
+name: daisyui
+description: daisyUI 5 component library for Tailwind CSS 4. Use when writing or reviewing UI markup, choosing components, colors, or themes, or using daisyUI/Tailwind classes in the Nuxt frontend.
+---
+
 # daisyUI 5
 daisyUI 5 is a CSS library for Tailwind CSS
 daisyUI 5 provides class names for common UI components
