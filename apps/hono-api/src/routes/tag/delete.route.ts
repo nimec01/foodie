@@ -9,7 +9,9 @@ import { selectTagsSchemaBase, tags } from '#/database/schema';
 import { createRouter } from '#/lib/create-app';
 import { notFoundSchema } from '#/lib/schemas';
 
-const paramsSchema = z.object({ id: z.uuid() });
+const paramsSchema = z.object({
+  id: z.uuid(),
+});
 
 const router = createRouter().openapi(
   createRoute({

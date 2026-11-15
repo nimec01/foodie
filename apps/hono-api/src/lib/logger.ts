@@ -6,7 +6,9 @@ export const logger = pino(
   {
     level: environment.LOG_LEVEL,
   },
-  environment.NODE_ENV === 'production' ? undefined : pretty(),
+  environment.NODE_ENV === 'production'
+    ? undefined
+    : pretty(),
 );
 
 export function logEnvironment() {

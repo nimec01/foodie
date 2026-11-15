@@ -13,7 +13,11 @@ const dishVariantTags = sqliteTable(
       .notNull()
       .references(() => tags.id, { onDelete: 'cascade' }),
   },
-  table => [primaryKey({ columns: [table.dishVariantId, table.tagId] })],
+  table => [
+    primaryKey({
+      columns: [table.dishVariantId, table.tagId],
+    }),
+  ],
 );
 
 export default dishVariantTags;

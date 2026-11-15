@@ -45,7 +45,9 @@ export function writeVersionFile(): boolean {
   const versionFilePath = join(metaDirectoryPath, 'version.txt');
 
   const fileExists = existsSync(versionFilePath);
-  const versionInFile = fileExists ? readFileSync(versionFilePath, 'utf-8') : undefined;
+  const versionInFile = fileExists
+    ? readFileSync(versionFilePath, 'utf-8')
+    : undefined;
 
   if (!fileExists || versionInFile !== packageJSON.version) {
     logger.debug('Version file does not exist or version has changed. Creating/updating it...');

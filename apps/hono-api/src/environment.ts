@@ -12,7 +12,14 @@ const EnvironmentSchema = z
     NODE_ENV: z.string().default('development'),
     PORT: z.coerce.number().default(9999),
     LOG_LEVEL: z
-      .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace'])
+      .enum([
+        'fatal',
+        'error',
+        'warn',
+        'info',
+        'debug',
+        'trace',
+      ])
       .default('info'),
     DATA_DIRECTORY: z.string().default('./data'),
     DATABASE_URL: z.union([

@@ -53,7 +53,9 @@ const router = createRouter().openapi(
         variants: {
           with: {
             serveEvents: ignoreServeEventsBefore
-              ? { where: gte(serveEvents.servedAt, ignoreServeEventsBefore) }
+              ? {
+                  where: gte(serveEvents.servedAt, ignoreServeEventsBefore),
+                }
               : true,
           },
         },

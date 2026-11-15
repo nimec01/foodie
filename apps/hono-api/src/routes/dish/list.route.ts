@@ -22,7 +22,10 @@ const router = createRouter().openapi(
         nameEndsWith: z.string().optional(),
 
         type: z
-          .union([z.enum(DISH_TYPES), z.array(z.enum(DISH_TYPES))])
+          .union([
+            z.enum(DISH_TYPES),
+            z.array(z.enum(DISH_TYPES)),
+          ])
           .optional(),
 
         descriptionIncludes: z.string().optional(),
@@ -70,16 +73,26 @@ const router = createRouter().openapi(
     // Determine database ordering for sortable fields
     let orderBy;
     if (sortBy === 'name') {
-      orderBy = sortOrder === 'asc' ? asc(dishes.name) : desc(dishes.name);
+      orderBy = sortOrder === 'asc'
+        ? asc(dishes.name)
+        : desc(dishes.name);
     }
     // For lastServedAt, we'll sort after computing the dates
 
     const result = await database.query.dishes.findMany({
       where: and(
-        nameIncludes ? like(dishes.name, `%${nameIncludes}%`) : undefined,
-        nameStartsWith ? like(dishes.name, `${nameStartsWith}%`) : undefined,
-        nameEndsWith ? like(dishes.name, `%${nameEndsWith}`) : undefined,
-        type ? inArray(dishes.type, typeList) : undefined,
+        nameIncludes
+          ? like(dishes.name, `%${nameIncludes}%`)
+          : undefined,
+        nameStartsWith
+          ? like(dishes.name, `${nameStartsWith}%`)
+          : undefined,
+        nameEndsWith
+          ? like(dishes.name, `%${nameEndsWith}`)
+          : undefined,
+        type
+          ? inArray(dishes.type, typeList)
+          : undefined,
         descriptionIncludes
           ? like(dishes.description, `%${descriptionIncludes}%`)
           : undefined,
@@ -136,10 +149,16 @@ const router = createRouter().openapi(
         // Handle null/undefined dates - put dishes that have never been served first when sorting by lastServedAt
         if (!aDate && !bDate)
           return 0;
-        if (!aDate)
-          return sortOrder === 'asc' ? -1 : 1;
-        if (!bDate)
-          return sortOrder === 'asc' ? 1 : -1;
+        if (!aDate) {
+          return sortOrder === 'asc'
+            ? -1
+            : 1;
+        }
+        if (!bDate) {
+          return sortOrder === 'asc'
+            ? 1
+            : -1;
+        }
 
         return sortOrder === 'asc'
           ? aDate.localeCompare(bDate)

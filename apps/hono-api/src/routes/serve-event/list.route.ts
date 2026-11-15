@@ -69,12 +69,18 @@ const router = createRouter().openapi(
     };
 
     const filters = and(
-      dishId ? eq(dishVariants.dishId, dishId) : undefined,
+      dishId
+        ? eq(dishVariants.dishId, dishId)
+        : undefined,
       dishVariantId
         ? eq(serveEvents.dishVariantId, dishVariantId)
         : undefined,
-      before ? lt(serveEvents.servedAt, before) : undefined,
-      after ? gt(serveEvents.servedAt, after) : undefined,
+      before
+        ? lt(serveEvents.servedAt, before)
+        : undefined,
+      after
+        ? gt(serveEvents.servedAt, after)
+        : undefined,
     );
 
     const { events, totalCount } = await database.transaction(async (tx) => {
@@ -84,8 +90,12 @@ const router = createRouter().openapi(
           dishVariantId: serveEvents.dishVariantId,
           servedAt: serveEvents.servedAt,
           variantName: dishVariants.name,
-          ...(includeDishVariant ? dishVariantSelection : {}),
-          ...(includeDish ? dishSelection : {}),
+          ...(includeDishVariant
+            ? dishVariantSelection
+            : {}),
+          ...(includeDish
+            ? dishSelection
+            : {}),
         })
         .from(serveEvents)
         .innerJoin(dishVariants, eq(serveEvents.dishVariantId, dishVariants.id))

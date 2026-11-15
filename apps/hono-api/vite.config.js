@@ -7,9 +7,11 @@ export default defineConfig({
     outDir: 'dist',
     target: 'node26',
   },
-  plugins: [dts({
-    bundleTypes: true,
-    outDir: 'dist',
-    entryRoot: 'src',
-  })],
+  plugins: [
+    dts({
+      bundleTypes: true,
+      outDir: 'dist',
+      entryRoot: 'src',
+    }),
+  ],
 });
