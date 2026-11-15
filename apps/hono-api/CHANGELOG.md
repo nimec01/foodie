@@ -1,5 +1,11 @@
 # @nimec/hono-api
 
+## 0.0.37
+
+### Patch Changes
+
+- becef22: Create the database directory on startup so a database in a missing folder can be opened
+
 ## 0.0.36
 
 ### Patch Changes
