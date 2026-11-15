@@ -1,7 +1,7 @@
 {
   "name": "@nimec/hono-api",
   "type": "module",
-  "version": "0.0.37",
+  "version": "0.0.38",
   "packageManager": "pnpm@12.20.0",
   "exports": {
     ".": {
