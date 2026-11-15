@@ -1,5 +1,12 @@
 # @nimec/nuxt-app
 
+## 0.0.38
+
+### Patch Changes
+
+- cd74c6d: Add missing library to Docker image to fix build
+- @nimec/hono-api@0.0.38
+
 ## 0.0.37
 
 ### Patch Changes
