@@ -1,5 +1,13 @@
 # @nimec/nuxt-app
 
+## 0.0.37
+
+### Patch Changes
+
+- 69d998a: Build the frontend image on Alpine so sharp ships the linuxmusl binary required by the Alpine runtime
+- Updated dependencies [becef22]
+  - @nimec/hono-api@0.0.37
+
 ## 0.0.36
 
 ### Patch Changes
