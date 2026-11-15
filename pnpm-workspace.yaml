@@ -13,6 +13,7 @@ blockExoticSubdeps: true
 
 overrides:
   "prosemirror-model": "1.25.11"
+  '@nuxt/cli@4.0.1': 4.0.3
 allowBuilds:
   '@parcel/watcher': false
   '@tailwindcss/oxide': true
