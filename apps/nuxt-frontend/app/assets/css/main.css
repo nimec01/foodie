@@ -9,5 +9,5 @@
 @import "./overrides.css";
 
 html, body {
-  @apply bg-base-200 text-base-content;
+  @apply bg-base-200 text-base-content overflow-hidden;
 }
